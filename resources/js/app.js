@@ -108,6 +108,71 @@ function initHeroParallax() {
 
 initHeroParallax();
 
+// Position indicator untuk navigasi intrasection (hanya tamu, hanya lg screens)
+function initPositionIndicator() {
+  const indicator = document.getElementById('position-indicator');
+  if (!indicator) return;
+
+  const sections = [
+    { id: 'training-open', label: 'Pelatihan' },
+    { id: 'registration-steps', label: 'Daftar' },
+    { id: 'faq', label: 'FAQ' }
+  ];
+
+  // Create indicator dots
+  const dots = sections.map((s, idx) => {
+    const dot = document.createElement('button');
+    dot.setAttribute('data-section-id', s.id);
+    dot.className = 'w-2 h-2 rounded-full transition-colors duration-300 hover:w-3';
+    dot.style.backgroundColor = 'var(--color-muted)';
+    dot.setAttribute('aria-label', `Ke bagian ${s.label}`);
+    
+    dot.addEventListener('click', (e) => {
+      e.preventDefault();
+      const sectionEl = document.querySelector(`[data-section="${s.id}"]`);
+      if (sectionEl) {
+        sectionEl.scrollIntoView({ behavior: 'smooth' });
+        // Highlight untuk 600ms
+        sectionEl.style.outline = '2px solid var(--color-primary)';
+        sectionEl.style.outlineOffset = '2px';
+        setTimeout(() => {
+          sectionEl.style.outline = 'none';
+        }, 600);
+      }
+    });
+    
+    return dot;
+  });
+
+  indicator.append(...dots);
+
+  // Update dots on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      const sectionId = entry.target.getAttribute('data-section');
+      const dot = indicator.querySelector(`[data-section-id="${sectionId}"]`);
+      if (!dot) return;
+
+      if (entry.isIntersecting) {
+        dot.style.backgroundColor = 'var(--color-primary)';
+        dot.style.width = '0.75rem';
+        dot.style.height = '0.75rem';
+      } else {
+        dot.style.backgroundColor = 'var(--color-muted)';
+        dot.style.width = '0.5rem';
+        dot.style.height = '0.5rem';
+      }
+    });
+  }, { threshold: 0.3 });
+
+  sections.forEach((s) => {
+    const el = document.querySelector(`[data-section="${s.id}"]`);
+    if (el) observer.observe(el);
+  });
+}
+
+initPositionIndicator();
+
 window.Alpine = Alpine;
 
 Alpine.start();

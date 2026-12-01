@@ -154,7 +154,7 @@
                 </div>
 
                 <!-- Pelatihan yang Sedang Dibuka -->
-                <div data-reveal data-reveal-delay="2" class="mb-12">
+                <div data-reveal data-reveal-delay="2" class="mb-12" data-section="training-open">
                     <div class="flex items-center justify-between mb-6">
                         <h2 class="text-2xl font-bold" style="color: var(--color-text);">
                             Pelatihan yang sedang dibuka
@@ -349,7 +349,7 @@
                 </div>
 
                 <!-- Cara Mendaftar -->
-                <div data-reveal data-reveal-delay="5" class="mb-12">
+                <div data-reveal data-reveal-delay="5" class="mb-12" data-section="registration-steps">
                     <h2 class="text-2xl font-bold mb-6" style="color: var(--color-text);">
                         Cara mendaftar
                     </h2>
@@ -406,7 +406,7 @@
                 </div>
 
                 <!-- Tanya Jawab -->
-                <div data-reveal data-reveal-delay="6" class="mb-12">
+                <div data-reveal data-reveal-delay="6" class="mb-12" data-section="faq">
                     <h2 class="text-2xl font-bold mb-6" style="color: var(--color-text);">
                         Pertanyaan yang sering diajukan
                     </h2>
