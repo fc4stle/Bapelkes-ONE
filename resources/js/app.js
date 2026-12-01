@@ -4,7 +4,39 @@ import '@fontsource/poppins/500.css';
 import '@fontsource/poppins/600.css';
 import '@fontsource/poppins/700.css';
 
-import Alpine from 'alpinejs';
+// Update progress bar saat scroll
+function initScrollProgress() {
+  const bar = document.getElementById('scroll-progress-bar');
+  if (!bar) return;
+
+  function updateProgress() {
+    const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = totalHeight > 0 ? (window.scrollY / totalHeight) * 100 : 0;
+    bar.style.width = progress + '%';
+  }
+
+  let animId = null;
+  window.addEventListener('scroll', () => {
+    if (animId) cancelAnimationFrame(animId);
+    animId = requestAnimationFrame(updateProgress);
+  });
+}
+
+initScrollProgress();
+
+// Underline animation untuk nav links saat hover
+document.querySelectorAll('a[data-nav-underline]').forEach(underline => {
+  const link = underline.closest('a');
+  if (!link) return;
+
+  link.addEventListener('mouseenter', () => {
+    underline.style.width = 'calc(100% - 24px)';
+  });
+
+  link.addEventListener('mouseleave', () => {
+    underline.style.width = '0';
+  });
+});
 
 window.Alpine = Alpine;
 

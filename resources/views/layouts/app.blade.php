@@ -15,11 +15,14 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="font-sans antialiased">
+        <!-- Progress Bar Scroll -->
+        <div id="scroll-progress-bar" class="fixed top-0 left-0 z-50 h-1 transition-all" style="background-color: var(--color-primary); width: 0%; pointer-events: none;"></div>
+
         <div class="min-h-screen" style="background-color: var(--color-bg);">
             @include('layouts.navigation')
 
             <!-- Brand Band (Photo + Header) -->
-            <div data-brand="band" style="background: linear-gradient(180deg, rgba(11, 40, 31, 0.80), rgba(11, 58, 44, 0.94)), url('/images/gedung-saraswati.jpeg') center 35% / cover; color: white; padding-top: 72px; margin-top: -72px;">
+            <div data-brand="band" x-data="{ shrink: false }" x-init="window.addEventListener('scroll', () => shrink = window.scrollY > 24)" :style="'background: linear-gradient(180deg, rgba(11, 40, 31, 0.80), rgba(11, 58, 44, 0.94)), url(\"/images/gedung-saraswati.jpeg\") center 35% / cover; color: white; padding-top: ' + (shrink ? '60px' : '72px') + '; margin-top: ' + (shrink ? '-60px' : '-72px') + '; transition: padding-top 200ms, margin-top 200ms;'" >
                 <!-- Page Header (Slot $header) -->
                 @isset($header)
                     <header class="py-5" style="padding-top: 20px; padding-bottom: 36px;">
