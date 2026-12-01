@@ -73,33 +73,61 @@
                     <div class="grid grid-cols-2 md:grid-cols-4 gap-px" style="background-color: var(--color-line);">
                         <!-- Pelatihan Dibuka -->
                         <div class="p-6 text-center" style="background-color: var(--color-surface);">
-                            <div class="text-3xl font-bold mb-2" style="color: var(--color-primary);" data-count-to="{{ $stats['pelatihan_dibuka'] }}">
-                                {{ $stats['pelatihan_dibuka'] }}
-                            </div>
+                            @if ($stats['pelatihan_dibuka'] == 0)
+                                <div class="text-3xl font-bold mb-2" style="color: var(--color-muted);">
+                                    0
+                                </div>
+                                <p class="text-xs text-center" style="color: var(--color-muted);">Belum ada</p>
+                            @else
+                                <div class="text-3xl font-bold mb-2" style="color: var(--color-primary);" data-count-to="{{ $stats['pelatihan_dibuka'] }}">
+                                    {{ $stats['pelatihan_dibuka'] }}
+                                </div>
+                            @endif
                             <p class="text-sm" style="color: var(--color-muted);">Pelatihan dibuka</p>
                         </div>
 
                         <!-- Total Pelatihan Pernah -->
                         <div class="p-6 text-center" style="background-color: var(--color-surface);">
-                            <div class="text-3xl font-bold mb-2" style="color: var(--color-primary);" data-count-to="{{ $stats['total_pelatihan_pernah'] }}">
-                                {{ $stats['total_pelatihan_pernah'] }}
-                            </div>
+                            @if ($stats['total_pelatihan_pernah'] == 0)
+                                <div class="text-3xl font-bold mb-2" style="color: var(--color-muted);">
+                                    0
+                                </div>
+                                <p class="text-xs text-center" style="color: var(--color-muted);">Belum ada</p>
+                            @else
+                                <div class="text-3xl font-bold mb-2" style="color: var(--color-primary);" data-count-to="{{ $stats['total_pelatihan_pernah'] }}">
+                                    {{ $stats['total_pelatihan_pernah'] }}
+                                </div>
+                            @endif
                             <p class="text-sm" style="color: var(--color-muted);">Total pelatihan</p>
                         </div>
 
                         <!-- Peserta Terverifikasi -->
                         <div class="p-6 text-center" style="background-color: var(--color-surface);">
-                            <div class="text-3xl font-bold mb-2" style="color: var(--color-primary);" data-count-to="{{ $stats['peserta_terverifikasi'] }}">
-                                {{ $stats['peserta_terverifikasi'] }}
-                            </div>
+                            @if ($stats['peserta_terverifikasi'] == 0)
+                                <div class="text-3xl font-bold mb-2" style="color: var(--color-muted);">
+                                    0
+                                </div>
+                                <p class="text-xs text-center" style="color: var(--color-muted);">Belum ada</p>
+                            @else
+                                <div class="text-3xl font-bold mb-2" style="color: var(--color-primary);" data-count-to="{{ $stats['peserta_terverifikasi'] }}">
+                                    {{ $stats['peserta_terverifikasi'] }}
+                                </div>
+                            @endif
                             <p class="text-sm" style="color: var(--color-muted);">Peserta terverifikasi</p>
                         </div>
 
                         <!-- Sisa Kuota Total -->
                         <div class="p-6 text-center" style="background-color: var(--color-surface);">
-                            <div class="text-3xl font-bold mb-2" style="color: var(--color-accent);" data-count-to="{{ $stats['sisa_kuota_total'] }}">
-                                {{ $stats['sisa_kuota_total'] }}
-                            </div>
+                            @if ($stats['sisa_kuota_total'] == 0)
+                                <div class="text-3xl font-bold mb-2" style="color: var(--color-muted);">
+                                    0
+                                </div>
+                                <p class="text-xs text-center" style="color: var(--color-muted);">Belum ada</p>
+                            @else
+                                <div class="text-3xl font-bold mb-2" style="color: var(--color-accent);" data-count-to="{{ $stats['sisa_kuota_total'] }}">
+                                    {{ $stats['sisa_kuota_total'] }}
+                                </div>
+                            @endif
                             <p class="text-sm" style="color: var(--color-muted);">Sisa kuota dibuka</p>
                         </div>
                     </div>
@@ -189,10 +217,21 @@
                             @endforeach
                         </div>
                     @else
-                        <div class="p-6 rounded-lg text-center" style="background-color: white; border: 1px solid var(--color-line);">
-                            <p style="color: var(--color-muted);">
-                                Belum ada pelatihan yang dibuka.
+                        <div class="p-8 rounded-lg text-center" style="background-color: white; border: 1px solid var(--color-line);">
+                            <div class="mb-4 flex justify-center">
+                                <svg class="w-12 h-12" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--color-muted);">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                                </svg>
+                            </div>
+                            <p class="mb-4" style="color: var(--color-text); font-weight: 500;">
+                                Belum ada pelatihan yang dibuka saat ini
                             </p>
+                            <a href="{{ route('pelatihan.katalog') }}" class="inline-block px-4 py-2 rounded-full font-semibold text-sm text-white transition-colors hover:opacity-90" style="background-color: var(--color-primary);">
+                                Lihat riwayat pelatihan
+                            </a>
                         </div>
                     @endif
                 </div>
