@@ -37,7 +37,7 @@ class AccessTest extends TestCase
 
         $response->assertStatus(200);
         $response->assertSee($pelatihan->nama);
-        $response->assertSee('Masuk untuk Mendaftar');
+        $response->assertSee('Daftar Akun');
     }
 
     /**

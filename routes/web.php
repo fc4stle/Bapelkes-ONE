@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\AktivitasController;
 use App\Http\Controllers\AdminUserController;
 use App\Http\Controllers\AsramaController;
+use App\Http\Controllers\BerandaController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\KamarController;
 use App\Http\Controllers\PelatihanController;
@@ -13,9 +14,7 @@ use App\Http\Controllers\StatistikController;
 use App\Http\Controllers\TiyasController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('beranda');
-});
+Route::get('/', [BerandaController::class, 'index']);
 
 // Publik: Katalog dan Detail Pelatihan (tamu bisa lihat)
 Route::get('/pelatihan', [PelatihanController::class, 'katalog'])->name('pelatihan.katalog');

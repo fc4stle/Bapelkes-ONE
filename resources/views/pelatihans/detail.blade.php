@@ -66,8 +66,12 @@
                             @if ($pelatihan->isFull())
                                 <x-primary-button type="button" disabled>Kuota Penuh</x-primary-button>
                             @else
-                                <a href="{{ route('login') }}">
-                                    <x-primary-button type="button">Masuk untuk Mendaftar</x-primary-button>
+                                <a href="{{ route('register') }}">
+                                    <x-primary-button type="button">Daftar Akun</x-primary-button>
+                                </a>
+                                <!-- Tautan kecil untuk login -->
+                                <a href="{{ route('login') }}" class="inline-block text-sm mt-3" style="color: var(--color-primary);">
+                                    Sudah punya akun? Masuk
                                 </a>
                             @endif
                         @endauth
