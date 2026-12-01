@@ -38,6 +38,76 @@ document.querySelectorAll('a[data-nav-underline]').forEach(underline => {
   });
 });
 
+// Step highlight dengan IntersectionObserver
+const stepElements = document.querySelectorAll('[data-step]');
+const stepObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      const stepNum = entry.target.dataset.step;
+      const numberEl = entry.target.querySelector('[data-step-number]');
+      if (numberEl) {
+        numberEl.style.backgroundColor = 'var(--color-primary)';
+      }
+    }
+  });
+}, { threshold: 0.5 });
+
+stepElements.forEach((el, idx) => {
+  stepObserver.observe(el);
+});
+
+// Reveal animation dengan stagger
+function initRevealAnimation() {
+  const revealEls = document.querySelectorAll('[data-reveal]');
+  
+  revealEls.forEach((el) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(12px)';
+    el.style.transition = 'opacity 600ms ease-out, transform 600ms ease-out';
+  });
+
+  // Trigger reveal saat halaman pertama kali load
+  setTimeout(() => {
+    revealEls.forEach((el) => {
+      const delay = parseInt(el.dataset.revealDelay || 0) * 90;
+      setTimeout(() => {
+        el.style.opacity = '1';
+        el.style.transform = 'translateY(0)';
+      }, delay);
+    });
+  }, 100);
+}
+
+initRevealAnimation();
+
+// Parallax pada hero dengan background-attachment
+function initHeroParallax() {
+  const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (isReducedMotion) return;
+
+  const heroBand = document.getElementById('hero-band');
+  if (!heroBand) return;
+
+  function updateParallax() {
+    const rect = heroBand.getBoundingClientRect();
+    const isVisible = rect.top < window.innerHeight && rect.bottom > 0;
+    
+    if (isVisible && window.innerWidth >= 768) {
+      const scrolled = window.scrollY;
+      const offset = Math.min(scrolled * 0.25, 40);
+      heroBand.style.backgroundPosition = `center calc(35% + ${offset}px)`;
+    }
+  }
+
+  let animId = null;
+  window.addEventListener('scroll', () => {
+    if (animId) cancelAnimationFrame(animId);
+    animId = requestAnimationFrame(updateParallax);
+  });
+}
+
+initHeroParallax();
+
 window.Alpine = Alpine;
 
 Alpine.start();

@@ -1,9 +1,9 @@
 <x-app-layout>
     <x-slot name="header">
         <!-- Hero Section dalam Band dengan Padding sejajar Navigation -->
-        <div class="text-left">
+        <div class="text-left" data-hero-section>
             <!-- Badge Pil Kecil -->
-            <div class="inline-block mb-4">
+            <div class="inline-block mb-4" data-reveal data-reveal-delay="0">
                 <span class="inline-block px-3 py-1 text-xs font-medium rounded-full border border-white/50 text-white">
                     Balai Pelatihan Kesehatan DIY
                 </span>
@@ -12,18 +12,18 @@
             <!-- H1 + Paragraf wrapper -->
             <div class="max-w-2xl">
                 <!-- H1 Hero -->
-                <h1 class="text-3xl sm:text-4xl font-semibold leading-tight mb-4 text-white">
+                <h1 class="text-3xl sm:text-4xl font-semibold leading-tight mb-4 text-white" data-reveal data-reveal-delay="1">
                     Pelatihan kesehatan Bapelkes DIY, dari daftar sampai sertifikat.
                 </h1>
 
                 <!-- Paragraf Deskripsi -->
-                <p class="text-base sm:text-lg mb-8 leading-relaxed band-sub">
+                <p class="text-base sm:text-lg mb-8 leading-relaxed band-sub" data-reveal data-reveal-delay="2">
                     Lihat jadwal pelatihan, daftar, cetak kartu peserta, dan unduh sertifikat dari satu portal.
                 </p>
             </div>
 
             <!-- Tombol CTA -->
-            <div class="flex flex-col sm:flex-row gap-3 flex-wrap">
+            <div class="flex flex-col sm:flex-row gap-3 flex-wrap" data-reveal data-reveal-delay="3">
                 @auth
                     @if (auth()->user()->isStaf())
                         <!-- Tombol Utama untuk Staf -->
@@ -168,8 +168,8 @@
 
                     @if ($pelatihanDibuka->count() > 0)
                         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                            @foreach ($pelatihanDibuka as $pelatihan)
-                                <div class="p-6 rounded-lg border" style="background-color: white; border-color: var(--color-line);">
+                            @foreach ($pelatihanDibuka as $index => $pelatihan)
+                                <div data-reveal data-reveal-delay="{{ $index }}" class="p-6 rounded-lg border" style="background-color: white; border-color: var(--color-line);">
                                     <!-- Nama Pelatihan -->
                                     <h3 class="text-lg font-bold mb-2" style="color: var(--color-text);">
                                         {{ $pelatihan->nama }}
@@ -354,11 +354,14 @@
                         Cara mendaftar
                     </h2>
 
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+                        <!-- Garis Penghubung (hanya di md dan atas) -->
+                        <div class="hidden md:block absolute top-4 left-0 right-0 h-0.5" style="background-color: var(--color-line);"></div>
+                        
                         <!-- Langkah 1 -->
-                        <div>
+                        <div data-step="1" class="relative">
                             <div class="flex items-center mb-4">
-                                <span class="inline-block w-8 h-8 rounded-full font-bold text-sm flex items-center justify-center text-white mr-3" style="background-color: var(--color-accent);">
+                                <span class="relative z-10 inline-block w-8 h-8 rounded-full font-bold text-sm flex items-center justify-center text-white mr-3 transition-colors duration-300" style="background-color: var(--color-accent);" data-step-number>
                                     1
                                 </span>
                                 <h3 class="text-lg font-bold" style="color: var(--color-text);">
@@ -371,9 +374,9 @@
                         </div>
 
                         <!-- Langkah 2 -->
-                        <div>
+                        <div data-step="2" class="relative">
                             <div class="flex items-center mb-4">
-                                <span class="inline-block w-8 h-8 rounded-full font-bold text-sm flex items-center justify-center text-white mr-3" style="background-color: var(--color-accent);">
+                                <span class="relative z-10 inline-block w-8 h-8 rounded-full font-bold text-sm flex items-center justify-center text-white mr-3 transition-colors duration-300" style="background-color: var(--color-accent);" data-step-number>
                                     2
                                 </span>
                                 <h3 class="text-lg font-bold" style="color: var(--color-text);">
@@ -386,9 +389,9 @@
                         </div>
 
                         <!-- Langkah 3 -->
-                        <div>
+                        <div data-step="3" class="relative">
                             <div class="flex items-center mb-4">
-                                <span class="inline-block w-8 h-8 rounded-full font-bold text-sm flex items-center justify-center text-white mr-3" style="background-color: var(--color-accent);">
+                                <span class="relative z-10 inline-block w-8 h-8 rounded-full font-bold text-sm flex items-center justify-center text-white mr-3 transition-colors duration-300" style="background-color: var(--color-accent);" data-step-number>
                                     3
                                 </span>
                                 <h3 class="text-lg font-bold" style="color: var(--color-text);">
