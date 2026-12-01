@@ -173,7 +173,130 @@ function initPositionIndicator() {
 
 initPositionIndicator();
 
-window.Alpine = Alpine;
+// Ripple effect untuk tombol dengan data-ripple
+function initRippleEffect() {
+  const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  
+  document.querySelectorAll('[data-ripple]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      if (isReducedMotion) return;
+
+      const rect = btn.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const x = e.clientX - rect.left - size / 2;
+      const y = e.clientY - rect.top - size / 2;
+
+      const ripple = document.createElement('span');
+      ripple.style.position = 'absolute';
+      ripple.style.left = x + 'px';
+      ripple.style.top = y + 'px';
+      ripple.style.width = size + 'px';
+      ripple.style.height = size + 'px';
+      ripple.style.borderRadius = '50%';
+      ripple.style.backgroundColor = 'rgba(255, 255, 255, 0.5)';
+      ripple.style.pointerEvents = 'none';
+      ripple.style.animation = 'ripple 450ms ease-out forwards';
+      
+      // Adjust z-index and position context
+      btn.style.position = 'relative';
+      btn.style.overflow = 'hidden';
+      
+      btn.appendChild(ripple);
+      
+      setTimeout(() => ripple.remove(), 450);
+    });
+  });
+}
+
+initRippleEffect();
+
+// Animasi tekan dan quota fill untuk kartu pelatihan
+function initTrainingCardInteractions() {
+  const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  
+  document.querySelectorAll('[data-training-card]').forEach(card => {
+    // Tekan: scale 0.98
+    card.addEventListener('mousedown', function() {
+      if (!isReducedMotion) {
+        this.style.animation = 'none';
+        this.offsetHeight; // Force reflow
+        this.style.transform = 'scale(0.98)';
+        this.style.transition = 'transform 80ms ease-out';
+      }
+    });
+    
+    card.addEventListener('mouseup', function() {
+      if (!isReducedMotion) {
+        this.style.transform = 'scale(1)';
+        this.style.transition = 'transform 120ms cubic-bezier(.2,.7,.2,1)';
+      }
+    });
+    
+    card.addEventListener('mouseleave', function() {
+      if (!isReducedMotion) {
+        this.style.transform = 'scale(1)';
+        this.style.transition = 'transform 120ms cubic-bezier(.2,.7,.2,1)';
+      }
+    });
+    
+    // Quota bar fill animation
+    const quotaFill = card.querySelector('[data-quota-fill]');
+    if (quotaFill) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting && !quotaFill.classList.contains('filled')) {
+            const parentDiv = quotaFill.parentElement;
+            const persen = parseFloat(parentDiv.getAttribute('data-quota-persen')) || 0;
+            
+            if (!isReducedMotion) {
+              setTimeout(() => {
+                quotaFill.style.width = persen + '%';
+              }, 50);
+            } else {
+              quotaFill.style.width = persen + '%';
+            }
+            
+            quotaFill.classList.add('filled');
+          }
+        });
+      }, { threshold: 0.1 });
+      
+      observer.observe(card);
+    }
+  });
+}
+
+initTrainingCardInteractions();
+
+// Fungsi copy ke clipboard dan tampilkan toast
+function initCopyToClipboard() {
+  document.querySelectorAll('[data-copy]').forEach(el => {
+    el.addEventListener('click', async (e) => {
+      if (el.href.startsWith('mailto:') || el.href.startsWith('tel:')) {
+        e.preventDefault();
+        const text = el.textContent.trim();
+        try {
+          if (navigator.clipboard) {
+            await navigator.clipboard.writeText(text);
+            const toast = document.createElement('div');
+            toast.textContent = 'Tersalin';
+            toast.className = 'fixed bottom-4 right-4 px-4 py-2 rounded-lg text-sm font-semibold text-white z-50';
+            toast.style.backgroundColor = 'var(--color-success)';
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 2000);
+          }
+        } catch (err) {
+          // Jika copy gagal, biarkan link mailto/tel berfungsi normal
+          window.location.href = el.href;
+        }
+      }
+    });
+  });
+}
+
+initCopyToClipboard();
+
+ window.Alpine = Alpine;
 
 Alpine.start();
 

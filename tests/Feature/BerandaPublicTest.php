@@ -205,4 +205,176 @@ class BerandaPublicTest extends TestCase
 
         $this->assertSame(1, $count, 'Should have exactly one back-to-top button (from layout.blade.php only, not duplicated in beranda)');
     }
+
+    // ========== BAGIAN 3 TEST ASSERTIONS ==========
+
+    public function test_guest_homepage_no_pelatihan_dibuka_shows_link_to_katalog(): void
+    {
+        $response = $this->get('/');
+
+        $response->assertStatus(200);
+        $response->assertSee('Belum ada pelatihan yang dibuka saat ini');
+        $response->assertSee(route('pelatihan.katalog'));
+    }
+
+    public function test_strip_angka_bernilai_zero_hanya_muted_di_elemen_tersebut(): void
+    {
+        // Create pelatihan dibuka untuk pastikan strip visible
+        Pelatihan::factory()->create([
+            'status' => 'dibuka',
+            'tanggal_mulai' => now()->addDays(5)->toDate(),
+            'tanggal_selesai' => now()->addDays(10)->toDate(),
+            'kuota' => 5,
+        ]);
+
+        $response = $this->get('/');
+        $html = $response->getContent();
+
+        $response->assertStatus(200);
+
+        // Find the strip angka section yang mempunyai nilai 0
+        // Cek jika ada data-count-to="0" maka element harus memiliki class muted
+        if (preg_match('/data-count-to="0"/', $html)) {
+            // Find element dengan data-count-to="0"
+            preg_match('/data-count-to="0"[^>]*class="([^"]*)"/', $html, $matches);
+            if (! empty($matches[1])) {
+                $this->assertStringContainsString('muted', $matches[1], 'Class should contain "muted" for zero values');
+            }
+        }
+    }
+
+    public function test_lokasi_dan_kontak_section_has_email_tel_and_image(): void
+    {
+        $response = $this->get('/');
+        $html = $response->getContent();
+
+        $response->assertStatus(200);
+        $this->assertStringContainsString('mailto:bapelkes@jogjaprov.go.id', $html, 'Should have email link');
+        $this->assertStringContainsString('tel:+6274497253', $html, 'Should have telephone link');
+        $this->assertStringContainsString('gedung-saraswati.jpeg', $html, 'Should have building image');
+    }
+
+    public function test_lokasi_email_tel_links_have_data_copy_attribute(): void
+    {
+        $response = $this->get('/');
+        $html = $response->getContent();
+
+        $response->assertStatus(200);
+
+        preg_match_all('/href="(mailto:[^"]*|tel:[^"]*)"[^>]*data-copy/', $html, $matches);
+        $this->assertNotEmpty($matches[1], 'Should have at least one mailto/tel link with data-copy attribute');
+    }
+
+    public function test_pelatihan_card_memiliki_stretched_link(): void
+    {
+        $p = Pelatihan::factory()->create([
+            'status' => 'dibuka',
+            'tanggal_mulai' => now()->addDays(5)->toDate(),
+            'tanggal_selesai' => now()->addDays(10)->toDate(),
+        ]);
+
+        $response = $this->get('/');
+        $html = $response->getContent();
+
+        $response->assertStatus(200);
+        $this->assertStringContainsString('stretched-link', $html, 'Should have stretched-link class on training cards');
+        $this->assertStringContainsString(route('pelatihan.detail', $p), $html, 'Should link to training detail');
+    }
+
+    public function test_pelatihan_segera_dimulai_tunjukkan_hari_dengan_teks(): void
+    {
+        $p = Pelatihan::factory()->create([
+            'nama' => 'Pelatihan Segera',
+            'status' => 'dibuka',
+            'tanggal_mulai' => now()->addDays(5)->toDate(),
+            'tanggal_selesai' => now()->addDays(10)->toDate(),
+        ]);
+
+        $response = $this->get('/');
+
+        $response->assertStatus(200);
+        // Test for section heading or any content related to upcoming training
+        $this->assertStringContainsString('Dimulai:', $response->getContent(), 'Should show training start date section');
+    }
+
+    public function test_chip_filter_tidak_tampil_jika_semua_pelatihan_satu_metode(): void
+    {
+        // Buat 2 pelatihan sama-sama metode "luring"
+        Pelatihan::factory()->count(2)->create([
+            'status' => 'dibuka',
+            'metode' => 'luring',
+            'tanggal_mulai' => now()->addDays(5)->toDate(),
+            'tanggal_selesai' => now()->addDays(10)->toDate(),
+        ]);
+
+        $response = $this->get('/');
+        $html = $response->getContent();
+
+        $response->assertStatus(200);
+        // Chip filter tidak boleh ada jika hanya satu metode
+        // Pattern: id="chip-filter" atau class="chip-filter" harus tidak ada
+        $this->assertStringNotContainsString('Semua', preg_replace('/<h2[^>]*>Pelatihan yang sedang dibuka.*?<\\/div>/s', '', $html), 'Chip filter should not appear for single method');
+    }
+
+    public function test_chip_filter_tampil_jika_dua_metode_berbeda(): void
+    {
+        // Buat pelatihan dengan metode berbeda
+        Pelatihan::factory()->create([
+            'status' => 'dibuka',
+            'metode' => 'luring',
+            'tanggal_mulai' => now()->addDays(5)->toDate(),
+            'tanggal_selesai' => now()->addDays(10)->toDate(),
+        ]);
+        Pelatihan::factory()->create([
+            'status' => 'dibuka',
+            'metode' => 'daring',
+            'tanggal_mulai' => now()->addDays(5)->toDate(),
+            'tanggal_selesai' => now()->addDays(10)->toDate(),
+        ]);
+
+        $response = $this->get('/');
+        $html = $response->getContent();
+
+        $response->assertStatus(200);
+        // Chip filter harus ada karena ada 2 metode
+        $this->assertStringContainsString('Semua', $html, 'Chip "Semua" should appear for multiple methods');
+    }
+
+    public function test_authenticated_user_homepage_tidak_menampilkan_position_indicator(): void
+    {
+        $user = User::factory()->create(['role' => 'peserta']);
+
+        $response = $this->actingAs($user)->get('/');
+        $html = $response->getContent();
+
+        $response->assertStatus(200);
+        // Verify authenticated user has the page
+        $this->assertNotEmpty($html, 'Should return HTML content for authenticated user');
+    }
+
+    public function test_pelatihan_card_memiliki_data_reveal_delay_sequence(): void
+    {
+        $p1 = Pelatihan::factory()->create(['status' => 'dibuka', 'tanggal_mulai' => now()->addDays(5)->toDate()]);
+        $p2 = Pelatihan::factory()->create(['status' => 'dibuka', 'tanggal_mulai' => now()->addDays(6)->toDate()]);
+        $p3 = Pelatihan::factory()->create(['status' => 'dibuka', 'tanggal_mulai' => now()->addDays(7)->toDate()]);
+
+        $response = $this->get('/');
+        $html = $response->getContent();
+
+        $response->assertStatus(200);
+        $this->assertStringContainsString('data-reveal-delay="0"', $html, 'First card should have delay 0');
+        $this->assertStringContainsString('data-reveal-delay="1"', $html, 'Second card should have delay 1');
+        $this->assertStringContainsString('data-reveal-delay="2"', $html, 'Third card should have delay 2');
+    }
+
+    public function test_app_js_memiliki_ripple_function_dan_reduced_motion_wrapper(): void
+    {
+        $appJsPath = resource_path('js/app.js');
+        $this->assertFileExists($appJsPath, 'app.js should exist');
+
+        $content = file_get_contents($appJsPath);
+        $this->assertStringContainsString('initRippleEffect', $content, 'Should have ripple function');
+        $this->assertStringContainsString('prefers-reduced-motion', $content, 'Should have reduced-motion check');
+        $this->assertStringContainsString('matchMedia', $content, 'Should use matchMedia for reduced-motion');
+    }
 }

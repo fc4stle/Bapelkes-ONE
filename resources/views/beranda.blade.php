@@ -27,29 +27,29 @@
                 @auth
                     @if (auth()->user()->isStaf())
                         <!-- Tombol Utama untuk Staf -->
-                        <a href="{{ route('panitia.dashboard') }}" class="inline-block px-6 py-3 rounded-full font-semibold text-sm transition-colors hover:opacity-90 bg-[var(--color-gold-soft)] text-[var(--color-text)]">
+                        <a href="{{ route('panitia.dashboard') }}" class="inline-block px-6 py-3 rounded-full font-semibold text-sm transition-all duration-120 hover:opacity-90 active:scale-[0.97] focus:ring-2 focus:ring-offset-2 focus:ring-[var(--color-primary)] bg-[var(--color-gold-soft)] text-[var(--color-text)]">
                             Rekap Panitia
                         </a>
                         <!-- Tombol Sekunder untuk Staf -->
-                        <a href="{{ route('pelatihans.index') }}" class="inline-block px-6 py-3 rounded-full font-semibold text-sm border border-white/50 text-white transition-colors hover:bg-white/10">
+                        <a href="{{ route('pelatihans.index') }}" class="inline-block px-6 py-3 rounded-full font-semibold text-sm border border-white/50 text-white transition-all duration-120 hover:bg-white/10 active:scale-[0.97] focus:ring-2 focus:ring-offset-2 focus:ring-white/50">
                             Kelola Pelatihan
                         </a>
                     @else
                         <!-- Tombol Utama untuk Peserta -->
-                        <a href="{{ route('pelatihan.katalog') }}" class="inline-block px-6 py-3 rounded-full font-semibold text-sm transition-colors hover:opacity-90 bg-[var(--color-gold-soft)] text-[var(--color-text)]">
+                        <a href="{{ route('pelatihan.katalog') }}" data-ripple class="inline-block px-6 py-3 rounded-full font-semibold text-sm transition-all duration-120 hover:opacity-90 active:scale-[0.97] focus:ring-2 focus:ring-offset-2 focus:ring-[var(--color-primary)] bg-[var(--color-gold-soft)] text-[var(--color-text)]">
                             Lihat Katalog
                         </a>
                         <!-- Tombol Sekunder untuk Peserta -->
-                        <a href="{{ route('pendaftarans.index') }}" class="inline-block px-6 py-3 rounded-full font-semibold text-sm border border-white/50 text-white transition-colors hover:bg-white/10">
+                        <a href="{{ route('pendaftarans.index') }}" class="inline-block px-6 py-3 rounded-full font-semibold text-sm border border-white/50 text-white transition-all duration-120 hover:bg-white/10 active:scale-[0.97] focus:ring-2 focus:ring-offset-2 focus:ring-white/50">
                             Pendaftaran Saya
                         </a>
                     @endif
                 @else
                     <!-- Tombol untuk Tamu -->
-                    <a href="{{ route('pelatihan.katalog') }}" class="inline-block px-6 py-3 rounded-full font-semibold text-sm transition-colors hover:opacity-90 bg-[var(--color-gold-soft)] text-[var(--color-text)]">
+                    <a href="{{ route('pelatihan.katalog') }}" data-ripple class="inline-block px-6 py-3 rounded-full font-semibold text-sm transition-all duration-120 hover:opacity-90 active:scale-[0.97] focus:ring-2 focus:ring-offset-2 focus:ring-[var(--color-primary)] bg-[var(--color-gold-soft)] text-[var(--color-text)]">
                         Lihat Katalog
                     </a>
-                    <a href="{{ route('register') }}" class="inline-block px-6 py-3 rounded-full font-semibold text-sm border border-white/50 text-white transition-colors hover:bg-white/10">
+                    <a href="{{ route('register') }}" class="inline-block px-6 py-3 rounded-full font-semibold text-sm border border-white/50 text-white transition-all duration-120 hover:bg-white/10 active:scale-[0.97] focus:ring-2 focus:ring-offset-2 focus:ring-white/50">
                         Daftar Akun
                     </a>
                     <!-- Tautan kecil "Sudah punya akun? Masuk" -->
@@ -167,54 +167,89 @@
                     </div>
 
                     @if ($pelatihanDibuka->count() > 0)
-                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                            @foreach ($pelatihanDibuka as $index => $pelatihan)
-                                <div data-reveal data-reveal-delay="{{ $index }}" class="p-6 rounded-lg border" style="background-color: white; border-color: var(--color-line);">
-                                    <!-- Nama Pelatihan -->
-                                    <h3 class="text-lg font-bold mb-2" style="color: var(--color-text);">
-                                        {{ $pelatihan->nama }}
-                                    </h3>
+                        <!-- Chip Filter -->
+                        @php
+                            $metodes = $pelatihanDibuka->pluck('metode')->unique();
+                        @endphp
+                        @if ($metodes->count() > 1)
+                            <div x-data="{ filter: 'semua' }" class="mb-6 flex flex-wrap gap-2">
+                                <button @click="filter = 'semua'" :class="{ 'opacity-100': filter === 'semua', 'opacity-50': filter !== 'semua' }" class="px-4 py-2 rounded-full font-semibold text-sm transition-all duration-200 active:scale-[0.97]" style="background-color: var(--color-primary); color: white;">
+                                    Semua
+                                </button>
+                                @foreach ($metodes as $metode)
+                                    <button @click="filter = '{{ $metode->value }}'" :class="{ 'opacity-100': filter === '{{ $metode->value }}', 'opacity-50': filter !== '{{ $metode->value }}' }" class="px-4 py-2 rounded-full font-semibold text-sm transition-all duration-200 active:scale-[0.97]" style="background-color: var(--color-primary); color: white;">
+                                        {{ $metode->label() }}
+                                    </button>
+                                @endforeach
+                            </div>
+                        @endif
 
-                                    <!-- Tanggal -->
-                                    <p class="text-sm mb-2" style="color: var(--color-muted);">
-                                        <span style="font-weight: 500;">Tanggal:</span> 
-                                        {{ $pelatihan->tanggal_mulai?->format('d M Y') ?? '-' }}
-                                    </p>
+                        <div class="mb-6 overflow-x-auto snap-x snap-mandatory md:overflow-x-hidden">
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:grid">
+                                @foreach ($pelatihanDibuka as $index => $pelatihan)
+                                    <div data-reveal data-reveal-delay="{{ $index }}" data-training-card :class="{ 'hidden': filter !== 'semua' && filter !== '{{ $pelatihan->metode->value }}' }" class="flex-shrink-0 md:flex-shrink w-[85%] md:w-full p-6 rounded-lg border relative overflow-hidden transition-all duration-200 hover:translate-y-[-2px] hover:shadow-lg active:scale-[0.98] snap-center" style="background-color: white; border-color: var(--color-line);">
+                                        <!-- Stretched Link ke Detail -->
+                                        <a href="{{ route('pelatihan.detail', $pelatihan) }}" class="absolute inset-0 z-0" aria-label="Detail {{ $pelatihan->nama }}"></a>
 
-                                    <!-- Lokasi -->
-                                    <p class="text-sm mb-2" style="color: var(--color-muted);">
-                                        <span style="font-weight: 500;">Lokasi:</span> 
-                                        {{ $pelatihan->lokasi ?? '-' }}
-                                    </p>
-
-                                    <!-- Metode -->
-                                    <p class="text-sm mb-4" style="color: var(--color-muted);">
-                                        <span style="font-weight: 500;">Metode:</span> 
-                                        {{ $pelatihan->metode->label() }}
-                                    </p>
-
-                                    <!-- Kuota -->
-                                    <div class="mb-4 p-3 rounded-lg" style="background-color: var(--color-bg);">
-                                        <div class="flex justify-between items-center mb-2">
-                                            <span class="text-sm font-medium" style="color: var(--color-text);">
-                                                Sisa Kuota
-                                            </span>
-                                            @php
-                                                $sisa = $pelatihan->sisaKuota();
-                                                $warna = $sisa > 10 ? 'var(--color-success)' : ($sisa > 0 ? 'var(--color-warning)' : 'var(--color-danger)');
-                                            @endphp
-                                            <span class="text-sm font-bold" style="color: {{ $warna }};">
-                                                {{ $sisa }} dari {{ $pelatihan->kuota }}
+                                        <!-- Content (z-10 agar bisa diklik) -->
+                                        <div class="relative z-10">
+                                        <!-- Nama Pelatihan + Arrow -->
+                                        <div class="flex justify-between items-start mb-2 group">
+                                            <h3 class="text-lg font-bold flex-1" style="color: var(--color-text);">
+                                                {{ $pelatihan->nama }}
+                                            </h3>
+                                            <span class="ml-2 transition-transform duration-200 group-hover:translate-x-1" style="color: var(--color-primary);">
+                                                →
                                             </span>
                                         </div>
-                                    </div>
 
-                                    <!-- Tombol Detail -->
-                                    <a href="{{ route('pelatihan.detail', $pelatihan) }}" class="inline-block w-full text-center px-4 py-2 rounded-full font-semibold text-sm text-white transition-colors hover:opacity-90" style="background-color: var(--color-primary);">
-                                        Lihat detail
-                                    </a>
+                                        <!-- Tanggal -->
+                                        <p class="text-sm mb-2" style="color: var(--color-muted);">
+                                            <span style="font-weight: 500;">Tanggal:</span> 
+                                            {{ $pelatihan->tanggal_mulai?->format('d M Y') ?? '-' }}
+                                        </p>
+
+                                        <!-- Lokasi -->
+                                        <p class="text-sm mb-2" style="color: var(--color-muted);">
+                                            <span style="font-weight: 500;">Lokasi:</span> 
+                                            {{ $pelatihan->lokasi ?? '-' }}
+                                        </p>
+
+                                        <!-- Metode -->
+                                        <p class="text-sm mb-4" style="color: var(--color-muted);">
+                                            <span style="font-weight: 500;">Metode:</span> 
+                                            {{ $pelatihan->metode->label() }}
+                                        </p>
+
+                                        <!-- Kuota Bar dengan Animasi Fill -->
+                                        @php
+                                            $sisa = $pelatihan->sisaKuota();
+                                            $warna = $sisa > 10 ? 'var(--color-success)' : ($sisa > 0 ? 'var(--color-warning)' : 'var(--color-danger)');
+                                            $persen = ($pelatihan->kuota - $sisa) / $pelatihan->kuota * 100;
+                                        @endphp
+                                        <div class="mb-4 p-3 rounded-lg" style="background-color: var(--color-bg);" data-quota-persen="{{ round($persen, 2) }}">
+                                            <div class="flex justify-between items-center mb-2">
+                                                <span class="text-sm font-medium" style="color: var(--color-text);">
+                                                    Sisa Kuota
+                                                </span>
+                                                <span class="text-sm font-bold" style="color: {{ $warna }};">
+                                                    {{ $sisa }} dari {{ $pelatihan->kuota }}
+                                                </span>
+                                            </div>
+                                            <!-- Bar Kuota dengan animasi fill -->
+                                            <div class="h-1.5 rounded-full overflow-hidden" style="background-color: color-mix(in srgb, {{ $warna }} 20%, white);">
+                                                <div class="h-full transition-all duration-700" style="background-color: {{ $warna }}; width: 0%;" data-quota-fill></div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Tombol Detail (untuk aksesibilitas) -->
+                                        <a href="{{ route('pelatihan.detail', $pelatihan) }}" class="stretched-link relative z-20 inline-block w-full text-center px-4 py-2 rounded-full font-semibold text-sm text-white transition-all duration-120 active:scale-[0.97] focus:ring-2 focus:ring-offset-2 focus:ring-[var(--color-primary)]" style="background-color: var(--color-primary);">
+                                            Lihat detail
+                                        </a>
+                                    </div>
                                 </div>
                             @endforeach
+                            </div>
                         </div>
                     @else
                         <div class="p-8 rounded-lg text-center" style="background-color: white; border: 1px solid var(--color-line);">
@@ -419,12 +454,12 @@
                                 class="w-full text-left flex items-center justify-between py-2 font-semibold transition-colors"
                                 style="color: var(--color-text);"
                             >
-                                <span>Siapa yang bisa mendaftar pelatihan?</span>
-                                <span x-show="!open">+</span>
-                                <span x-show="open">-</span>
+                                <span>Bagaimana cara mendaftar pelatihan?</span>
+                                <span x-show="!open" class="transition-transform duration-300">+</span>
+                                <span x-show="open" class="transition-transform duration-300" style="transform: rotate(45deg);">+</span>
                             </button>
-                            <div x-show="open" class="mt-4 pt-4 border-t text-sm" style="border-color: var(--color-line); color: var(--color-muted);">
-                                Semua petugas kesehatan dari instansi kesehatan di provinsi DIY dapat mendaftar, baik dari puskesmas, rumah sakit, maupun dinas kesehatan.
+                            <div x-collapse x-show="open" class="mt-4 pt-4 border-t text-sm" style="border-color: var(--color-line); color: var(--color-muted);">
+                                Kunjungi halaman katalog pelatihan, pilih pelatihan yang ingin Anda ikuti, dan klik tombol Daftar. Anda akan diminta untuk melengkapi data diri Anda sebelum pendaftaran dikonfirmasi.
                             </div>
                         </div>
 
@@ -436,10 +471,10 @@
                                 style="color: var(--color-text);"
                             >
                                 <span>Berapa biaya untuk mengikuti pelatihan?</span>
-                                <span x-show="!open">+</span>
-                                <span x-show="open">-</span>
+                                <span x-show="!open" class="transition-transform duration-300">+</span>
+                                <span x-show="open" class="transition-transform duration-300" style="transform: rotate(45deg);">+</span>
                             </button>
-                            <div x-show="open" class="mt-4 pt-4 border-t text-sm" style="border-color: var(--color-line); color: var(--color-muted);">
+                            <div x-collapse x-show="open" class="mt-4 pt-4 border-t text-sm" style="border-color: var(--color-line); color: var(--color-muted);">
                                 Informasi mengenai biaya pelatihan dapat ditanyakan langsung ke panitia. Hubungi kami di bapelkes@jogjaprov.go.id atau telepon 0274 497253.
                             </div>
                         </div>
@@ -452,10 +487,10 @@
                                 style="color: var(--color-text);"
                             >
                                 <span>Bagaimana cara tahu apakah saya diterima?</span>
-                                <span x-show="!open">+</span>
-                                <span x-show="open">-</span>
+                                <span x-show="!open" class="transition-transform duration-300">+</span>
+                                <span x-show="open" class="transition-transform duration-300" style="transform: rotate(45deg);">+</span>
                             </button>
-                            <div x-show="open" class="mt-4 pt-4 border-t text-sm" style="border-color: var(--color-line); color: var(--color-muted);">
+                            <div x-collapse x-show="open" class="mt-4 pt-4 border-t text-sm" style="border-color: var(--color-line); color: var(--color-muted);">
                                 Panitia akan memverifikasi pendaftaran Anda. Anda akan menerima notifikasi di dashboard ketika status pendaftaran berubah.
                             </div>
                         </div>
@@ -468,18 +503,65 @@
                                 style="color: var(--color-text);"
                             >
                                 <span>Bagaimana cara mengunduh sertifikat?</span>
-                                <span x-show="!open">+</span>
-                                <span x-show="open">-</span>
+                                <span x-show="!open" class="transition-transform duration-300">+</span>
+                                <span x-show="open" class="transition-transform duration-300" style="transform: rotate(45deg);">+</span>
                             </button>
-                            <div x-show="open" class="mt-4 pt-4 border-t text-sm" style="border-color: var(--color-line); color: var(--color-muted);">
+                            <div x-collapse x-show="open" class="mt-4 pt-4 border-t text-sm" style="border-color: var(--color-line); color: var(--color-muted);">
                                 Setelah pelatihan selesai dan Anda hadir penuh, sertifikat akan tersedia di dashboard Anda. Klik tombol Unduh Sertifikat dari menu pendaftaran Anda.
                             </div>
                         </div>
                     </div>
                 </div>
 
+                <!-- Lokasi dan Kontak -->
+                <div data-reveal data-reveal-delay="7" class="mb-12" data-section="lokasi">
+                    <h2 class="text-2xl font-bold mb-6" style="color: var(--color-text);">
+                        Lokasi dan Kontak
+                    </h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- Foto Gedung -->
+                        <div>
+                            <img src="{{ asset('images/gedung-saraswati.jpeg') }}" alt="Gedung Saraswati Bapelkes" class="w-full h-64 object-cover rounded-xl" loading="lazy">
+                        </div>
+
+                        <!-- Informasi Kontak -->
+                        <div class="flex flex-col justify-center space-y-4">
+                            <div>
+                                <p class="text-sm font-medium mb-1" style="color: var(--color-muted);">
+                                    Alamat
+                                </p>
+                                <p style="color: var(--color-text);">
+                                    Jl. Raya Solo km 12,8, Tirtomartani, Kalasan, Sleman
+                                </p>
+                            </div>
+
+                            <div>
+                                <p class="text-sm font-medium mb-2" style="color: var(--color-muted);">
+                                    Hubungi Kami
+                                </p>
+                                <div class="space-y-2">
+                                    <a href="mailto:bapelkes@jogjaprov.go.id" data-copy class="inline-block px-4 py-2 rounded-full font-semibold text-sm transition-all duration-120 active:scale-[0.97]" style="background-color: var(--color-bg); color: var(--color-text);">
+                                        bapelkes@jogjaprov.go.id
+                                    </a>
+                                    <br>
+                                    <a href="tel:+6274497253" data-copy class="inline-block px-4 py-2 rounded-full font-semibold text-sm transition-all duration-120 active:scale-[0.97]" style="background-color: var(--color-bg); color: var(--color-text);">
+                                        0274 497253
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div>
+                                <a href="https://www.google.com/maps/search/Jl.+Raya+Solo+km+12.8+Tirtomartani+Kalasan+Sleman" target="_blank" rel="noopener" class="inline-block px-6 py-3 rounded-full font-semibold text-sm text-white transition-all duration-120 active:scale-[0.97]" style="background-color: var(--color-primary);">
+                                    Buka di Peta
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Ajakan Akhir -->
-                <div data-reveal data-reveal-delay="7" class="rounded-lg p-8 text-center" style="background-color: var(--color-primary);">
+                <div data-reveal data-reveal-delay="8" class="rounded-lg p-8 text-center" style="background-color: var(--color-primary);" data-section="call-to-action-final">
                     <h2 class="text-2xl font-bold mb-4 text-white">
                         Siap ikut pelatihan?
                     </h2>
