@@ -287,6 +287,10 @@
                                     <p class="text-sm mb-4" style="color: var(--color-muted);">
                                         <span style="font-weight: 500;">Dimulai:</span> 
                                         {{ $pelatihan->tanggal_mulai->format('d M Y') }}
+                                        @php $hariLagi = now()->diffInDays($pelatihan->tanggal_mulai) @endphp
+                                        @if ($hariLagi >= 0)
+                                            <br><span style="font-size: 0.875rem;">dalam {{ $hariLagi }} hari</span>
+                                        @endif
                                     </p>
                                     <a href="{{ route('pelatihan.detail', $pelatihan) }}" class="inline-block w-full text-center px-4 py-2 rounded-full font-semibold text-sm text-white transition-colors hover:opacity-90" style="background-color: var(--color-primary);">
                                         Lihat detail

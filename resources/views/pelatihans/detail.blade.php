@@ -7,7 +7,7 @@
 
     <div class="py-12">
         <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-[var(--color-surface)] shadow rounded-[var(--radius-card)]">
+            <div class="bg-[var(--color-surface)] shadow rounded-[var(--radius-card)]" data-reveal>
                 <div class="px-4 py-5 sm:p-6">
 
                     <div class="flex items-start justify-between">
@@ -67,7 +67,7 @@
                                 <x-primary-button type="button" disabled>Kuota Penuh</x-primary-button>
                             @else
                                 <a href="{{ route('register') }}">
-                                    <x-primary-button type="button">Daftar Akun</x-primary-button>
+                                    <x-primary-button type="button" data-ripple>Daftar Akun</x-primary-button>
                                 </a>
                                 <!-- Tautan kecil untuk login -->
                                 <a href="{{ route('login') }}" class="inline-block text-sm mt-3" style="color: var(--color-primary);">

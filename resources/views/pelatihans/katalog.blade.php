@@ -88,9 +88,9 @@
                     </div>
                 @endif
             @else
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[var(--sp-4)]">
-                    @foreach ($pelatihans as $pelatihan)
-                        <x-card variant="{{ $pelatihan->isFull() ? 'unavailable' : 'normal' }}">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[var(--sp-4)]" data-reveal>
+                    @foreach ($pelatihans as $index => $pelatihan)
+                        <x-card variant="{{ $pelatihan->isFull() ? 'unavailable' : 'normal' }}" interactive="true" data-training-card :data-reveal-delay="$index">
                             <h3 class="font-semibold text-[var(--color-text)]">{{ $pelatihan->nama }}</h3>
                             @if ($pelatihan->deskripsi)
                                 <p class="text-[var(--fs-caption)] text-[var(--color-muted)] mt-1">{{ Str::limit($pelatihan->deskripsi, 60) }}</p>
@@ -109,7 +109,7 @@
                                 @endif
 
                                 @if (! $pelatihan->isFull())
-                                    <a href="{{ route('pelatihan.detail', $pelatihan) }}">
+                                    <a href="{{ route('pelatihan.detail', $pelatihan) }}" class="stretched-link">
                                         <x-primary-button type="button">Lihat Detail</x-primary-button>
                                     </a>
                                 @endif
