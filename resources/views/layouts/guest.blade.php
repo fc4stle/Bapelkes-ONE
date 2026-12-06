@@ -22,7 +22,7 @@
 
         <div class="min-h-screen lg:grid lg:grid-cols-2">
             <!-- Panel Kiri (Desktop Only) - Foto Gedung Saraswati -->
-            <div class="hidden lg:flex flex-col justify-between p-12 xl:p-16 lg:overflow-y-auto relative" style="background: linear-gradient(to bottom, rgba(0, 50, 63, 0.45), rgba(0, 72, 88, 0.92)), url('/images/jogjakes-emblem-putih.png') right -4% center / 520px no-repeat;" data-brand="panel">
+            <div class="hidden lg:flex flex-col justify-between p-12 xl:p-16 lg:overflow-y-auto relative brand-bg" data-brand="panel">
                 <!-- Top: Logo Putih -->
                 <div>
                     <img src="/images/jogjakes-logo-putih.png" alt="JOGJAKES Health Training Center" class="h-20 mb-12" />
@@ -55,7 +55,7 @@
             <!-- Panel Kanan (Form Area) -->
             <div class="flex items-center justify-center px-4 py-8 sm:py-12 lg:py-12 lg:px-12 relative" style="background-color: var(--color-bg);">
                 <!-- Mobile Hero (Foto) -->
-                <div class="lg:hidden absolute top-0 left-0 w-full h-32 sm:h-40" style="background: linear-gradient(to bottom, rgba(0, 50, 63, 0.45), rgba(0, 72, 88, 0.92)), url('/images/jogjakes-emblem-putih.png') right -4% center / 520px no-repeat; overflow: hidden;">
+                <div class="lg:hidden absolute top-0 left-0 w-full h-32 sm:h-40 brand-bg brand-bg--compact" style="overflow: hidden;">
                     <img src="/images/jogjakes-emblem-putih.png" alt="JOGJAKES" class="h-8 absolute top-4 left-4" />
                 </div>
 
