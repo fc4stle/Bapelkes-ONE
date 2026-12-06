@@ -21,7 +21,7 @@
         <x-flash type="error" />
 
         <div class="min-h-screen lg:grid lg:grid-cols-2">
-            <!-- Panel Kiri (Desktop Only) - Foto Gedung Saraswati -->
+            <!-- Panel Kiri (Desktop Only) - Brand -->
             <div class="hidden lg:flex flex-col justify-between p-12 xl:p-16 lg:overflow-y-auto relative brand-bg" data-brand="panel">
                 <!-- Top: Logo Putih -->
                 <div>
@@ -44,11 +44,6 @@
                     <p class="text-lg text-white max-w-md">
                         Daftar pelatihan, cetak kartu peserta, isi presensi, dan ambil sertifikat dari satu tempat.
                     </p>
-
-                    <!-- Bottom: Copyright Gambar -->
-                    <div class="mt-16 text-xs text-white opacity-70">
-                        Gambar: Gedung Saraswati, Bapelkes DIY
-                    </div>
                 </div>
             </div>
 
@@ -74,14 +69,18 @@
                     <!-- Contact Block -->
                     <div style="border-top: 1px solid var(--color-line); padding-top: 36px;">
                         <p class="font-bold mb-2" style="color: var(--color-text); font-size: 15px;">
-                            Balai Pelatihan Kesehatan DIY
+                            JOGJAKES Health Training Center
                         </p>
+                        @if(config('portal.kontak_alamat'))
                         <p class="text-sm mb-2" style="color: var(--color-muted); line-height: 1.5;">
-                            Jl. Raya Solo km 12,8, Tirtomartani, Kalasan, Sleman
+                            {{ config('portal.kontak_alamat') }}
                         </p>
+                        @endif
+                        @if(config('portal.kontak_email') || config('portal.kontak_telepon'))
                         <p class="text-sm" style="color: var(--color-muted);">
-                            bapelkes@jogjaprov.go.id <span style="color: var(--color-line);">|</span> 0274 497253
+                            @if(config('portal.kontak_email')){{ config('portal.kontak_email') }}@endif@if(config('portal.kontak_email') && config('portal.kontak_telepon')) <span style="color: var(--color-line);">|</span> @endif@if(config('portal.kontak_telepon')){{ config('portal.kontak_telepon') }}@endif
                         </p>
+                        @endif
                     </div>
                 </div>
             </div>
