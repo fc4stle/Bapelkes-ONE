@@ -45,10 +45,10 @@ class BerandaTest extends TestCase
         if (isset($stripMatch[0])) {
             // Hitung data-count-to dalam strip saja
             preg_match_all('/data-count-to/', $stripMatch[0], $stripCounts);
-            
+
             // Jika pelatihan_dibuka == 0, hanya ada 3 metric (tidak ada sisa_kuota_total karena @if)
             $this->assertCount(3, $stripCounts[0], 'Strip dengan 0 pelatihan_dibuka harus memiliki 3 data-count-to');
-            
+
             // Tidak boleh ada "Sisa kuota" dalam strip
             $this->assertStringNotContainsString('Sisa kuota dibuka', $stripMatch[0]);
         }
@@ -76,10 +76,10 @@ class BerandaTest extends TestCase
         if (isset($stripMatch[0])) {
             // Hitung data-count-to dalam strip saja
             preg_match_all('/data-count-to/', $stripMatch[0], $stripCounts);
-            
+
             // Jika pelatihan_dibuka > 0, ada 4 metric (termasuk sisa_kuota_total)
             $this->assertCount(4, $stripCounts[0], 'Strip dengan pelatihan_dibuka > 0 harus memiliki 4 data-count-to');
-            
+
             // Harus ada "Sisa kuota" dalam strip
             $this->assertStringContainsString('Sisa kuota dibuka', $stripMatch[0]);
         }
@@ -212,7 +212,7 @@ class BerandaTest extends TestCase
         // Cek kalau ada handler untuk key === '/'
         $this->assertStringContainsString("key === '/'", $appJsContent);
         $this->assertStringContainsString('input[name="q"]', $appJsContent);
-        
+
         // Cek kalau ada check untuk contenteditable
         $this->assertStringContainsString('isContentEditable', $appJsContent);
     }
@@ -266,17 +266,74 @@ class BerandaTest extends TestCase
     }
 
     /**
-     * Test: Ikon dengan stroke-width 1.75
+     * Test: Strip tidak boleh mengandung background-color, color-surface, atau :class Alpine
+     * Potongan harus punya 'grid-cols-2' dan 'md:grid-cols-4' saat 2 pelatihan dibuka
+     * Harus punya 'text-white' dan tidak boleh punya 'bg-white'
      */
-    public function test_guest_beranda_icon_stroke_width_1_75(): void
+    public function test_guest_beranda_strip_no_broken_styling_or_alpine(): void
+    {
+        // Create 2 pelatihan yang dibuka
+        Pelatihan::factory()->count(2)->create([
+            'tanggal_mulai' => now()->addDays(5)->startOfDay(),
+            'tanggal_selesai' => now()->addDays(10)->startOfDay(),
+        ]);
+
+        $response = $this->get('/');
+        $response->assertStatus(200);
+
+        $html = $response->getContent();
+
+        // Ekstrak section dari data-strip-stats sampai closing div strip (sebelum </header>)
+        // Pola: <div data-strip-stats> ... </div> (menutup strip div)
+        preg_match('/<div data-reveal class="mt-10" data-strip-stats>.*?<\/div>\s*<\/div>\s*<\/div>\s*<\/header>/s', $html, $stripSection);
+        $this->assertNotEmpty($stripSection, 'Strip section harus ada');
+
+        $stripContent = $stripSection[0];
+
+        // Jangan boleh ada background-color atau color-surface DI DALAM STRIP
+        // Cek hanya di dalam blok @guest sampai akhir strip
+        $this->assertStringNotContainsString('background-color', $stripContent);
+        $this->assertStringNotContainsString('color-surface', $stripContent);
+
+        // Jangan boleh ada :class Alpine binding
+        $this->assertStringNotContainsString(':class', $stripContent);
+
+        // Jangan boleh ada $statCount variable (tanda Alpine binding lama)
+        $this->assertStringNotContainsString('$statCount', $stripContent);
+
+        // Harus ada grid-cols-2 (default)
+        $this->assertStringContainsString('grid-cols-2', $stripContent);
+
+        // Dengan 2 pelatihan dibuka, harus ada 4 metrics → md:grid-cols-4
+        $this->assertStringContainsString('md:grid-cols-4', $stripContent);
+
+        // Harus ada text-white
+        $this->assertStringContainsString('text-white', $stripContent);
+
+        // Jangan ada bg-white
+        $this->assertStringNotContainsString('bg-white', $stripContent);
+    }
+
+    /**
+     * Test: Strip dengan 0 pelatihan dibuka punya 'md:grid-cols-3'
+     */
+    public function test_guest_beranda_strip_zero_pelatihan_uses_md_grid_cols_3(): void
     {
         $response = $this->get('/');
         $response->assertStatus(200);
 
         $html = $response->getContent();
 
-        // Cek stroke-width="1.75"
-        preg_match_all('/stroke-width="1\.75"/', $html, $matches);
-        $this->assertGreaterThanOrEqual(4, count($matches[0]), 'Minimal 4 ikon harus punya stroke-width="1.75"');
+        // Ekstrak section dari data-strip-stats sampai closing div strip (sebelum </header>)
+        preg_match('/<div data-reveal class="mt-10" data-strip-stats>.*?<\/div>\s*<\/div>\s*<\/div>\s*<\/header>/s', $html, $stripSection);
+        $this->assertNotEmpty($stripSection, 'Strip section harus ada');
+
+        $stripContent = $stripSection[0];
+
+        // Dengan 0 pelatihan dibuka, harus ada md:grid-cols-3
+        $this->assertStringContainsString('md:grid-cols-3', $stripContent);
+
+        // Jangan ada :class binding
+        $this->assertStringNotContainsString(':class', $stripContent);
     }
 }

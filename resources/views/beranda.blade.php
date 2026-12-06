@@ -63,83 +63,29 @@
 
             <!-- BAGIAN 1: Strip Angka Menyatu dengan Band (hanya tamu) -->
             @guest
+                @php
+                    $metrik = [
+                        ['label' => 'Pelatihan dibuka', 'nilai' => $stats['pelatihan_dibuka']],
+                        ['label' => 'Total pelatihan', 'nilai' => $stats['total_pelatihan_pernah']],
+                        ['label' => 'Peserta terverifikasi', 'nilai' => $stats['peserta_terverifikasi']],
+                    ];
+                    if ($stats['pelatihan_dibuka'] > 0) {
+                        $metrik[] = ['label' => 'Sisa kuota dibuka', 'nilai' => $stats['sisa_kuota_total']];
+                    }
+                @endphp
                 <div data-reveal class="mt-10" data-strip-stats>
-                    @php
-                        $showStats = true;
-                        $statCount = 4;
-                        if ($stats['pelatihan_dibuka'] == 0) {
-                            $showStats = true;
-                            $statCount = 3;
-                        }
-                    @endphp
-                    <div class="grid gap-px" :class="$statCount === 3 ? 'grid-cols-2 md:grid-cols-3' : 'grid-cols-2 md:grid-cols-4'" style="background-color: var(--color-line);">
-                        <!-- Pelatihan Dibuka -->
-                        <div class="py-4 px-4 text-left" style="background-color: var(--color-surface);">
-                            @if ($stats['pelatihan_dibuka'] == 0)
-                                <div class="text-3xl font-semibold text-white opacity-70" data-count-to="0">
-                                    0
+                    <div class="overflow-hidden">
+                        <div class="grid grid-cols-2 {{ count($metrik) === 3 ? 'md:grid-cols-3' : 'md:grid-cols-4' }} -ml-px -mt-px">
+                            @foreach ($metrik as $m)
+                                <div class="py-4 px-4 border-t border-l border-white/20">
+                                    <div class="text-3xl font-semibold text-white {{ $m['nilai'] == 0 ? 'opacity-70' : '' }}" data-count-to="{{ $m['nilai'] }}">{{ $m['nilai'] }}</div>
+                                    <p class="text-xs mt-1 band-sub">{{ $m['label'] }}</p>
+                                    @if ($m['nilai'] == 0)
+                                        <p class="text-xs text-white/70">belum ada</p>
+                                    @endif
                                 </div>
-                                <p class="text-xs text-white mt-1" style="color: var(--color-line);">Pelatihan dibuka</p>
-                                <p class="text-xs text-white/70">belum ada</p>
-                            @else
-                                <div class="text-3xl font-semibold text-white" data-count-to="{{ $stats['pelatihan_dibuka'] }}">
-                                    {{ $stats['pelatihan_dibuka'] }}
-                                </div>
-                                <p class="text-xs text-white mt-1 band-sub">Pelatihan dibuka</p>
-                            @endif
+                            @endforeach
                         </div>
-
-                        <!-- Garis Pemisah (kiri sel ke-2) -->
-                        <!-- Total Pelatihan Pernah -->
-                        <div class="py-4 px-4 text-left border-l border-white/20" style="background-color: var(--color-surface);">
-                            @if ($stats['total_pelatihan_pernah'] == 0)
-                                <div class="text-3xl font-semibold text-white opacity-70" data-count-to="0">
-                                    0
-                                </div>
-                                <p class="text-xs text-white mt-1" style="color: var(--color-line);">Total pelatihan</p>
-                                <p class="text-xs text-white/70">belum ada</p>
-                            @else
-                                <div class="text-3xl font-semibold text-white" data-count-to="{{ $stats['total_pelatihan_pernah'] }}">
-                                    {{ $stats['total_pelatihan_pernah'] }}
-                                </div>
-                                <p class="text-xs text-white mt-1 band-sub">Total pelatihan</p>
-                            @endif
-                        </div>
-
-                        <!-- HP: garis atas untuk baris ke-2 -->
-                        <!-- Peserta Terverifikasi (sel ke-1 baris ke-2) -->
-                        <div class="py-4 px-4 text-left md:border-l md:border-white/20 border-t md:border-t-0 border-white/20" style="background-color: var(--color-surface);">
-                            @if ($stats['peserta_terverifikasi'] == 0)
-                                <div class="text-3xl font-semibold text-white opacity-70" data-count-to="0">
-                                    0
-                                </div>
-                                <p class="text-xs text-white mt-1" style="color: var(--color-line);">Peserta terverifikasi</p>
-                                <p class="text-xs text-white/70">belum ada</p>
-                            @else
-                                <div class="text-3xl font-semibold text-white" data-count-to="{{ $stats['peserta_terverifikasi'] }}">
-                                    {{ $stats['peserta_terverifikasi'] }}
-                                </div>
-                                <p class="text-xs text-white mt-1 band-sub">Peserta terverifikasi</p>
-                            @endif
-                        </div>
-
-                        <!-- Sisa Kuota Total (hanya tampil kalau pelatihan_dibuka > 0) -->
-                        @if ($stats['pelatihan_dibuka'] > 0)
-                            <div class="py-4 px-4 text-left border-l border-white/20 md:border-t-0 border-t md:border-t-0 border-white/20" style="background-color: var(--color-surface);">
-                                @if ($stats['sisa_kuota_total'] == 0)
-                                    <div class="text-3xl font-semibold text-white opacity-70" data-count-to="0">
-                                        0
-                                    </div>
-                                    <p class="text-xs text-white mt-1" style="color: var(--color-line);">Sisa kuota dibuka</p>
-                                    <p class="text-xs text-white/70">belum ada</p>
-                                @else
-                                    <div class="text-3xl font-semibold text-white" data-count-to="{{ $stats['sisa_kuota_total'] }}">
-                                        {{ $stats['sisa_kuota_total'] }}
-                                    </div>
-                                    <p class="text-xs text-white mt-1 band-sub">Sisa kuota dibuka</p>
-                                @endif
-                            </div>
-                        @endif
                     </div>
                 </div>
             @endguest
