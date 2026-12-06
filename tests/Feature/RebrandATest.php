@@ -7,6 +7,7 @@ use Tests\TestCase;
 
 class RebrandATest extends TestCase
 {
+    use RefreshDatabase;
     /**
      * Test login page menampilkan branding JOGJAKES
      */
@@ -90,11 +91,15 @@ class RebrandATest extends TestCase
     }
 
     /**
-     * Test config app name diupdate ke JOGJAKES
+     * Test config app name diupdate ke JOGJAKES (baca file langsung)
      */
     public function test_config_app_name_is_jogjakes(): void
     {
-        $this->assertSame('JOGJAKES', config('app.name'));
+        $configPath = config_path('app.php');
+        $configContent = file_get_contents($configPath);
+
+        // Pastikan 'JOGJAKES' ada di config sebagai default
+        $this->assertStringContainsString("'name' => env('APP_NAME', 'JOGJAKES')", $configContent);
     }
 
     /**

@@ -140,7 +140,8 @@ class PageHeaderComponentTest extends TestCase
     }
 
     /**
-     * Test: Dashboard HTML TIDAK memuat uppercase tracking-wider
+     * Test: Dashboard HTML TIDAK memuat uppercase tracking-wider DI HEADER CONTENT
+     * (Note: navigation sekarang memiliki uppercase tracking-wider untuk subtitle JOGJAKES)
      */
     public function test_dashboard_table_header_no_uppercase(): void
     {
@@ -150,9 +151,17 @@ class PageHeaderComponentTest extends TestCase
 
         $response->assertStatus(200);
 
+        // Extract hanya konten dashboard utama (setelah nav), bukan navigation
+        $content = $response->getContent();
+        // Cari posisi navigation selesai (sebelum main content)
+        $navEnd = strpos($content, '</nav>');
+        if ($navEnd !== false) {
+            $content = substr($content, $navEnd + 6); // Skip </nav>
+        }
+
         $this->assertStringNotContainsString(
             'uppercase tracking-wider',
-            $response->getContent(),
+            $content,
             'Dashboard table headers should not have uppercase tracking-wider'
         );
     }

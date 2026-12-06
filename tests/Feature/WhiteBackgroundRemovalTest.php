@@ -11,7 +11,7 @@ class WhiteBackgroundRemovalTest extends TestCase
     use RefreshDatabase;
 
     /**
-     * Test that app layout includes theme-color meta tag
+     * Test that app layout includes theme-color meta tag with JOGJAKES color
      */
     public function test_app_layout_has_theme_color_meta(): void
     {
@@ -19,17 +19,19 @@ class WhiteBackgroundRemovalTest extends TestCase
 
         $response = $this->actingAs($user)->get(route('dashboard'));
 
-        $response->assertSee('<meta name="theme-color" content="#0F4C3A">', escape: false);
+        $response->assertSee('<meta name="theme-color" content="#004858">', escape: false);
+        $response->assertDontSee('#0F4C3A', escape: false);
     }
 
     /**
-     * Test that guest layout includes theme-color meta tag
+     * Test that guest layout includes theme-color meta tag with JOGJAKES color
      */
     public function test_guest_layout_has_theme_color_meta(): void
     {
         $response = $this->get(route('login'));
 
-        $response->assertSee('<meta name="theme-color" content="#0F4C3A">', escape: false);
+        $response->assertSee('<meta name="theme-color" content="#004858">', escape: false);
+        $response->assertDontSee('#0F4C3A', escape: false);
     }
 
     /**

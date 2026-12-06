@@ -267,16 +267,16 @@ class ApplicationBrandingTest extends TestCase
     }
 
     /**
-     * Guest layout memiliki panel kiri dengan logo dan foto gedung
+     * Guest layout memiliki panel kiri dengan emblem dan logo JOGJAKES
      */
     public function test_guest_layout_has_branded_left_panel(): void
     {
         $response = $this->get(route('login'));
 
         $response->assertStatus(200);
-        $response->assertSee('logo-bapelkes-putih.png');
-        $response->assertSee('gedung-saraswati.jpeg');
-        $response->assertSee('Portal Pelatihan Terpadu');
+        $response->assertSee('jogjakes-logo-putih.png');
+        $response->assertSee('jogjakes-emblem-putih.png');
+        $response->assertSee('JOGJAKES Health Training Center');
     }
 
     /**

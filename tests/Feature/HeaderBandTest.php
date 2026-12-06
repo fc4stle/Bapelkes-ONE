@@ -20,8 +20,11 @@ class HeaderBandTest extends TestCase
 
         $response->assertStatus(200);
         $response->assertSee('data-brand="band"', false);
+        // Beranda masih memiliki gedung-saraswati.jpeg (akan dihapus di bagian B)
         $response->assertSee('/images/gedung-saraswati.jpeg');
-        $response->assertSee('/images/logo-bapelkes-putih.png');
+        // Navigation menampilkan emblem JOGJAKES, bukan logo-bapelkes
+        $response->assertSee('jogjakes-emblem-putih.png');
+        $response->assertDontSee('/images/logo-bapelkes-putih.png');
     }
 
     /**
