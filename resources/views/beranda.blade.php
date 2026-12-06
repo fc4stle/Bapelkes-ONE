@@ -253,7 +253,7 @@
 
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                             @foreach ($segaraDimulai as $pelatihan)
-                                <div class="p-6 rounded-lg border" style="background-color: white; border-color: var(--color-line);">
+                                <div data-reveal data-reveal-delay="{{ $loop->index }}" class="p-6 rounded-lg border" style="background-color: white; border-color: var(--color-line);">
                                     <h3 class="text-lg font-bold mb-2" style="color: var(--color-text);">
                                         {{ $pelatihan->nama }}
                                     </h3>

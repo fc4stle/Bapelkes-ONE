@@ -4,6 +4,8 @@ import '@fontsource/poppins/500.css';
 import '@fontsource/poppins/600.css';
 import '@fontsource/poppins/700.css';
 
+import './interaksi';
+
 import Alpine from 'alpinejs';
 
 window.Alpine = Alpine;
@@ -24,6 +26,10 @@ document.addEventListener('DOMContentLoaded', function () {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('is-visible');
+            // Setelah selesai muncul, hapus jeda inline supaya efek hover tidak ikut tertunda
+            const el = entry.target;
+            const sisaJeda = parseInt(el.style.transitionDelay, 10) || 0;
+            setTimeout(() => { el.style.transitionDelay = ''; el.classList.add('reveal-done'); }, sisaJeda + 800);
             observer.unobserve(entry.target); // Hanya sekali
           }
         });
