@@ -112,7 +112,15 @@ class PelatihanController extends Controller
     {
         $sudahDaftar = Auth::user()?->pendaftaranPelatihan($pelatihan);
 
-        return view('pelatihans.detail', compact('pelatihan', 'sudahDaftar'));
+        // Pelatihan terbuka lain yang belum selesai (maksimal 3, terdekat dulu)
+        $lainnya = Pelatihan::where('status', StatusPelatihan::Dibuka)
+            ->where('id', '!=', $pelatihan->id)
+            ->belumSelesai()
+            ->orderBy('tanggal_mulai')
+            ->limit(3)
+            ->get();
+
+        return view('pelatihans.detail', compact('pelatihan', 'sudahDaftar', 'lainnya'));
     }
 
     /**
