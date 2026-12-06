@@ -20,7 +20,7 @@
                             Kuota: {{ $pelatihan->jumlahPendaftar() }} / {{ $pelatihan->kuota }}
                         </p>
                         <div class="mt-4 flex gap-3 flex-wrap">
-                            <a href="{{ route('pelatihan.presensi', $pelatihan) }}" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500">
+                            <a href="{{ route('pelatihan.presensi', $pelatihan) }}" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[var(--color-primary)]">
                                 <svg class="mr-2 h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
                                     <path d="M10.5 1.5H5.75A2.25 2.25 0 003.5 3.75v12.5A2.25 2.25 0 005.75 18.5h8.5a2.25 2.25 0 002.25-2.25V6.5m-11-3v3m8-3v3m-8 3.75h8m-8 3h8m-8 3h5" />
                                 </svg>
@@ -56,7 +56,7 @@
                     </div>
 
                     @if (session('success'))
-                        <div class="mb-4 rounded-md bg-green-50 p-4 text-sm text-green-700">
+                        <div class="mb-4 rounded-md tone-success p-4 text-sm">
                             {{ session('success') }}
                         </div>
                     @endif
@@ -74,14 +74,14 @@
                             $jumlahDiverifikasi = $pendaftarans->where('status_verifikasi', 'diverifikasi')->count();
                             $jumlahHadir = $pendaftarans->where('status_verifikasi', 'diverifikasi')->filter(fn($p) => $p->hadir_at !== null)->count();
                         @endphp
-                        <div class="mb-4 p-4 rounded-md bg-blue-50 border border-blue-200">
-                            <p class="text-sm text-blue-900">
+                        <div class="mb-4 p-4 rounded-md tone-info border">
+                            <p class="text-sm">
                                 <strong>Ringkasan Kehadiran:</strong> {{ $jumlahHadir }} dari {{ $jumlahDiverifikasi }} peserta terverifikasi sudah hadir
                             </p>
                         </div>
 
                         <div class="overflow-x-auto">
-                            <table class="min-w-full divide-y divide-gray-200">
+                            <table class="min-w-full divide-y divide-[var(--color-line)]">
                                 <thead class="bg-[var(--color-bg)]">
                                     <tr>
                                         <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-[var(--color-muted)] uppercase tracking-wider">Peserta</th>
@@ -92,7 +92,7 @@
                                         <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-[var(--color-muted)] uppercase tracking-wider">Aksi</th>
                                     </tr>
                                 </thead>
-                                <tbody class="tabel-institusi bg-white divide-y divide-gray-200">
+                                <tbody class="tabel-institusi bg-white divide-y divide-[var(--color-line)]">
                                     @foreach ($pendaftarans as $pendaftaran)
                                         <tr>
                                             <td class="px-6 py-4 whitespace-nowrap">
@@ -108,23 +108,23 @@
                                             </td>
                                             <td class="px-6 py-4 whitespace-nowrap">
                                                 @if ($pendaftaran->isDiverifikasi())
-                                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Terverifikasi</span>
+                                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full tone-success">Terverifikasi</span>
                                                 @elseif ($pendaftaran->isDitolak())
-                                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">Ditolak</span>
+                                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full tone-danger">Ditolak</span>
                                                     @if ($pendaftaran->alasan_penolakan)
                                                         <p class="mt-1 text-xs text-[var(--color-muted)] max-w-xs">{{ Str::limit($pendaftaran->alasan_penolakan, 60) }}</p>
                                                     @endif
                                                 @else
-                                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">Belum Diverifikasi</span>
+                                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full tone-warning">Belum Diverifikasi</span>
                                                 @endif
                                             </td>
                                             <td class="px-6 py-4 whitespace-nowrap">
                                                 @if ($pendaftaran->hadir_at)
-                                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
+                                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full tone-success">
                                                         Hadir {{ $pendaftaran->hadir_at->format('H:i d M') }}
                                                     </span>
                                                 @else
-                                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-[var(--color-text)]">Belum</span>
+                                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full tone-neutral">Belum</span>
                                                 @endif
                                             </td>
                                             <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
@@ -132,31 +132,31 @@
                                                     <form action="{{ route('pendaftarans.verifikasi', $pendaftaran) }}" method="POST" class="inline">
                                                         @csrf
                                                         @method('PATCH')
-                                                        <button type="submit" class="inline-flex items-center px-3 py-1.5 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500">
+                                                        <button type="submit" class="inline-flex items-center px-3 py-1.5 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[var(--color-primary)]">
                                                             Verifikasi
                                                         </button>
                                                     </form>
 
-                                                    <button type="button" onclick="document.getElementById('tolak-modal-{{ $pendaftaran->id }}').showModal()" class="ml-2 inline-flex items-center px-3 py-1.5 border border-[var(--color-line)] text-sm font-medium rounded-md shadow-sm text-[var(--color-text)] bg-white hover:bg-[var(--color-bg)] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500">
+                                                    <button type="button" onclick="document.getElementById('tolak-modal-{{ $pendaftaran->id }}').showModal()" class="ml-2 inline-flex items-center px-3 py-1.5 border border-[var(--color-line)] text-sm font-medium rounded-md shadow-sm text-[var(--color-text)] bg-white hover:bg-[var(--color-bg)] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[var(--color-danger)]">
                                                         Tolak
                                                     </button>
 
-                                                    <dialog id="tolak-modal-{{ $pendaftaran->id }}" class="rounded-lg shadow-xl p-0 backdrop:bg-gray-500/50">
+                                                    <dialog id="tolak-modal-{{ $pendaftaran->id }}" class="rounded-lg shadow-xl p-0 backdrop:bg-black/50">
                                                         <form method="POST" action="{{ route('pendaftarans.tolak', $pendaftaran) }}" class="p-6">
                                                             @csrf
                                                             @method('PATCH')
                                                             <h3 class="text-lg font-medium text-[var(--color-text)] mb-4">Tolak Pendaftaran</h3>
                                                             <p class="text-sm text-[var(--color-muted)] mb-4">Anda akan menolak pendaftaran <strong>{{ $pendaftaran->data_diri['nama'] ?? 'peserta' }}</strong>.</p>
                                                             <div class="mb-4">
-                                                                <label for="alasan_penolakan_{{ $pendaftaran->id }}" class="block text-sm font-medium text-[var(--color-text)]">Alasan Penolakan <span class="text-red-500">*</span></label>
-                                                                <textarea name="alasan_penolakan" id="alasan_penolakan_{{ $pendaftaran->id }}" rows="3" required class="mt-1 block w-full rounded-md border-[var(--color-line)] shadow-sm focus:border-red-500 focus:ring-red-500 sm:text-sm border px-3 py-2" placeholder="Tuliskan alasan penolakan..."></textarea>
+                                                                <label for="alasan_penolakan_{{ $pendaftaran->id }}" class="block text-sm font-medium text-[var(--color-text)]">Alasan Penolakan <span class="text-[var(--color-danger)]">*</span></label>
+                                                                <textarea name="alasan_penolakan" id="alasan_penolakan_{{ $pendaftaran->id }}" rows="3" required class="mt-1 block w-full rounded-md border-[var(--color-line)] shadow-sm focus:border-[var(--color-danger)] focus:ring-[var(--color-danger)] sm:text-sm border px-3 py-2" placeholder="Tuliskan alasan penolakan..."></textarea>
                                                                 @error('alasan_penolakan')
-                                                                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                                                                    <p class="mt-1 text-sm text-[var(--color-danger)]">{{ $message }}</p>
                                                                 @enderror
                                                             </div>
                                                             <div class="flex justify-end space-x-3">
                                                                 <button type="button" onclick="this.closest('dialog').close()" class="inline-flex items-center px-4 py-2 border border-[var(--color-line)] shadow-sm text-sm font-medium rounded-md text-[var(--color-text)] bg-white hover:bg-[var(--color-bg)]">Batal</button>
-                                                                <button type="submit" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-red-600 hover:bg-red-700">Tolak Pendaftaran</button>
+                                                                <button type="submit" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-[var(--color-danger)] hover:opacity-90">Tolak Pendaftaran</button>
                                                             </div>
                                                         </form>
                                                     </dialog>

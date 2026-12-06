@@ -31,7 +31,7 @@
             </div>
         @else
             <div class="overflow-x-auto">
-                <table class="min-w-full divide-y divide-gray-200">
+                <table class="min-w-full divide-y divide-[var(--color-line)]">
                     <thead class="bg-[var(--color-bg)]">
                         <tr>
                             <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-[var(--color-muted)] uppercase tracking-wider">Nama</th>
@@ -43,7 +43,7 @@
                             <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-[var(--color-muted)] uppercase tracking-wider">Aksi</th>
                         </tr>
                     </thead>
-                    <tbody class="tabel-institusi bg-white divide-y divide-gray-200">
+                    <tbody class="tabel-institusi bg-white divide-y divide-[var(--color-line)]">
                         @foreach ($pelatihans as $pelatihan)
                             <tr>
                                 <td class="px-6 py-4 whitespace-nowrap">
@@ -74,15 +74,15 @@
                                 <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                                     <a href="{{ route('pelatihans.show', $pelatihan) }}" class="mr-3" style="color: var(--color-primary);">Lihat</a>
                                     <a href="{{ route('pelatihan.pendaftar', $pelatihan) }}" class="mr-3" style="color: var(--color-primary);">Pendaftar</a>
-                                    <a href="{{ route('pelatihan.presensi', $pelatihan) }}" class="text-green-600 hover:text-green-900 mr-3">Presensi</a>
+                                    <a href="{{ route('pelatihan.presensi', $pelatihan) }}" class="text-[var(--color-primary)] hover:text-[var(--color-primary-hover)] mr-3">Presensi</a>
                                     @if ($pelatihan->status->value === 'selesai')
                                         <a href="{{ route('tiyas.hasil', $pelatihan) }}" class="text-[var(--color-primary)] hover:opacity-80 mr-3">Hasil TIYAS</a>
                                     @endif
-                                    <a href="{{ route('pelatihans.edit', $pelatihan) }}" class="text-yellow-600 hover:text-yellow-900 mr-3">Edit</a>
+                                    <a href="{{ route('pelatihans.edit', $pelatihan) }}" class="text-[var(--color-warning)] hover:text-[var(--color-text)] mr-3">Edit</a>
                                     <form action="{{ route('pelatihans.destroy', $pelatihan) }}" method="POST" class="inline" onsubmit="return confirm('Yakin ingin menghapus pelatihan ini?')">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="text-red-600 hover:text-red-900">Hapus</button>
+                                        <button type="submit" class="text-[var(--color-danger)] hover:opacity-80">Hapus</button>
                                     </form>
                                 </td>
                             </tr>

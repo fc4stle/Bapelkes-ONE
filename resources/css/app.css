@@ -559,3 +559,10 @@ main a:hover {
 }
 
 /* ========== END HEADER BAND ========== */
+
+/* Nada status berbasis warna JOGJAKES (pengganti warna Tailwind bawaan) */
+.tone-success { background-color: color-mix(in srgb, var(--color-success) 12%, white); color: var(--color-success); border-color: color-mix(in srgb, var(--color-success) 25%, white); }
+.tone-warning { background-color: color-mix(in srgb, var(--color-warning) 14%, white); color: color-mix(in srgb, var(--color-warning) 65%, black); border-color: color-mix(in srgb, var(--color-warning) 30%, white); }
+.tone-danger  { background-color: color-mix(in srgb, var(--color-danger) 10%, white); color: var(--color-danger); border-color: color-mix(in srgb, var(--color-danger) 25%, white); }
+.tone-info    { background-color: var(--color-primary-soft); color: var(--color-primary); border-color: var(--color-line); }
+.tone-neutral { background-color: var(--color-bg); color: var(--color-text); border-color: var(--color-line); }

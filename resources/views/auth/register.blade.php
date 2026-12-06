@@ -6,7 +6,7 @@
         </p>
     </div>
 
-    <p class="text-sm mb-4 p-3 rounded-[var(--radius-card)]" style="background-color: #f0fdf4; color: #15803d;">
+    <p class="text-sm mb-4 p-3 rounded-[var(--radius-card)]" style="background-color: var(--color-primary-soft); color: var(--color-success);">
         Akun baru otomatis berperan sebagai peserta.
     </p>
 

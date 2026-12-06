@@ -30,8 +30,8 @@
                     </div>
 
                     @if (session('success'))
-                        <div class="mb-4 rounded-md bg-green-50 p-4 text-sm text-green-700 flex items-center">
-                            <svg class="h-5 w-5 mr-2 text-green-400" viewBox="0 0 20 20" fill="currentColor">
+                        <div class="mb-4 rounded-md tone-success p-4 text-sm flex items-center">
+                            <svg class="h-5 w-5 mr-2 text-[var(--color-success)]" viewBox="0 0 20 20" fill="currentColor">
                                 <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
                             </svg>
                             {{ session('success') }}
@@ -39,8 +39,8 @@
                     @endif
 
                     @if (session('error'))
-                        <div class="mb-4 rounded-md bg-red-50 p-4 text-sm text-red-700 flex items-center">
-                            <svg class="h-5 w-5 mr-2 text-red-400" viewBox="0 0 20 20" fill="currentColor">
+                        <div class="mb-4 rounded-md tone-danger p-4 text-sm text-[var(--color-danger)] flex items-center">
+                            <svg class="h-5 w-5 mr-2 text-[var(--color-danger)]" viewBox="0 0 20 20" fill="currentColor">
                                 <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
                             </svg>
                             {{ session('error') }}
@@ -48,8 +48,8 @@
                     @endif
 
                     @if (session('warning'))
-                        <div class="mb-4 rounded-md bg-yellow-50 p-4 text-sm text-yellow-700 flex items-center">
-                            <svg class="h-5 w-5 mr-2 text-yellow-400" viewBox="0 0 20 20" fill="currentColor">
+                        <div class="mb-4 rounded-md tone-warning p-4 text-sm flex items-center">
+                            <svg class="h-5 w-5 mr-2 text-[var(--color-accent)]" viewBox="0 0 20 20" fill="currentColor">
                                 <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
                             </svg>
                             {{ session('warning') }}
@@ -58,14 +58,14 @@
 
                     <div x-data="scanQrData()" x-init="initScanData()">
                         <!-- Kartu Kehadiran -->
-                        <div class="mb-8 p-4 bg-blue-50 border border-blue-200 rounded-lg">
-                            <h3 class="font-semibold text-blue-900 mb-3">Kehadiran</h3>
-                            <p class="text-lg font-bold text-blue-900 mb-3">
+                        <div class="mb-8 p-4 tone-info border rounded-lg">
+                            <h3 class="font-semibold mb-3">Kehadiran</h3>
+                            <p class="text-lg font-bold mb-3">
                                 <span x-text="currentHadirCount"></span> dari <span x-text="totalCount"></span> peserta hadir
                             </p>
                             <div class="space-y-2">
                                 <template x-for="item in hadirList" :key="item.id">
-                                    <div class="flex items-center justify-between text-sm bg-white p-2 rounded border border-blue-100">
+                                    <div class="flex items-center justify-between text-sm bg-white p-2 rounded border border-[var(--color-line)]">
                                         <span class="font-medium text-[var(--color-text)]" x-text="item.nama"></span>
                                         <span class="text-[var(--color-muted)]" x-text="item.hadir_at"></span>
                                     </div>
@@ -83,11 +83,11 @@
                             </div>
 
                             <!-- Hasil Scan (Di atas video) -->
-                            <div x-show="scanResult" class="mb-4 p-4 rounded-lg" :class="scanResult?.type === 'success' ? 'bg-green-50 border border-green-100' : (scanResult?.type === 'warning' ? 'bg-yellow-50 border border-yellow-100' : 'bg-red-50 border border-red-100')">
+                            <div x-show="scanResult" class="mb-4 p-4 rounded-lg" :class="scanResult?.type === 'success' ? 'tone-success border' : (scanResult?.type === 'warning' ? 'tone-warning border' : 'tone-danger border')">
                                 <div class="flex flex-col gap-3">
                                     <div>
-                                        <p class="text-lg font-bold" :class="scanResult?.type === 'success' ? 'text-green-800' : (scanResult?.type === 'warning' ? 'text-yellow-800' : 'text-red-800')" x-text="scanResult?.pesan"></p>
-                                        <p x-show="scanResult?.nama" class="text-sm mt-1" :class="scanResult?.type === 'success' ? 'text-green-700' : (scanResult?.type === 'warning' ? 'text-yellow-700' : 'text-red-700')" x-text="'Peserta: ' + scanResult?.nama"></p>
+                                        <p class="text-lg font-bold" :class="scanResult?.type === 'success' ? '' : ''" x-text="scanResult?.pesan"></p>
+                                        <p x-show="scanResult?.nama" class="text-sm mt-1" :class="scanResult?.type === 'success' ? '' : ''" x-text="'Peserta: ' + scanResult?.nama"></p>
                                     </div>
                                     <button type="button"
                                         @click="continueScan()"
@@ -125,10 +125,10 @@
                                     </button>
                                 </div>
 
-                                <div x-show="cameraError" class="p-4 bg-red-50 border-t border-red-100">
-                                    <p class="text-sm text-red-700 font-medium mb-2">Kamera tidak dapat diakses</p>
-                                    <p class="text-xs text-red-600 mb-3" x-text="cameraError"></p>
-                                    <p class="text-xs text-red-600">Gunakan form input manual di bawah untuk melanjutkan presensi.</p>
+                                <div x-show="cameraError" class="p-4 tone-danger border-t border-[var(--color-line)]">
+                                    <p class="text-sm text-[var(--color-danger)] font-medium mb-2">Kamera tidak dapat diakses</p>
+                                    <p class="text-xs text-[var(--color-danger)] mb-3" x-text="cameraError"></p>
+                                    <p class="text-xs text-[var(--color-danger)]">Gunakan form input manual di bawah untuk melanjutkan presensi.</p>
                                 </div>
                             </div>
                         </div>
@@ -143,7 +143,7 @@
                                     placeholder="Masukkan kode dari QR/Scanner"
                                     autofocus>
                                 @error('kode_presensi')
-                                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                                    <p class="mt-1 text-sm text-[var(--color-danger)]">{{ $message }}</p>
                                 @enderror
                             </div>
 

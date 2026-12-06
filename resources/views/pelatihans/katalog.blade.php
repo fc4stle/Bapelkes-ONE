@@ -51,7 +51,7 @@
                 <div class="flex items-center gap-[var(--sp-3)]">
                     <x-primary-button type="submit" data-no-loading>Cari</x-primary-button>
                     @if ($hasCriteria)
-                        <a href="{{ route('pelatihan.katalog') }}" class="text-sm font-medium text-[var(--color-muted)] hover:text-[var(--color-text)] px-3 py-2 rounded-[var(--radius-btn)] hover:bg-gray-100">Reset</a>
+                        <a href="{{ route('pelatihan.katalog') }}" class="text-sm font-medium text-[var(--color-muted)] hover:text-[var(--color-text)] px-3 py-2 rounded-[var(--radius-btn)] hover:bg-[var(--color-primary-soft)]">Reset</a>
                     @endif
                 </div>
             </form>

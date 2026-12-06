@@ -6,7 +6,7 @@
     </div>
 
     @if (session('status') == 'verification-link-sent')
-        <div class="mb-4 font-medium text-sm p-3 rounded-[var(--radius-card)]" style="background-color: #f0fdf4; color: #15803d;">
+        <div class="mb-4 font-medium text-sm p-3 rounded-[var(--radius-card)]" style="background-color: var(--color-primary-soft); color: var(--color-success);">
             Tautan verifikasi baru telah dikirim ke alamat email yang Anda berikan saat mendaftar.
         </div>
     @endif
