@@ -78,7 +78,15 @@
                         @endif
                         @if(config('portal.kontak_email') || config('portal.kontak_telepon'))
                         <p class="text-sm" style="color: var(--color-muted);">
-                            @if(config('portal.kontak_email')){{ config('portal.kontak_email') }}@endif@if(config('portal.kontak_email') && config('portal.kontak_telepon')) <span style="color: var(--color-line);">|</span> @endif@if(config('portal.kontak_telepon')){{ config('portal.kontak_telepon') }}@endif
+                            @if(config('portal.kontak_email'))
+                            {{ config('portal.kontak_email') }}
+                            @endif
+                            @if(config('portal.kontak_email') && config('portal.kontak_telepon'))
+                            <span style="color: var(--color-line);">|</span>
+                            @endif
+                            @if(config('portal.kontak_telepon'))
+                            {{ config('portal.kontak_telepon') }}
+                            @endif
                         </p>
                         @endif
                     </div>

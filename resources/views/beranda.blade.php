@@ -453,7 +453,20 @@
                                 <span x-show="open" class="transition-transform duration-300" style="transform: rotate(45deg);">+</span>
                             </button>
                             <div x-collapse x-show="open" class="mt-4 pt-4 border-t text-sm" style="border-color: var(--color-line); color: var(--color-muted);">
-                                Informasi mengenai biaya pelatihan dapat ditanyakan langsung ke panitia penyelenggara.@if(config('portal.kontak_email') || config('portal.kontak_telepon')) Hubungi kami di @if(config('portal.kontak_email'))<a href="mailto:{{ config('portal.kontak_email') }}">{{ config('portal.kontak_email') }}</a>@endif@if(config('portal.kontak_email') && config('portal.kontak_telepon')) atau @endif@if(config('portal.kontak_telepon'))telepon <a href="tel:{{ preg_replace('/[^0-9+]/', '', config('portal.kontak_telepon')) }}">{{ config('portal.kontak_telepon') }}</a>@endif.@endif
+                                Informasi mengenai biaya pelatihan dapat ditanyakan langsung ke panitia penyelenggara.
+                                @if(config('portal.kontak_email') || config('portal.kontak_telepon'))
+                                Hubungi kami di
+                                @if(config('portal.kontak_email'))
+                                <a href="mailto:{{ config('portal.kontak_email') }}">{{ config('portal.kontak_email') }}</a>
+                                @endif
+                                @if(config('portal.kontak_email') && config('portal.kontak_telepon'))
+                                atau
+                                @endif
+                                @if(config('portal.kontak_telepon'))
+                                telepon <a href="tel:{{ preg_replace('/[^0-9+]/', '', config('portal.kontak_telepon')) }}">{{ config('portal.kontak_telepon') }}</a>
+                                @endif
+                                .
+                                @endif
                             </div>
                         </div>
 
