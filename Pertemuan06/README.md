@@ -1,6 +1,6 @@
 # Pertemuan 6: Autentikasi, Otorisasi, Role, Middleware, Policy
 
-Implementasi praktik web Pertemuan 6 untuk Bapelkes-ONE: role-based access control (RBAC) dengan middleware, policy, dan authorization sesuai pola Laravel 13 modern.
+Implementasi praktik web Pertemuan 6 untuk jogjakes: role-based access control (RBAC) dengan middleware, policy, dan authorization sesuai pola Laravel 13 modern.
 
 ## Tujuan Pembelajaran
 
@@ -66,7 +66,7 @@ Memahami dan menerapkan:
 
 ### Setup Awal
 ```bash
-cd ~/projects/Bapelkes-ONE
+cd jogjakes
 
 # Install dependencies
 composer install
@@ -192,7 +192,7 @@ OK (23 tests, 61 assertions)
   - [Route Middleware Groups](https://laravel.com/docs/11.x/routing#route-groups)
   - [HTTP Tests](https://laravel.com/docs/11.x/http-tests)
 
-- **Bapelkes-ONE Docs**:
+- **jogjakes Docs**:
   - Migrasi role: `database/migrations/2026_09_10_082046_add_role_to_users_table.php`
   - Middleware: `app/Http/Middleware/RoleMiddleware.php`
   - Routes: `routes/web.php` (lines 20–56)

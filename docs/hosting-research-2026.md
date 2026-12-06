@@ -1,4 +1,4 @@
-# Riset Platform Hosting Alternatif untuk BAPELKES ONE (Laravel + Docker)
+# Riset Platform Hosting Alternatif untuk JOGJAKES (Laravel + Docker)
 
 **Tanggal riset:** 12 September 2026  
 **Sumber:** Halaman pricing resmi + dokumen resmi + forum komunitas + pengalaman langsung pengguna
@@ -26,7 +26,7 @@ Meskipun halaman pricing dan artikel resmi Render (render.com/articles/platforms
    > "You might also need to add a credit card before unlocking certain things."
 
 5. **Pengalaman langsung Alysa:**
-   > Saat mencoba deploy/signup Bapelkes-ONE ke Render, sistem meminta kartu kredit sebelum bisa lanjut.
+   > Saat mencoba deploy/signup jogjakes ke Render, sistem meminta kartu kredit sebelum bisa lanjut.
 
 **Kesimpulan:** Render TIDAK memenuhi kriteria "tanpa kartu kredit di semua tahap" untuk use case Web Service berbasis Docker/custom runtime. **Render GUGUR dari opsi.**
 
@@ -175,7 +175,7 @@ Karena SnapDeploy deploy dari GitHub repo yang berisi Dockerfile, **multi-stage 
 
 **Setup yang diperlukan:**
 1. Buat akun di koyeb.com (email saja, no CC)
-2. Connect GitHub repo Bapelkes-ONE
+2. Connect GitHub repo jogjakes
 3. Create New App → Runtime: Docker
 4. Region: Frankfurt
 5. Set environment variables (APP_KEY, DB connection string ke Supabase Singapore)
@@ -224,7 +224,7 @@ Karena SnapDeploy deploy dari GitHub repo yang berisi Dockerfile, **multi-stage 
 
 Jika setuju dengan rekomendasi Koyeb:
 1. Buat akun di koyeb.com (email saja, no CC)
-2. Connect GitHub repo Bapelkes-ONE
+2. Connect GitHub repo jogjakes
 3. Create New App → pilih repo → Runtime: Docker
 4. Pilih region: Frankfurt
 5. Set environment variables (APP_KEY, DB connection string ke Supabase, dll)

@@ -3,7 +3,7 @@
 **Mata Kuliah:** Praktik Aplikasi Web (INF60295)
 **Program Studi:** Teknologi Informasi S1, Fakultas Teknik, Universitas Negeri Yogyakarta
 **Dosen Pengampu:** Zaenal Mustofa, M.Kom.
-**Proyek:** BAPELKES ONE - portal terpadu pendaftaran pelatihan Bapelkes DIY
+**Proyek:** JOGJAKES - portal terpadu pendaftaran pelatihan JOGJAKES
 
 ## Anggota Kelompok
 
@@ -29,15 +29,15 @@
 
 ## Studi Kasus
 
-BAPELKES ONE - portal terpadu pendaftaran pelatihan untuk Bapelkes DIY. Ruang lingkup Pertemuan 3
+JOGJAKES - portal terpadu pendaftaran pelatihan untuk JOGJAKES. Ruang lingkup Pertemuan 3
 dibatasi ke alur inti: peserta mencari & mendaftar pelatihan, panitia memverifikasi pendaftar. Lihat
 `08-keputusan-desain.md` untuk alasan lengkap pemilihan scope.
 
 ## Tautan
 
-- Repositori: https://github.com/fc4stle/Bapelkes-ONE
+- Repositori: https://github.com/fc4stle/jogjakes
 - Prototipe: `10-prototipe-klik.pdf` (prototipe klik low-fidelity di repositori ini)
-- Deployment: https://bapelkes-one.vercel.app
+- Deployment: https://jogjakes.one
 
 ## Status
 

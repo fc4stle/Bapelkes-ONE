@@ -1,6 +1,6 @@
 # Design Token, Pertemuan 4
 
-BAPELKES ONE · Praktik Aplikasi Web INF60295 · Universitas Negeri Yogyakarta
+JOGJAKES · Praktik Aplikasi Web INF60295 · Universitas Negeri Yogyakarta
 
 Token disimpan sebagai CSS variables di `resources/css/app.css`, mengacu pada keputusan desain Pertemuan 3 (palet v5 editorial: indigo-emas-krem).
 

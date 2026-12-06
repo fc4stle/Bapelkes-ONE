@@ -1,6 +1,6 @@
 # Checklist Pengujian End-to-End, Pertemuan 5
 
-BAPELKES ONE · Praktik Aplikasi Web INF60295 · Universitas Negeri Yogyakarta
+JOGJAKES · Praktik Aplikasi Web INF60295 · Universitas Negeri Yogyakarta
 
 Pengujian dilakukan nyata lewat browser (Playwright, desktop 1280px & mobile 390px) terhadap aplikasi
 yang dijalankan lokal (`php artisan serve`) dengan database SQLite yang di-*fresh*-migrate dan di-seed

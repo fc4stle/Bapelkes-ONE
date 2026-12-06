@@ -1,6 +1,6 @@
 # CRUD "Booking", Pertemuan 5
 
-BAPELKES ONE · Praktik Aplikasi Web INF60295 · Universitas Negeri Yogyakarta
+JOGJAKES · Praktik Aplikasi Web INF60295 · Universitas Negeri Yogyakarta
 
 ## Pemetaan
 
@@ -58,7 +58,7 @@ Jobsheet Praktikum 6 meminta: sebelum `Booking::create()`, cek apakah `room_id` 
 baru tumpang tindih dengan booking lain yang `pending`/`approved`; jika bentrok, tolak dengan pesan error
 dekat field.
 
-BAPELKES ONE sudah punya mekanisme setara sejak sebelum Pertemuan 5, lewat `KamarService::alokasikanKamar()`
+JOGJAKES sudah punya mekanisme setara sejak sebelum Pertemuan 5, lewat `KamarService::alokasikanKamar()`
 dan `Kamar::tersediaUntukTanggal()`, bedanya, granularitasnya rentang tanggal (check-in/check-out),
 bukan jam (karena menginap di asrama, bukan meminjam ruang per jam), dan skema reaksinya **berbeda
 secara sengaja**: alih-alih menolak seluruh pengajuan pelatihan hanya karena asrama penuh, sistem tetap

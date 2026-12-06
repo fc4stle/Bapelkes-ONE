@@ -1,6 +1,6 @@
 # Inventori Komponen, Pertemuan 4
 
-BAPELKES ONE · Praktik Aplikasi Web INF60295 · Universitas Negeri Yogyakarta
+JOGJAKES · Praktik Aplikasi Web INF60295 · Universitas Negeri Yogyakarta
 
 ## Komponen yang Disesuaikan (sudah ada, diperbarui ke token)
 

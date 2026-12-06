@@ -1,6 +1,6 @@
 # Checklist Uji Antarmuka, Pertemuan 4
 
-BAPELKES ONE · Praktik Aplikasi Web INF60295 · Universitas Negeri Yogyakarta
+JOGJAKES · Praktik Aplikasi Web INF60295 · Universitas Negeri Yogyakarta
 
 Diuji pada: Chromium (Playwright), viewport desktop 1440×900 dan mobile 390×844, dengan akun contoh
 (`test@example.com`) dan 3 data pelatihan contoh. Bukti visual ada di `03-ui-screenshots.pdf`.

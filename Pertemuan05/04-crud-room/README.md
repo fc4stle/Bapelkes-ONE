@@ -1,11 +1,11 @@
 # CRUD "Room", Pertemuan 5
 
-BAPELKES ONE · Praktik Aplikasi Web INF60295 · Universitas Negeri Yogyakarta
+JOGJAKES · Praktik Aplikasi Web INF60295 · Universitas Negeri Yogyakarta
 
 ## Pemetaan
 
 Jobsheet Praktikum 4 meminta CRUD penuh (create, read, update, delete) untuk resource "Room" yang
-dikelola admin. Di BAPELKES ONE, resource yang setara adalah **Pelatihan**, dan CRUD-nya **sudah
+dikelola admin. Di JOGJAKES, resource yang setara adalah **Pelatihan**, dan CRUD-nya **sudah
 lengkap** sejak sebelum Pertemuan 5, dikerjakan oleh panitia melalui `PelatihanController`:
 
 | Operasi jobsheet | Implementasi nyata |
