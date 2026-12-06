@@ -11,7 +11,11 @@ class DashboardController extends Controller
     {
         $user = $request->user();
 
-        // Redirect staf (panitia/admin) ke panitia.dashboard
+        // Admin punya dasbor sendiri; panitia ke rekap panitia
+        if ($user->isAdmin()) {
+            return redirect()->route('admin.dashboard');
+        }
+
         if ($user->isStaf()) {
             return redirect()->route('panitia.dashboard');
         }

@@ -45,7 +45,7 @@
 
                         <!-- Dropdown "Lainnya" untuk menu tambahan -->
                         @php
-                            $isOtherMenuActive = request()->routeIs('panitia.statistik.*', 'panitia.asrama.*', 'admin.users.*', 'admin.aktivitas.*');
+                            $isOtherMenuActive = request()->routeIs('panitia.statistik.*', 'panitia.asrama.*');
                         @endphp
                         <x-dropdown align="left" width="48">
                             <x-slot name="trigger">
@@ -63,7 +63,26 @@
                                     Kelola Asrama
                                 </x-dropdown-link>
 
-                                @if (auth()->user()->isAdmin())
+                            </x-slot>
+                        </x-dropdown>
+
+                        @if (auth()->user()->isAdmin())
+                            @php
+                                $isAdminMenuActive = request()->routeIs('admin.*');
+                            @endphp
+                            <x-dropdown align="left" width="48">
+                                <x-slot name="trigger">
+                                    <button data-menu-admin class="inline-flex items-center h-10 px-3 whitespace-nowrap leading-none text-sm rounded-full border font-semibold transition-colors text-white {{ $isAdminMenuActive ? 'bg-white/20' : 'hover:bg-white/10' }}" style="border-color: var(--color-accent);">
+                                        <span class="me-2 h-2 w-2 rounded-full" style="background-color: var(--color-accent);"></span>
+                                        Administrasi
+                                    </button>
+                                </x-slot>
+
+                                <x-slot name="content">
+                                    <x-dropdown-link :href="route('admin.dashboard')" :active="request()->routeIs('admin.dashboard')" class="text-[var(--color-text)]">
+                                        Dasbor Admin
+                                    </x-dropdown-link>
+
                                     <x-dropdown-link :href="route('admin.users.index')" :active="request()->routeIs('admin.users.*')" class="text-[var(--color-text)]">
                                         Kelola Pengguna
                                     </x-dropdown-link>
@@ -71,9 +90,9 @@
                                     <x-dropdown-link :href="route('admin.aktivitas.index')" :active="request()->routeIs('admin.aktivitas.*')" class="text-[var(--color-text)]">
                                         Aktivitas
                                     </x-dropdown-link>
-                                @endif
-                            </x-slot>
-                        </x-dropdown>
+                                </x-slot>
+                            </x-dropdown>
+                        @endif
                     @else
                         <x-nav-link :href="route('pendaftarans.index')" :active="request()->routeIs('pendaftarans.index', 'pendaftarans.edit', 'pelatihan.daftar')" class="text-sm px-3 py-2">
                             Pendaftaran Saya
@@ -189,7 +208,7 @@
                             @if (auth()->user()->isPanitia())
                                 <span class="ms-2 hidden 2xl:inline-block px-2 py-1 text-xs font-semibold rounded-full" style="background-color: color-mix(in srgb, var(--color-primary) 15%, white); color: var(--color-primary);">Panitia</span>
                             @elseif (auth()->user()->isAdmin())
-                                <span class="ms-2 hidden 2xl:inline-block px-2 py-1 text-xs font-semibold rounded-full" style="background-color: color-mix(in srgb, var(--color-primary) 15%, white); color: var(--color-primary);">Admin</span>
+                                <span class="ms-2 hidden 2xl:inline-block px-2 py-1 text-xs font-semibold rounded-full" style="background-color: color-mix(in srgb, var(--color-accent) 22%, white); color: color-mix(in srgb, var(--color-accent) 55%, black);">Admin</span>
                             @else
                                 <span class="ms-2 hidden 2xl:inline-block px-2 py-1 text-xs font-semibold rounded-full" style="background-color: color-mix(in srgb, var(--color-success) 15%, white); color: var(--color-success);">Peserta</span>
                             @endif
@@ -278,6 +297,12 @@
                     </x-responsive-nav-link>
 
                     @if (auth()->user()->isAdmin())
+                        <div class="px-4 pt-3 pb-1 text-xs font-semibold uppercase tracking-wider" style="color: var(--color-accent);">Administrasi</div>
+
+                        <x-responsive-nav-link :href="route('admin.dashboard')" :active="request()->routeIs('admin.dashboard')" class="text-[var(--color-text)]">
+                            Dasbor Admin
+                        </x-responsive-nav-link>
+
                         <x-responsive-nav-link :href="route('admin.users.index')" :active="request()->routeIs('admin.users.*')" class="text-[var(--color-text)]">
                             Kelola Pengguna
                         </x-responsive-nav-link>

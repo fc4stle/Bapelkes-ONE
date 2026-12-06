@@ -35,6 +35,10 @@ class AuthenticatedSessionController extends Controller
             return redirect($intendedUrl);
         }
 
+        if ($user->isAdmin()) {
+            return redirect()->intended(route('admin.dashboard', absolute: false));
+        }
+
         if ($user->isStaf()) {
             return redirect()->intended(route('panitia.dashboard', absolute: false));
         }
