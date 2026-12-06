@@ -274,6 +274,7 @@ class BerandaTest extends TestCase
     {
         // Create 2 pelatihan yang dibuka
         Pelatihan::factory()->count(2)->create([
+            'status' => 'dibuka',
             'tanggal_mulai' => now()->addDays(5)->startOfDay(),
             'tanggal_selesai' => now()->addDays(10)->startOfDay(),
         ]);
