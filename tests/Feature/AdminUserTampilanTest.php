@@ -19,12 +19,11 @@ class AdminUserTampilanTest extends TestCase
 
         $html = $this->actingAs($admin)->get(route('admin.users.index'))->assertOk()->getContent();
 
-        $baris = [];
+        $baris = explode('<tr', $html);
         foreach (['Tuan Admin' => 'Admin', 'Nona Peserta' => 'Peserta', 'Pak Panitia' => 'Panitia'] as $nama => $peran) {
-            $mulai = strrpos($html, $nama); // kemunculan terakhir = baris tabel (nama admin juga ada di navigasi)
-            $this->assertNotFalse($mulai, "$nama tidak tampil");
-            $potong = substr($html, $mulai, 1500);
-            $this->assertMatchesRegularExpression('/rounded-full text-xs font-semibold"[^>]*>' . $peran . '<\/span>/', $potong, "Lencana $nama harus $peran");
+            $cocok = array_values(array_filter($baris, fn ($b) => str_contains($b, $nama) && str_contains($b, 'data-label="Peran"')));
+            $this->assertCount(1, $cocok, "Baris tabel $nama tidak ditemukan");
+            $this->assertMatchesRegularExpression('/rounded-full text-xs font-semibold"[^>]*>' . $peran . '<\/span>/', $cocok[0], "Lencana $nama harus $peran");
         }
     }
 

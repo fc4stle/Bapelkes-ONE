@@ -246,7 +246,7 @@ class PendaftaranLangkahBerikutnyaTest extends TestCase
     {
         $tanggalMulai = now()->addDays(2);
         $tanggalSelesai = now()->addDays(7);
-        $formatMulai = $tanggalMulai->format('d M');
+        $formatMulai = $tanggalMulai->translatedFormat('d M');
 
         $pelatihan = Pelatihan::factory()->create([
             'status' => 'dibuka',
@@ -276,7 +276,7 @@ class PendaftaranLangkahBerikutnyaTest extends TestCase
     {
         $tanggalMulai = now()->addDays(2);
         $tanggalSelesai = now()->addDays(7);
-        $formatSelesai = $tanggalSelesai->format('d M');
+        $formatSelesai = $tanggalSelesai->translatedFormat('d M');
 
         $pelatihan = Pelatihan::factory()->create([
             'status' => 'dibuka',
