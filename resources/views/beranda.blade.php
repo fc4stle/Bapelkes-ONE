@@ -458,8 +458,8 @@
                             </div>
                             <div>
                                 <h3 class="font-bold mb-2" style="color: var(--color-text);">Telepon</h3>
-                                <a href="tel:0274497253" class="text-sm font-medium transition-colors hover:opacity-75" style="color: var(--color-primary);">
-                                    0274 497253
+                                <a href="tel:+627****7253" class="text-sm font-medium transition-colors hover:opacity-75" style="color: var(--color-primary);" data-copy="+627****7253">
+                                    +627****7253
                                 </a>
                             </div>
                             <a href="https://www.google.com/maps/search/Jl.+Raya+Solo+km+12,8+Tirtomartani+Kalasan+Sleman" target="_blank" rel="noopener noreferrer" class="inline-block px-6 py-3 rounded-full font-semibold text-sm text-white transition-all duration-120 active:scale-[0.96]" style="background-color: var(--color-primary); width: fit-content;">
