@@ -34,31 +34,31 @@
                 <table class="min-w-full divide-y divide-[var(--color-line)]">
                     <thead class="bg-[var(--color-bg)]">
                         <tr>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-[var(--color-muted)] uppercase tracking-wider">Nama</th>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-[var(--color-muted)] uppercase tracking-wider">Tanggal</th>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-[var(--color-muted)] uppercase tracking-wider">Lokasi</th>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-[var(--color-muted)] uppercase tracking-wider">Kuota</th>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-[var(--color-muted)] uppercase tracking-wider">Metode</th>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-[var(--color-muted)] uppercase tracking-wider">Status</th>
-                            <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-[var(--color-muted)] uppercase tracking-wider">Aksi</th>
+                            <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-[var(--color-muted)] uppercase tracking-wider">Nama</th>
+                            <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-[var(--color-muted)] uppercase tracking-wider">Tanggal</th>
+                            <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-[var(--color-muted)] uppercase tracking-wider">Lokasi</th>
+                            <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-[var(--color-muted)] uppercase tracking-wider">Kuota</th>
+                            <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-[var(--color-muted)] uppercase tracking-wider">Metode</th>
+                            <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-[var(--color-muted)] uppercase tracking-wider">Status</th>
+                            <th scope="col" class="px-4 py-3 text-right text-xs font-medium text-[var(--color-muted)] uppercase tracking-wider">Aksi</th>
                         </tr>
                     </thead>
                     <tbody class="tabel-institusi bg-white divide-y divide-[var(--color-line)]">
                         @foreach ($pelatihans as $pelatihan)
                             <tr>
-                                <td class="px-6 py-4 whitespace-nowrap">
+                                <td class="px-4 py-4">
                                     <div class="text-sm font-medium text-[var(--color-text)]">{{ $pelatihan->nama }}</div>
                                     @if ($pelatihan->deskripsi)
                                         <div class="text-sm text-[var(--color-muted)] truncate max-w-xs">{{ Str::limit($pelatihan->deskripsi, 50) }}</div>
                                     @endif
                                 </td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-[var(--color-muted)]">
+                                <td class="px-4 py-4 text-sm text-[var(--color-muted)]">
                                     {{ $pelatihan->tanggal_mulai->translatedFormat('d M Y') }} - {{ $pelatihan->tanggal_selesai->translatedFormat('d M Y') }}
                                 </td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-[var(--color-muted)]">{{ $pelatihan->lokasi }}</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-[var(--color-muted)]">{{ $pelatihan->kuota }}</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-[var(--color-muted)]">{{ $pelatihan->metode->label() }}</td>
-                                <td class="px-6 py-4 whitespace-nowrap">
+                                <td class="px-4 py-4 text-sm text-[var(--color-muted)]">{{ $pelatihan->lokasi }}</td>
+                                <td class="px-4 py-4 text-sm text-[var(--color-muted)]">{{ $pelatihan->kuota }}</td>
+                                <td class="px-4 py-4 text-sm text-[var(--color-muted)]">{{ $pelatihan->metode->label() }}</td>
+                                <td class="px-4 py-4">
                                     @php
                                         $statusColors = [
                                             \App\Enums\StatusPelatihan::Draft->value => 'bg-[var(--color-line)] text-[var(--color-text)]',
@@ -71,19 +71,21 @@
                                         {{ $pelatihan->status->label() }}
                                     </span>
                                 </td>
-                                <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                                    <a href="{{ route('pelatihans.show', $pelatihan) }}" class="mr-3" style="color: var(--color-primary);">Lihat</a>
-                                    <a href="{{ route('pelatihan.pendaftar', $pelatihan) }}" class="mr-3" style="color: var(--color-primary);">Pendaftar</a>
-                                    <a href="{{ route('pelatihan.presensi', $pelatihan) }}" class="text-[var(--color-primary)] hover:text-[var(--color-primary-hover)] mr-3">Presensi</a>
-                                    @if ($pelatihan->status->value === 'selesai')
-                                        <a href="{{ route('tiyas.hasil', $pelatihan) }}" class="text-[var(--color-primary)] hover:opacity-80 mr-3">Hasil TIYAS</a>
-                                    @endif
-                                    <a href="{{ route('pelatihans.edit', $pelatihan) }}" class="text-[var(--color-warning)] hover:text-[var(--color-text)] mr-3">Edit</a>
-                                    <form action="{{ route('pelatihans.destroy', $pelatihan) }}" method="POST" class="inline" onsubmit="return confirm('Yakin ingin menghapus pelatihan ini?')">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="text-[var(--color-danger)] hover:opacity-80">Hapus</button>
-                                    </form>
+                                <td class="px-4 py-4 text-right text-sm font-medium">
+                                    <div class="flex flex-wrap justify-end gap-x-3 gap-y-1">
+                                        <a href="{{ route('pelatihans.show', $pelatihan) }}" style="color: var(--color-primary);">Lihat</a>
+                                        <a href="{{ route('pelatihan.pendaftar', $pelatihan) }}" style="color: var(--color-primary);">Pendaftar</a>
+                                        <a href="{{ route('pelatihan.presensi', $pelatihan) }}" class="text-[var(--color-primary)] hover:text-[var(--color-primary-hover)]">Presensi</a>
+                                        @if ($pelatihan->status->value === 'selesai')
+                                            <a href="{{ route('tiyas.hasil', $pelatihan) }}" class="text-[var(--color-primary)] hover:opacity-80">Hasil TIYAS</a>
+                                        @endif
+                                        <a href="{{ route('pelatihans.edit', $pelatihan) }}" class="text-[var(--color-warning)] hover:text-[var(--color-text)]">Edit</a>
+                                        <form action="{{ route('pelatihans.destroy', $pelatihan) }}" method="POST" class="inline" onsubmit="return confirm('Yakin ingin menghapus pelatihan ini?')">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="text-[var(--color-danger)] hover:opacity-80">Hapus</button>
+                                        </form>
+                                    </div>
                                 </td>
                             </tr>
                         @endforeach
