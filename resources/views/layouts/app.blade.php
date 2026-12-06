@@ -4,7 +4,8 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
-        <meta name="theme-color" content="#0F4C3A">
+        <meta name="theme-color" content="#004858">
+        <link rel="icon" type="image/png" href="/images/favicon-jogjakes.png">
 
         <title>{{ $title ?? 'Beranda' }} - {{ config('app.name', 'Sistem Informasi Portal Pelatihan Terpadu') }}</title>
 
@@ -19,7 +20,7 @@
             @include('layouts.navigation')
 
             <!-- Brand Band (Photo + Header) -->
-            <div data-brand="band" style="background: linear-gradient(180deg, rgba(11, 40, 31, 0.80), rgba(11, 58, 44, 0.94)), url('/images/gedung-saraswati.jpeg') center 35% / cover; color: white; padding-top: 72px; margin-top: -72px;">
+            <div class="brand-bg" data-brand="band" style="color: white; padding-top: 72px; margin-top: -72px;" data-emblem="watermark">
                 <!-- Page Header (Slot $header) -->
                 @isset($header)
                     <header class="py-5" style="padding-top: 20px; padding-bottom: 36px;">

@@ -67,14 +67,14 @@ class ApplicationBrandingTest extends TestCase
     }
 
     /**
-     * Navbar menampilkan logo putih
+     * Navbar menampilkan emblem putih JOGJAKES
      */
     public function test_navbar_displays_white_logo(): void
     {
         $response = $this->get('/');
 
         $response->assertStatus(200);
-        $response->assertSee('logo-bapelkes-putih.png');
+        $response->assertSee('jogjakes-emblem-putih.png');
     }
 
     /**
@@ -99,7 +99,7 @@ class ApplicationBrandingTest extends TestCase
     }
 
     /**
-     * Config app.php default name diatur ke nama lengkap
+     * Config app.php default name diatur ke JOGJAKES
      */
     public function test_config_app_php_has_correct_default(): void
     {
@@ -108,14 +108,14 @@ class ApplicationBrandingTest extends TestCase
         $configContent = file_get_contents($configPath);
 
         $this->assertStringContainsString(
-            "'Sistem Informasi Portal Pelatihan Terpadu'",
+            "'JOGJAKES'",
             $configContent,
-            'config/app.php harus memiliki default name: Sistem Informasi Portal Pelatihan Terpadu'
+            'config/app.php harus memiliki default name: JOGJAKES'
         );
     }
 
     /**
-     * .env.example memiliki APP_NAME yang benar
+     * .env.example memiliki APP_NAME JOGJAKES
      */
     public function test_env_example_has_correct_app_name(): void
     {
@@ -123,9 +123,9 @@ class ApplicationBrandingTest extends TestCase
         $envContent = file_get_contents($envExamplePath);
 
         $this->assertStringContainsString(
-            'APP_NAME="Sistem Informasi Portal Pelatihan Terpadu"',
+            'APP_NAME="JOGJAKES"',
             $envContent,
-            '.env.example harus memiliki APP_NAME="Sistem Informasi Portal Pelatihan Terpadu"'
+            '.env.example harus memiliki APP_NAME="JOGJAKES"'
         );
     }
 
@@ -160,7 +160,7 @@ class ApplicationBrandingTest extends TestCase
     }
 
     /**
-     * Navigation navbar menampilkan logo putih
+     * Navigation navbar menggunakan emblem putih JOGJAKES
      */
     public function test_navigation_uses_white_logo(): void
     {
@@ -168,9 +168,9 @@ class ApplicationBrandingTest extends TestCase
         $navContent = file_get_contents($navPath);
 
         $this->assertStringContainsString(
-            'logo-bapelkes-putih.png',
+            'jogjakes-emblem-putih.png',
             $navContent,
-            'Navigation navbar harus menampilkan logo-bapelkes-putih.png'
+            'Navigation navbar harus menampilkan jogjakes-emblem-putih.png'
         );
         $this->assertStringContainsString(
             'sr-only',
@@ -267,16 +267,16 @@ class ApplicationBrandingTest extends TestCase
     }
 
     /**
-     * Guest layout memiliki panel kiri dengan logo dan foto gedung
+     * Guest layout memiliki panel kiri dengan emblem dan logo JOGJAKES
      */
     public function test_guest_layout_has_branded_left_panel(): void
     {
         $response = $this->get(route('login'));
 
         $response->assertStatus(200);
-        $response->assertSee('logo-bapelkes-putih.png');
-        $response->assertSee('gedung-saraswati.jpeg');
-        $response->assertSee('Portal Pelatihan Terpadu');
+        $response->assertSee('jogjakes-logo-putih.png');
+        $response->assertSee('jogjakes-emblem-putih.png');
+        $response->assertSee('JOGJAKES Health Training Center');
     }
 
     /**

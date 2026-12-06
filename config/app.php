@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'Sistem Informasi Portal Pelatihan Terpadu'),
+    'name' => env('APP_NAME', 'JOGJAKES'),
 
     /*
     |--------------------------------------------------------------------------
