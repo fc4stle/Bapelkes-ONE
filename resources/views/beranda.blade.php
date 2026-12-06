@@ -192,6 +192,17 @@
                                                     </svg>
                                                     <span class="text-xs">{{ $pelatihan->tanggal_mulai->format('d M Y') }} sampai {{ $pelatihan->tanggal_selesai->format('d M Y') }}</span>
                                                 </div>
+                                                @php
+                                                    $hari_lagi = now()->diffInDays($pelatihan->tanggal_mulai, false);
+                                                @endphp
+                                                @if ($hari_lagi > 0)
+                                                    <div class="flex items-center gap-2" style="color: var(--color-primary);">
+                                                        <svg class="w-4 h-4 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                            <path d="M12 2v20m10-10H2"></path>
+                                                        </svg>
+                                                        <span class="text-xs">Dimulai: dalam {{ $hari_lagi }} hari</span>
+                                                    </div>
+                                                @endif
                                                 <div class="flex items-center gap-2">
                                                     <svg class="w-4 h-4 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                                         <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
