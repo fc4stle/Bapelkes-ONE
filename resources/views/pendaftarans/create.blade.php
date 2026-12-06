@@ -10,13 +10,13 @@
             <div class="bg-[var(--color-surface)] shadow rounded-[var(--radius-card)]">
                 <div class="px-4 py-5 sm:p-6">
                     @if (session('error'))
-                        <div class="mb-[var(--sp-4)] rounded-[var(--radius-btn)] bg-red-50 p-[var(--sp-4)] text-sm text-[var(--color-danger)]">
+                        <div class="mb-[var(--sp-4)] rounded-[var(--radius-btn)] tone-danger p-[var(--sp-4)] text-sm text-[var(--color-danger)]">
                             {{ session('error') }}
                         </div>
                     @endif
 
                     @if ($errors->any())
-                        <div class="mb-[var(--sp-4)] rounded-[var(--radius-btn)] bg-red-50 p-[var(--sp-4)] text-sm text-[var(--color-danger)]">
+                        <div class="mb-[var(--sp-4)] rounded-[var(--radius-btn)] tone-danger p-[var(--sp-4)] text-sm text-[var(--color-danger)]">
                             Terdapat kesalahan pada isian form. Periksa kembali field yang ditandai di bawah.
                         </div>
                     @endif

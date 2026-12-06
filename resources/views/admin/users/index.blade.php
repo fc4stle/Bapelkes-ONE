@@ -83,9 +83,9 @@
                                     </td>
                                     <td class="block md:table-cell px-4 py-3 text-sm before:content-[attr(data-label)] before:block before:md:hidden before:font-bold before:text-xs before:mb-1" data-label="Status">
                                         @if ($user->isAktif())
-                                            <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold text-white" style="background-color: #10b981;">Aktif</span>
+                                            <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold text-white" style="background-color: var(--color-success);">Aktif</span>
                                         @else
-                                            <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold text-white" style="background-color: #ef4444;">Nonaktif</span>
+                                            <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold text-white" style="background-color: var(--color-danger);">Nonaktif</span>
                                         @endif
                                     </td>
                                     <td class="block md:table-cell px-4 py-3 text-sm before:content-[attr(data-label)] before:block before:md:hidden before:font-bold before:text-xs before:mb-1" data-label="Tanggal Daftar">{{ $user->created_at->format('d M Y') }}</td>
@@ -116,7 +116,7 @@
                                                     <form method="POST" action="{{ route('admin.users.nonaktifkan', $user) }}" style="display: inline;" class="w-full md:w-auto" onsubmit="return confirm('Yakin nonaktifkan akun ini?');">
                                                         @csrf
                                                         @method('PATCH')
-                                                        <button type="submit" class="text-xs font-semibold px-3 py-2 md:py-1 rounded-[var(--radius-btn)] text-white min-h-10 md:min-h-auto w-full" style="background-color: #ef4444;">
+                                                        <button type="submit" class="text-xs font-semibold px-3 py-2 md:py-1 rounded-[var(--radius-btn)] text-white min-h-10 md:min-h-auto w-full" style="background-color: var(--color-danger);">
                                                             Nonaktifkan
                                                         </button>
                                                     </form>
@@ -124,7 +124,7 @@
                                                     <form method="POST" action="{{ route('admin.users.aktifkan', $user) }}" style="display: inline;" class="w-full md:w-auto" onsubmit="return confirm('Yakin aktifkan akun ini?');">
                                                         @csrf
                                                         @method('PATCH')
-                                                        <button type="submit" class="text-xs font-semibold px-3 py-2 md:py-1 rounded-[var(--radius-btn)] text-white min-h-10 md:min-h-auto w-full" style="background-color: #10b981;">
+                                                        <button type="submit" class="text-xs font-semibold px-3 py-2 md:py-1 rounded-[var(--radius-btn)] text-white min-h-10 md:min-h-auto w-full" style="background-color: var(--color-success);">
                                                             Aktifkan
                                                         </button>
                                                     </form>

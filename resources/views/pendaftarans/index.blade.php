@@ -15,13 +15,13 @@
         </div>
 
         @if (session('success'))
-            <div class="mb-[var(--sp-4)] rounded-[var(--radius-btn)] bg-green-50 p-[var(--sp-4)] text-sm text-[var(--color-success)]">
+            <div class="mb-[var(--sp-4)] rounded-[var(--radius-btn)] tone-success p-[var(--sp-4)] text-sm">
                 {{ session('success') }}
             </div>
         @endif
 
         @if (session('error'))
-            <div class="mb-[var(--sp-4)] rounded-[var(--radius-btn)] bg-red-50 p-[var(--sp-4)] text-sm text-[var(--color-danger)]">
+            <div class="mb-[var(--sp-4)] rounded-[var(--radius-btn)] tone-danger p-[var(--sp-4)] text-sm text-[var(--color-danger)]">
                 {{ session('error') }}
             </div>
         @endif
@@ -60,9 +60,9 @@
                             {{ $pendaftaran->pelatihan->tanggal_mulai->format('d M Y') }} - {{ $pendaftaran->pelatihan->tanggal_selesai->format('d M Y') }}
                         </div>
                         @if ($pendaftaran->status_verifikasi === 'ditolak' && $pendaftaran->alasan_penolakan)
-                            <div class="mt-[var(--sp-2)] p-[var(--sp-3)] bg-red-50 rounded-[var(--radius-btn)] border border-red-200">
+                            <div class="mt-[var(--sp-2)] p-[var(--sp-3)] tone-danger rounded-[var(--radius-btn)] border border-[var(--color-line)]">
                                 <p class="text-xs font-semibold text-[var(--color-danger)]">Alasan Penolakan:</p>
-                                <p class="text-xs text-red-700 mt-[var(--sp-1)]">{{ $pendaftaran->alasan_penolakan }}</p>
+                                <p class="text-xs text-[var(--color-danger)] mt-[var(--sp-1)]">{{ $pendaftaran->alasan_penolakan }}</p>
                             </div>
                         @endif
                         @if ($pendaftaran->status_verifikasi === 'pending')
@@ -94,7 +94,7 @@
 
             {{-- Tampilan tabel untuk sm ke atas: wrapper tabel putih sendiri --}}
             <div class="hidden sm:block bg-white shadow rounded-[var(--radius-card)] overflow-hidden">
-                <table class="min-w-full divide-y divide-gray-200">
+                <table class="min-w-full divide-y divide-[var(--color-line)]">
                     <thead class="bg-[var(--color-bg)]">
                         <tr>
                             <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-[var(--color-muted)] uppercase tracking-wider">Pelatihan</th>
@@ -103,7 +103,7 @@
                             <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-[var(--color-muted)] uppercase tracking-wider">Aksi</th>
                         </tr>
                     </thead>
-                    <tbody class="tabel-institusi divide-y divide-gray-200">
+                    <tbody class="tabel-institusi divide-y divide-[var(--color-line)]">
                         @foreach ($pendaftarans as $pendaftaran)
                             <tr>
                                 <td class="px-6 py-4 whitespace-nowrap">
@@ -152,10 +152,10 @@
                                 </td>
                             </tr>
                             @if ($pendaftaran->status_verifikasi === 'ditolak' && $pendaftaran->alasan_penolakan)
-                                <tr class="bg-red-50">
+                                <tr class="tone-danger">
                                     <td colspan="4" class="px-6 py-4">
                                         <p class="text-xs font-semibold text-[var(--color-danger)] mb-[var(--sp-1)]">Alasan Penolakan:</p>
-                                        <p class="text-xs text-red-700">{{ $pendaftaran->alasan_penolakan }}</p>
+                                        <p class="text-xs text-[var(--color-danger)]">{{ $pendaftaran->alasan_penolakan }}</p>
                                     </td>
                                 </tr>
                             @endif

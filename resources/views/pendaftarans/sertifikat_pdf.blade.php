@@ -19,8 +19,8 @@
             padding: 40px;
             box-sizing: border-box;
             position: relative;
-            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
-            border: 20px solid #7A1F2B;
+            background: #F5F1E8;
+            border: 20px solid #004858;
         }
         .header {
             text-align: center;
@@ -28,13 +28,13 @@
         }
         .header h1 {
             font-size: 28px;
-            color: #1e293b;
+            color: #12292F;
             margin: 0;
             letter-spacing: 2px;
         }
         .header h2 {
             font-size: 36px;
-            color: #7A1F2B;
+            color: #004858;
             margin: 10px 0;
             text-transform: uppercase;
         }
@@ -44,22 +44,22 @@
         }
         .content p {
             font-size: 16px;
-            color: #475569;
+            color: #5B6B70;
             line-height: 1.8;
         }
         .nama-peserta {
             font-size: 32px;
             font-weight: bold;
-            color: #1e293b;
+            color: #12292F;
             margin: 20px 0;
-            border-bottom: 2px solid #7A1F2B;
+            border-bottom: 2px solid #004858;
             display: inline-block;
             padding-bottom: 10px;
         }
         .pelatihan {
             font-size: 22px;
             font-weight: bold;
-            color: #7A1F2B;
+            color: #004858;
             margin: 15px 0;
         }
         .footer {
@@ -84,7 +84,7 @@
         }
         .stempel p {
             font-size: 12px;
-            color: #7A1F2B;
+            color: #004858;
             margin: 0;
         }
         .watermark {

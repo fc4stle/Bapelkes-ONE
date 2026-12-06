@@ -8,7 +8,7 @@
     <div class="py-6 sm:py-12">
         <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
             @if (session('error'))
-                <div class="mb-4 rounded-md bg-red-50 p-4 text-sm text-red-700">
+                <div class="mb-4 rounded-md tone-danger p-4 text-sm text-[var(--color-danger)]">
                     {{ session('error') }}
                 </div>
             @endif
@@ -16,7 +16,7 @@
             @if ($pendaftaran->isPending())
                 <div class="bg-white shadow rounded-lg">
                     <div class="px-4 py-5 sm:p-6 text-center">
-                        <svg class="mx-auto h-16 w-16 text-yellow-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <svg class="mx-auto h-16 w-16 text-[var(--color-accent)]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
                         <h3 class="mt-4 text-lg font-medium text-[var(--color-text)]">Menunggu Verifikasi</h3>
@@ -34,7 +34,7 @@
             @elseif ($pendaftaran->isDitolak())
                 <div class="bg-white shadow rounded-lg">
                     <div class="px-4 py-5 sm:p-6 text-center">
-                        <svg class="mx-auto h-16 w-16 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <svg class="mx-auto h-16 w-16 text-[var(--color-danger)]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
                         <h3 class="mt-4 text-lg font-medium text-[var(--color-text)]">Pendaftaran Ditolak</h3>
@@ -42,7 +42,7 @@
                             Pendaftaran Anda untuk pelatihan <strong>{{ $pendaftaran->pelatihan->nama }}</strong> telah ditolak.
                         </p>
                         @if ($pendaftaran->alasan_penolakan)
-                            <div class="mt-4 rounded-md bg-red-50 p-4 text-sm text-red-700">
+                            <div class="mt-4 rounded-md tone-danger p-4 text-sm text-[var(--color-danger)]">
                                 <strong>Alasan:</strong> {{ $pendaftaran->alasan_penolakan }}
                             </div>
                         @endif
@@ -70,7 +70,7 @@
                     <div class="px-6 py-6">
                         <div class="flex items-start space-x-4 sm:space-x-6">
                             <div class="flex-shrink-0">
-                                <div class="h-20 w-20 rounded-full bg-gray-100 flex items-center justify-center">
+                                <div class="h-20 w-20 rounded-full bg-[var(--color-bg)] flex items-center justify-center">
                                     <span class="text-2xl font-bold text-[var(--color-primary)]">
                                         {{ strtoupper(substr($pendaftaran->data_diri['nama'] ?? 'P', 0, 1)) }}
                                     </span>
@@ -115,7 +115,7 @@
                                 @elseif ($pendaftaran->butuh_asrama && !$pendaftaran->kamar)
                                     <div class="sm:col-span-2">
                                         <dt class="text-xs font-medium text-[var(--color-muted)] uppercase tracking-wider">Asrama</dt>
-                                        <dd class="mt-1 text-sm text-yellow-600">Asrama penuh, tidak ada kamar tersedia</dd>
+                                        <dd class="mt-1 text-sm text-[var(--color-warning)]">Asrama penuh, tidak ada kamar tersedia</dd>
                                     </div>
                                 @endif
                             </dl>
