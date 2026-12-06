@@ -44,19 +44,20 @@ h6.font-sans {
 
 :root {
   /* warna */
-  --color-primary: #0F4C3A;      /* hijau institusi */
-  --color-primary-hover: #0B3A2C;  /* hijau gelap */
-  --color-accent: #C8962E;       /* emas institusi */
-  --color-bg: #F4F1E8;           /* krem ringan */
-  --color-text: #1B2A24;         /* teks gelap */
+  --color-primary: #004858;      /* teal institusi JOGJAKES */
+  --color-primary-hover: #00323F;  /* teal gelap */
+  --color-accent: #E88018;       /* emas institusi */
+  --color-bg: #F5F1E8;           /* krem ringan */
+  --color-text: #12292F;         /* teks gelap */
   --color-surface: #FFFFFF;      /* permukaan putih */
-  --color-success: #2F6F4E;
+  --color-success: #1F7A5A;
   --color-warning: #B7791F;
   --color-danger: #B3263F;
-  --color-muted: #5F6B64;        /* teks sekunder */
+  --color-muted: #5B6B70;        /* teks sekunder */
   --color-line: #DDD8C8;         /* border terang */
-  --color-gold-soft: #E0B04A;    /* emas lembut */
-  --color-primary-soft: #DCEBE4; /* hijau lembut bg */
+  --color-gold-soft: #F2A04A;    /* emas lembut */
+  --color-primary-soft: #D9ECEC; /* teal lembut bg */
+  --color-teal: #007878;         /* teal tambahan */
 
   /* tipografi */
   --font-serif: 'Poppins', system-ui, sans-serif;
