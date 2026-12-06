@@ -54,6 +54,9 @@ class SertifikatTest extends TestCase
 
         // A4 landscape: lebar 841.89 pt, tinggi 595.28 pt
         $this->assertMatchesRegularExpression('/MediaBox\s*\[0\.000 0\.000 841\.8\d+ 595\.2\d+\]/', $isi);
+
+        // Bingkai tidak boleh melebihi halaman: sertifikat harus tepat satu halaman.
+        $this->assertSame(1, preg_match_all('/\/Type\s*\/Page(?![a-z])/', $isi));
     }
 
     public function test_peserta_bisa_download_sertifikat_saat_syarat_terpenuhi(): void

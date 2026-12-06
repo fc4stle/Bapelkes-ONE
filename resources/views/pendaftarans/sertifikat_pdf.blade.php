@@ -14,8 +14,9 @@
             background: #fff;
         }
         .sertifikat {
-            width: 297mm;
-            height: 210mm;
+            /* dompdf tidak menghitung box-sizing: ukuran dikurangi padding dan bingkai agar pas satu halaman A4 landscape */
+            width: 267mm;
+            height: 178mm;
             padding: 40px;
             box-sizing: border-box;
             position: relative;
