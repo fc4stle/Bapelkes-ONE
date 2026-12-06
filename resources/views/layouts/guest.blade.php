@@ -22,14 +22,14 @@
 
         <div class="min-h-screen lg:grid lg:grid-cols-2">
             <!-- Panel Kiri (Desktop Only) - Brand -->
-            <div class="hidden lg:flex flex-col justify-between p-12 xl:p-16 lg:overflow-y-auto relative brand-bg" data-brand="panel">
+            <div class="hidden lg:flex flex-col p-12 xl:p-16 lg:overflow-y-auto relative brand-bg" data-brand="panel">
                 <!-- Top: Logo Putih -->
                 <div>
                     <img src="/images/jogjakes-logo-putih.png" alt="JOGJAKES Health Training Center" class="h-20 mb-12" />
                 </div>
 
-                <!-- Bottom: Content -->
-                <div>
+                <!-- Konten: di tengah ruang yang tersisa, sejajar dengan form di panel kanan -->
+                <div class="my-auto" data-panel-content>
                     <!-- Brand Pill Label -->
                     <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white border-opacity-50 mb-8">
                         <span class="text-sm text-white font-medium">JOGJAKES Health Training Center</span>
