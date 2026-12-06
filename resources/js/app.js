@@ -262,3 +262,29 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 });
+
+// 5) "/" keystroke handler untuk fokus search input
+// Memungkinkan user menekan "/" untuk fokus ke input[name="q"], kecuali saat mengetik di input, textarea, select, atau contenteditable
+document.addEventListener('keydown', (event) => {
+  // Hanya trigger ketika key adalah '/'
+  if (event.key === '/') {
+    // Jangan trigger jika user sedang mengetik di input, textarea, select, atau contenteditable
+    const target = event.target;
+    if (
+      target.tagName === 'INPUT' ||
+      target.tagName === 'TEXTAREA' ||
+      target.tagName === 'SELECT' ||
+      target.isContentEditable
+    ) {
+      return;
+    }
+
+    event.preventDefault();
+
+    // Cari input search dengan name="q"
+    const searchInput = document.querySelector('input[name="q"]');
+    if (searchInput) {
+      searchInput.focus();
+    }
+  }
+});
