@@ -210,7 +210,7 @@ class BerandaTest extends TestCase
         $appJsContent = file_get_contents($appJsPath);
 
         // Cek kalau ada handler untuk key === '/'
-        $this->assertStringContainsString("key !== '/'", $appJsContent);
+        $this->assertStringContainsString("key === '/'", $appJsContent);
         $this->assertStringContainsString('input[name="q"]', $appJsContent);
         
         // Cek kalau ada check untuk contenteditable
