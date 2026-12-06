@@ -252,6 +252,65 @@
                     @endif
                 </div>
 
+                <!-- Segera Dimulai -->
+                <div data-reveal data-reveal-delay="3" class="mb-12" data-section="segera-dimulai">
+                    @php
+                        $pelatihanSegera = $pelatihanDibuka->filter(function($p) {
+                            return now()->diffInDays($p->tanggal_mulai, false) > 0 && now()->diffInDays($p->tanggal_mulai, false) <= 7;
+                        });
+                    @endphp
+                    @if ($pelatihanSegera->count() > 0)
+                        <div class="flex items-center justify-between mb-6">
+                            <h2 class="text-2xl font-bold" style="color: var(--color-text);">
+                                Segera dimulai
+                            </h2>
+                        </div>
+                        <div class="mb-6 overflow-x-auto snap-x snap-mandatory md:overflow-x-hidden">
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:grid">
+                                @foreach ($pelatihanSegera as $index => $pelatihan)
+                                    <div data-reveal data-reveal-delay="{{ $index }}" class="flex-shrink-0 md:flex-shrink w-[85%] md:w-full p-6 rounded-lg border relative overflow-hidden transition-all duration-200 hover:translate-y-[-2px] hover:shadow-lg active:scale-[0.98] snap-center" style="background-color: white; border-color: var(--color-line);">
+                                        <!-- Stretched Link ke Detail -->
+                                        <a href="{{ route('pelatihan.detail', $pelatihan) }}" class="stretched-link absolute inset-0 z-0" aria-label="Detail {{ $pelatihan->nama }}"></a>
+                                        <!-- Content (z-10 agar bisa diklik) -->
+                                        <div class="relative z-10">
+                                            <!-- Nama Pelatihan -->
+                                            <h3 class="text-lg font-bold mb-2" style="color: var(--color-text);">
+                                                {{ $pelatihan->nama }}
+                                            </h3>
+                                            <!-- Dimulai dalam N hari -->
+                                            <div class="mb-4 text-sm font-medium" style="color: var(--color-primary);">
+                                                Dimulai: dalam {{ now()->diffInDays($pelatihan->tanggal_mulai, false) }} hari
+                                            </div>
+                                            <!-- Tanggal -->
+                                            <div class="mb-4 text-sm" style="color: var(--color-muted);">
+                                                <span>{{ $pelatihan->tanggal_mulai->format('d M Y') }} sampai {{ $pelatihan->tanggal_selesai->format('d M Y') }}</span>
+                                            </div>
+                                            <!-- Kuota -->
+                                            <div class="mb-4">
+                                                @php
+                                                    $tersedia = $pelatihan->kuota - $pelatihan->pendaftarans()->where('status_verifikasi', 'diverifikasi')->count();
+                                                    $persentase = $pelatihan->kuota > 0 ? round((($pelatihan->kuota - $tersedia) / $pelatihan->kuota) * 100) : 0;
+                                                @endphp
+                                                <div class="flex justify-between items-center mb-2">
+                                                    <span class="text-xs font-medium" style="color: var(--color-text);">Kuota</span>
+                                                    <span class="text-xs" style="color: var(--color-muted);">{{ $tersedia }}/{{ $pelatihan->kuota }}</span>
+                                                </div>
+                                                <div class="w-full h-2 rounded-full" style="background-color: var(--color-line);">
+                                                    <div class="h-full rounded-full transition-all duration-700" style="background-color: var(--color-primary); width: {{ $persentase }}%;"></div>
+                                                </div>
+                                            </div>
+                                            <!-- Tombol -->
+                                            <a href="{{ route('pelatihan.detail', $pelatihan) }}" data-ripple class="inline-block px-4 py-2 rounded-full font-semibold text-sm text-white transition-all duration-120 active:scale-[0.96] relative z-10" style="background-color: var(--color-primary);">
+                                                Lihat detail
+                                            </a>
+                                        </div>
+                                    </div>
+                                @endforeach
+                            </div>
+                        </div>
+                    @endif
+                </div>
+
                 <!-- Yang Kamu Dapat -->
                 <div data-reveal data-reveal-delay="4" class="mb-12">
                     <h2 class="text-2xl font-bold mb-6" style="color: var(--color-text);">
