@@ -12,7 +12,7 @@ class BulanIndonesiaTest extends TestCase
         $tanggal = Carbon::create(2026, 12, 8);
 
         $this->assertSame('08 Des 2026', $tanggal->translatedFormat('d M Y'));
-        $this->assertSame('Agu', Carbon::create(2026, 8, 1)->translatedFormat('M'));
+        $this->assertSame('Agt', Carbon::create(2026, 8, 1)->translatedFormat('M'));
     }
 
     public function test_tampilan_tidak_memakai_nama_bulan_inggris(): void
