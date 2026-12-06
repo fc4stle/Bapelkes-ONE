@@ -1,6 +1,6 @@
 # Seeder, Pertemuan 5
 
-BAPELKES ONE · Praktik Aplikasi Web INF60295 · Universitas Negeri Yogyakarta
+JOGJAKES · Praktik Aplikasi Web INF60295 · Universitas Negeri Yogyakarta
 
 ## Temuan
 

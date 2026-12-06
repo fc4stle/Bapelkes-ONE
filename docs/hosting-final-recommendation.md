@@ -1,4 +1,4 @@
-# Evaluasi Akhir: Hosting Jangka Panjang untuk BAPELKES ONE
+# Evaluasi Akhir: Hosting Jangka Panjang untuk JOGJAKES
 
 **Tanggal:** 12 September 2026  
 **Horizon waktu:** 3-5+ tahun (setelah lulus kuliah, portofolio hidup)

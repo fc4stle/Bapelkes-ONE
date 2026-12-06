@@ -1,19 +1,19 @@
 # Pemetaan Antarmuka ke Model Data, Pertemuan 5
 
-BAPELKES ONE · Praktik Aplikasi Web INF60295 · Universitas Negeri Yogyakarta
+JOGJAKES · Praktik Aplikasi Web INF60295 · Universitas Negeri Yogyakarta
 
 ## Catatan penting: studi kasus jobsheet vs. proyek nyata
 
 Jobsheet Pertemuan 5 menggunakan studi kasus generik "peminjaman ruang kampus" (`Room` dan `Booking`)
-sebagai contoh. Proyek kelompok ini **bukan** aplikasi greenfield, sejak Pertemuan 2–3, BAPELKES ONE
-sudah punya domain nyata (pendaftaran pelatihan Bapelkes DIY), dan sejak Pertemuan 4 modelnya sudah
+sebagai contoh. Proyek kelompok ini **bukan** aplikasi greenfield, sejak Pertemuan 2–3, JOGJAKES
+sudah punya domain nyata (pendaftaran pelatihan JOGJAKES), dan sejak Pertemuan 4 modelnya sudah
 sebagian terbentuk (dari pekerjaan pertemuan-pertemuan sebelumnya, di luar kerja Pertemuan 4 kami).
 Supaya tugas tetap relevan dan tidak duplikat, field/konsep pada jobsheet dipetakan ke entitas yang
 sudah ada di proyek, bukan dibuat ulang dari nol:
 
-| Istilah jobsheet | Entitas nyata di BAPELKES ONE | Alasan pemetaan |
+| Istilah jobsheet | Entitas nyata di JOGJAKES | Alasan pemetaan |
 |---|---|---|
-| `Room` (ruang) | `Pelatihan` (untuk CRUD "ruang/resource" oleh panitia) **dan** `Kamar`/`Asrama` (untuk konsep "ruangan yang bisa penuh/bentrok jadwal") | Jobsheet menguji dua hal sekaligus lewat `Room`: (1) CRUD resource oleh admin, dan (2) resource yang bisa habis/bentrok jadwal. Di BAPELKES ONE, dua kebutuhan ini sudah dipisah secara alami ke dua entitas berbeda sejak Pertemuan 2–3. |
+| `Room` (ruang) | `Pelatihan` (untuk CRUD "ruang/resource" oleh panitia) **dan** `Kamar`/`Asrama` (untuk konsep "ruangan yang bisa penuh/bentrok jadwal") | Jobsheet menguji dua hal sekaligus lewat `Room`: (1) CRUD resource oleh admin, dan (2) resource yang bisa habis/bentrok jadwal. Di JOGJAKES, dua kebutuhan ini sudah dipisah secara alami ke dua entitas berbeda sejak Pertemuan 2–3. |
 | `Booking` (pengajuan peminjaman) | `Pendaftaran` (pengajuan ikut pelatihan) **dan** alokasi `Kamar` di dalamnya (untuk kebutuhan menginap) | `Pendaftaran` adalah transaksi utama peserta; kebutuhan asrama (check-in/check-out) adalah bagian dari satu pengajuan yang sama, persis seperti `Booking` pada jobsheet. |
 
 ## Pemetaan field antarmuka → kolom database

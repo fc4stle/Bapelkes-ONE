@@ -1,6 +1,6 @@
 # Bukti Tabel Database Sebelum dan Sesudah Operasi CRUD
 
-BAPELKES ONE · Praktik Aplikasi Web INF60295 · Universitas Negeri Yogyakarta
+JOGJAKES · Praktik Aplikasi Web INF60295 · Universitas Negeri Yogyakarta
 
 Jobsheet poin "I. Hasil Akhir yang Wajib Ditunjukkan" meminta bukti tabel database sebelum dan sesudah
 operasi CRUD. Bukti utama sudah ada dalam bentuk tangkapan layar UI yang menampilkan data hasil query

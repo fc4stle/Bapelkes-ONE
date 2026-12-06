@@ -1,4 +1,4 @@
-# Matriks Akses Bapelkes-ONE - Pertemuan 6
+# Matriks Akses jogjakes - Pertemuan 6
 
 ## Ringkasan Struktur
 

@@ -3,7 +3,7 @@
 **Mata Kuliah:** Praktik Aplikasi Web (INF60295)
 **Program Studi:** Teknologi Informasi S1, Fakultas Teknik, Universitas Negeri Yogyakarta
 **Dosen Pengampu:** Zaenal Mustofa, M.Kom.
-**Proyek:** BAPELKES ONE, portal terpadu pendaftaran pelatihan Bapelkes DIY
+**Proyek:** JOGJAKES, portal terpadu pendaftaran pelatihan JOGJAKES
 **Branch:** `feature/ui-pertemuan-4`
 
 ## Anggota Kelompok

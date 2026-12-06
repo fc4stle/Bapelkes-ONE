@@ -1,6 +1,6 @@
 # Test Checklist, Pertemuan 6: Autentikasi, Otorisasi, Role, Middleware, Policy
 
-Skenario pengujian untuk Bapelkes-ONE role-based access control (RBAC).
+Skenario pengujian untuk jogjakes role-based access control (RBAC).
 
 ## Tabel Hasil Tes
 

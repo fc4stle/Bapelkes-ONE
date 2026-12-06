@@ -1,6 +1,6 @@
 # Keputusan Implementasi, Pertemuan 4
 
-BAPELKES ONE · Praktik Aplikasi Web INF60295 · Universitas Negeri Yogyakarta
+JOGJAKES · Praktik Aplikasi Web INF60295 · Universitas Negeri Yogyakarta
 
 ## 1. Dua halaman prioritas yang dipilih
 
