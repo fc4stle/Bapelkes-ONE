@@ -92,7 +92,7 @@
                                     <p class="text-sm mb-3" style="color: var(--color-text);">{{ $pengumuman->isi }}</p>
                                     <p class="text-xs" style="color: var(--color-text); opacity: 0.6;">
                                         Dikirim oleh {{ $pengumuman->pengirim?->name ?? 'Sistem' }} 
-                                        pada {{ $pengumuman->created_at->format('d M Y H:i') }},
+                                        pada {{ $pengumuman->created_at->translatedFormat('d M Y H:i') }},
                                         {{ $pengumuman->jumlah_penerima }} penerima
                                     </p>
                                 </div>

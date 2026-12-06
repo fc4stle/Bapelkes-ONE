@@ -92,7 +92,7 @@
                                 <div>
                                     <dt class="text-xs font-medium text-[var(--color-muted)] uppercase tracking-wider">Tanggal Pelatihan</dt>
                                     <dd class="mt-1 text-sm text-[var(--color-text)]">
-                                        {{ $pendaftaran->pelatihan->tanggal_mulai->format('d M Y') }} - {{ $pendaftaran->pelatihan->tanggal_selesai->format('d M Y') }}
+                                        {{ $pendaftaran->pelatihan->tanggal_mulai->translatedFormat('d M Y') }} - {{ $pendaftaran->pelatihan->tanggal_selesai->translatedFormat('d M Y') }}
                                     </dd>
                                 </div>
                                 <div>
@@ -109,7 +109,7 @@
                                         <dd class="mt-1 text-sm text-[var(--color-text)]">
                                             {{ $pendaftaran->kamar->asrama->nama }} - Kamar {{ $pendaftaran->kamar->nomor_kamar }}
                                             <br>
-                                            <span class="text-[var(--color-muted)]">Check-in: {{ $pendaftaran->check_in->format('d M Y') }} | Check-out: {{ $pendaftaran->check_out->format('d M Y') }}</span>
+                                            <span class="text-[var(--color-muted)]">Check-in: {{ $pendaftaran->check_in->translatedFormat('d M Y') }} | Check-out: {{ $pendaftaran->check_out->translatedFormat('d M Y') }}</span>
                                         </dd>
                                     </div>
                                 @elseif ($pendaftaran->butuh_asrama && !$pendaftaran->kamar)
@@ -141,7 +141,7 @@
                         <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                             <div class="flex-1">
                                 <p class="text-xs text-[var(--color-muted)] mb-2">
-                                    Diverifikasi oleh: {{ $pendaftaran->verifier->name ?? 'Panitia' }} pada {{ $pendaftaran->verified_at->format('d M Y H:i') }}
+                                    Diverifikasi oleh: {{ $pendaftaran->verifier->name ?? 'Panitia' }} pada {{ $pendaftaran->verified_at->translatedFormat('d M Y H:i') }}
                                 </p>
                                 <p class="text-xs text-[var(--color-muted)]">
                                     Dokumen simulasi proyek akademik UNY, bukan dokumen resmi.

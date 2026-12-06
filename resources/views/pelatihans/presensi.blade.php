@@ -13,7 +13,7 @@
                         <h1 class="text-2xl font-bold text-[var(--color-text)]">Presensi Peserta</h1>
                         <p class="mt-1 text-sm text-[var(--color-muted)]">
                             {{ $pelatihan->nama }} &middot;
-                            {{ $pelatihan->tanggal_mulai->format('d M Y') }} - {{ $pelatihan->tanggal_selesai->format('d M Y') }}
+                            {{ $pelatihan->tanggal_mulai->translatedFormat('d M Y') }} - {{ $pelatihan->tanggal_selesai->translatedFormat('d M Y') }}
                             &middot; {{ $pelatihan->lokasi }}
                         </p>
                         <p class="mt-1 text-sm text-[var(--color-muted)]">

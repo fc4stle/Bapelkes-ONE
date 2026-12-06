@@ -94,7 +94,7 @@
                                         <p class="font-medium text-[var(--color-text)]">{{ $item->peserta->name }}</p>
                                         <p class="text-sm text-[var(--color-muted)]">{{ $item->pelatihan->nama }}</p>
                                         <p class="text-xs text-[var(--color-muted)] mt-1">
-                                            Terdaftar: {{ $item->created_at->format('d M Y H:i') }}
+                                            Terdaftar: {{ $item->created_at->translatedFormat('d M Y H:i') }}
                                         </p>
                                     </div>
                                     <a href="{{ route('pelatihan.pendaftar', $item->pelatihan) }}" class="ml-4 px-3 py-2 text-sm font-medium rounded-lg transition" style="background-color: var(--color-primary); color: white;">
@@ -129,7 +129,7 @@
                                             respons TIYAS
                                         </p>
                                         <p class="text-xs text-[var(--color-muted)] mt-1">
-                                            Selesai: {{ $item->tanggal_selesai->format('d M Y') }}
+                                            Selesai: {{ $item->tanggal_selesai->translatedFormat('d M Y') }}
                                         </p>
                                     </div>
                                     <a href="{{ route('tiyas.hasil', $item) }}" class="ml-4 px-3 py-2 text-sm font-medium rounded-lg transition" style="background-color: var(--color-accent); color: var(--color-text);">
@@ -173,7 +173,7 @@
                                         <tr>
                                             <td class="px-4 py-4">
                                                 <a href="{{ route('pelatihan.pendaftar', $pelatihan) }}" class="font-medium" style="color: var(--color-primary);">{{ $pelatihan->nama }}</a>
-                                                <div class="text-xs text-[var(--color-muted)]">{{ $pelatihan->tanggal_mulai->format('d M Y') }} - {{ $pelatihan->tanggal_selesai->format('d M Y') }}</div>
+                                                <div class="text-xs text-[var(--color-muted)]">{{ $pelatihan->tanggal_mulai->translatedFormat('d M Y') }} - {{ $pelatihan->tanggal_selesai->translatedFormat('d M Y') }}</div>
                                             </td>
                                             <td class="px-4 py-4 text-center text-sm text-[var(--color-text)] font-bold">{{ $pelatihan->total_pendaftar }}</td>
                                             <td class="px-4 py-4 text-center text-sm font-medium text-[var(--color-text)]">{{ $pelatihan->terverifikasi }}</td>

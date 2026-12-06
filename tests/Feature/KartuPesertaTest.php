@@ -113,8 +113,8 @@ class KartuPesertaTest extends TestCase
         $response->assertStatus(200);
         $response->assertSee('Kunthi');
         $response->assertSee('KUN-001');
-        $response->assertSee('01 Oct 2026');
-        $response->assertSee('03 Oct 2026');
+        $response->assertSee('01 Okt 2026');
+        $response->assertSee('03 Okt 2026');
     }
 
     public function test_peserta_belum_terverifikasi_dapat_pesan_menunggu(): void

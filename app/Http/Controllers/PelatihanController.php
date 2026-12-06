@@ -611,8 +611,8 @@ class PelatihanController extends Controller
         $tanggal_selesai = $pelatihan->tanggal_selesai->toDateString();
 
         if ($today < $tanggal_mulai || $today > $tanggal_selesai) {
-            $mulai_format = $pelatihan->tanggal_mulai->format('d M Y');
-            $selesai_format = $pelatihan->tanggal_selesai->format('d M Y');
+            $mulai_format = $pelatihan->tanggal_mulai->translatedFormat('d M Y');
+            $selesai_format = $pelatihan->tanggal_selesai->translatedFormat('d M Y');
 
             return [
                 'status' => 'error_validasi',
@@ -659,7 +659,7 @@ class PelatihanController extends Controller
         if ($pendaftaran->isHadir()) {
             return [
                 'status' => 'sudah_hadir',
-                'pesan' => "Peserta $nama sudah pernah presensi pada {$pendaftaran->hadir_at->format('d M Y H:i')}.",
+                'pesan' => "Peserta $nama sudah pernah presensi pada {$pendaftaran->hadir_at->translatedFormat('d M Y H:i')}.",
                 'nama' => $nama,
             ];
         }

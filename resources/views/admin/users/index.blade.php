@@ -84,7 +84,7 @@
                                             <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold text-white" style="background-color: var(--color-danger);">Nonaktif</span>
                                         @endif
                                     </td>
-                                    <td class="block md:table-cell px-4 py-3 text-sm before:content-[attr(data-label)] before:block before:md:hidden before:font-bold before:text-xs before:mb-1" data-label="Tanggal Daftar">{{ $user->created_at->format('d M Y') }}</td>
+                                    <td class="block md:table-cell px-4 py-3 text-sm before:content-[attr(data-label)] before:block before:md:hidden before:font-bold before:text-xs before:mb-1" data-label="Tanggal Daftar">{{ $user->created_at->translatedFormat('d M Y') }}</td>
                                     <td class="block md:table-cell px-4 py-3 text-sm before:content-[attr(data-label)] before:block before:md:hidden before:font-bold before:text-xs before:mb-1" data-label="Aksi">
                                         <div class="flex flex-wrap gap-2 items-start md:items-center">
                                             @if ($user->id !== auth()->user()->id)

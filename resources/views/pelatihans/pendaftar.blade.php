@@ -12,7 +12,7 @@
                     <div class="mb-6">
                         <h1 class="text-2xl font-bold text-[var(--color-text)]">{{ $pelatihan->nama }}</h1>
                         <p class="mt-1 text-sm text-[var(--color-muted)]">
-                            {{ $pelatihan->tanggal_mulai->format('d M Y') }} - {{ $pelatihan->tanggal_selesai->format('d M Y') }}
+                            {{ $pelatihan->tanggal_mulai->translatedFormat('d M Y') }} - {{ $pelatihan->tanggal_selesai->translatedFormat('d M Y') }}
                             &middot; {{ $pelatihan->lokasi }}
                             &middot; {{ $pelatihan->metode->label() }}
                         </p>
@@ -162,7 +162,7 @@
                                                     </dialog>
                                                 @else
                                                     <span class="text-sm text-[var(--color-muted)]">
-                                                        {{ $pendaftaran->verified_at ? $pendaftaran->verified_at->format('d M Y H:i') : '' }}
+                                                        {{ $pendaftaran->verified_at ? $pendaftaran->verified_at->translatedFormat('d M Y H:i') : '' }}
                                                     </span>
                                                 @endif
                                             </td>

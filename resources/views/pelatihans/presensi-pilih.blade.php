@@ -20,7 +20,7 @@
                             <!-- Tanggal -->
                             <p class="text-sm mb-2" style="color: var(--color-text); opacity: 0.7;">
                                 <span class="font-medium">Tanggal:</span>
-                                {{ $pelatihan->tanggal_mulai->format('d M Y') }} - {{ $pelatihan->tanggal_selesai->format('d M Y') }}
+                                {{ $pelatihan->tanggal_mulai->translatedFormat('d M Y') }} - {{ $pelatihan->tanggal_selesai->translatedFormat('d M Y') }}
                             </p>
 
                             <!-- Lokasi -->

@@ -127,7 +127,7 @@
                                 <h4 class="text-sm font-medium text-[var(--color-primary)] mb-[var(--sp-2)]">Ringkasan Pendaftaran</h4>
                                 <dl class="text-sm text-[var(--color-primary)] space-y-1">
                                     <div><dt class="font-medium">Pelatihan</dt><dd>{{ $pelatihan->nama }}</dd></div>
-                                    <div><dt class="font-medium">Tanggal Pelatihan</dt><dd>{{ $pelatihan->tanggal_mulai->format('d M Y') }} - {{ $pelatihan->tanggal_selesai->format('d M Y') }}</dd></div>
+                                    <div><dt class="font-medium">Tanggal Pelatihan</dt><dd>{{ $pelatihan->tanggal_mulai->translatedFormat('d M Y') }} - {{ $pelatihan->tanggal_selesai->translatedFormat('d M Y') }}</dd></div>
                                 </dl>
                             </div>
 
