@@ -5,7 +5,7 @@
             Masukkan email Anda untuk menerima tautan reset kata sandi.
         </p>
         <p class="text-xs mt-4" style="color: var(--color-muted);">
-            Portal terpadu pelatihan dan layanan peserta, studi kasus Bapelkes DIY
+            Portal terpadu pelatihan dan layanan peserta JOGJAKES.
         </p>
     </div>
 

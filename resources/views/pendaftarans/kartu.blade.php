@@ -59,7 +59,7 @@
                         <div class="flex items-center justify-between">
                             <div>
                                 <h3 class="text-lg font-semibold text-white">Kartu Peserta Digital</h3>
-                                <p class="text-white text-sm">Studi Kasus: Bapelkes DIY</p>
+                                <p class="text-white text-sm">JOGJAKES Health Training Center</p>
                             </div>
                             <svg class="h-8 w-8 flex-shrink-0 opacity-80" style="color: white;" fill="currentColor" viewBox="0 0 24 24">
                                 <path d="M3 5a2 2 0 012-2h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5zm10.7 12.7L9 13l-2.7 2.7-1.4-1.4L9 10.2l6.1 6.1-1.4 1.4z"/>

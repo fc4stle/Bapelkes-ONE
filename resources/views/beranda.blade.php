@@ -13,7 +13,7 @@
             <div class="max-w-2xl">
                 <!-- H1 Hero -->
                 <h1 class="text-3xl sm:text-4xl font-semibold leading-tight mb-4 text-white" data-reveal data-reveal-delay="1">
-                    Pelatihan kesehatan Bapelkes DIY, dari daftar sampai sertifikat.
+                    Pelatihan kesehatan terpadu, dari daftar sampai sertifikat.
                 </h1>
 
                 <!-- Paragraf Deskripsi -->
@@ -453,7 +453,20 @@
                                 <span x-show="open" class="transition-transform duration-300" style="transform: rotate(45deg);">+</span>
                             </button>
                             <div x-collapse x-show="open" class="mt-4 pt-4 border-t text-sm" style="border-color: var(--color-line); color: var(--color-muted);">
-                                Informasi mengenai biaya pelatihan dapat ditanyakan langsung ke panitia. Hubungi kami di bapelkes@jogjaprov.go.id atau telepon 0274 497253.
+                                Informasi mengenai biaya pelatihan dapat ditanyakan langsung ke panitia penyelenggara.
+                                @if(config('portal.kontak_email') || config('portal.kontak_telepon'))
+                                Hubungi kami di
+                                @if(config('portal.kontak_email'))
+                                <a href="mailto:{{ config('portal.kontak_email') }}">{{ config('portal.kontak_email') }}</a>
+                                @endif
+                                @if(config('portal.kontak_email') && config('portal.kontak_telepon'))
+                                atau
+                                @endif
+                                @if(config('portal.kontak_telepon'))
+                                telepon <a href="tel:{{ preg_replace('/[^0-9+]/', '', config('portal.kontak_telepon')) }}">{{ config('portal.kontak_telepon') }}</a>
+                                @endif
+                                .
+                                @endif
                             </div>
                         </div>
 
@@ -492,51 +505,48 @@
                 </div>
 
                 <!-- Lokasi dan Kontak -->
+                @if(config('portal.kontak_email') || config('portal.kontak_telepon') || config('portal.kontak_alamat'))
                 <div data-reveal data-reveal-delay="7" class="mb-12" data-section="lokasi">
                     <h2 class="text-2xl font-bold mb-6" style="color: var(--color-text);">
-                        Lokasi dan Kontak
+                        Kontak
                     </h2>
 
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                        <!-- Foto Gedung -->
+                    <div class="flex flex-col space-y-4 max-w-md">
+                        @if(config('portal.kontak_alamat'))
                         <div>
-                            <img src="{{ asset('images/gedung-saraswati.jpeg') }}" alt="Gedung Saraswati Bapelkes" class="w-full h-64 object-cover rounded-xl" loading="lazy">
+                            <p class="text-sm font-medium mb-1" style="color: var(--color-muted);">
+                                Alamat
+                            </p>
+                            <p style="color: var(--color-text);">
+                                {{ config('portal.kontak_alamat') }}
+                            </p>
+                        </div>
+                        @endif
+
+                        <div class="space-y-2">
+                            @if(config('portal.kontak_email'))
+                            <a href="mailto:{{ config('portal.kontak_email') }}" class="inline-block px-4 py-2 rounded-full font-semibold text-sm transition-all duration-120 active:scale-[0.97]" style="background-color: var(--color-bg); color: var(--color-text);">
+                                {{ config('portal.kontak_email') }}
+                            </a>
+                            @endif
+                            @if(config('portal.kontak_telepon'))
+                            <br>
+                            <a href="tel:{{ preg_replace('/[^0-9+]/', '', config('portal.kontak_telepon')) }}" class="inline-block px-4 py-2 rounded-full font-semibold text-sm transition-all duration-120 active:scale-[0.97]" style="background-color: var(--color-bg); color: var(--color-text);">
+                                {{ config('portal.kontak_telepon') }}
+                            </a>
+                            @endif
                         </div>
 
-                        <!-- Informasi Kontak -->
-                        <div class="flex flex-col justify-center space-y-4">
-                            <div>
-                                <p class="text-sm font-medium mb-1" style="color: var(--color-muted);">
-                                    Alamat
-                                </p>
-                                <p style="color: var(--color-text);">
-                                    Jl. Raya Solo km 12,8, Tirtomartani, Kalasan, Sleman
-                                </p>
-                            </div>
-
-                            <div>
-                                <p class="text-sm font-medium mb-2" style="color: var(--color-muted);">
-                                    Hubungi Kami
-                                </p>
-                                <div class="space-y-2">
-                                    <a href="mailto:bapelkes@jogjaprov.go.id" data-copy class="inline-block px-4 py-2 rounded-full font-semibold text-sm transition-all duration-120 active:scale-[0.97]" style="background-color: var(--color-bg); color: var(--color-text);">
-                                        bapelkes@jogjaprov.go.id
-                                    </a>
-                                    <br>
-                                    <a href="tel:+627****7253" data-copy class="inline-block px-4 py-2 rounded-full font-semibold text-sm transition-all duration-120 active:scale-[0.97]" style="background-color: var(--color-bg); color: var(--color-text);">
-                                        0274 497253
-                                    </a>
-                                </div>
-                            </div>
-
-                            <div>
-                                <a href="https://www.google.com/maps/search/Jl.+Raya+Solo+km+12.8+Tirtomartani+Kalasan+Sleman" target="_blank" rel="noopener" class="inline-block px-6 py-3 rounded-full font-semibold text-sm text-white transition-all duration-120 active:scale-[0.97]" style="background-color: var(--color-primary);">
-                                    Buka di Peta
-                                </a>
-                            </div>
+                        @if(config('portal.kontak_alamat'))
+                        <div>
+                            <a href="https://www.google.com/maps/search/{{ urlencode(config('portal.kontak_alamat')) }}" target="_blank" rel="noopener" class="inline-block px-6 py-3 rounded-full font-semibold text-sm text-white transition-all duration-120 active:scale-[0.97]" style="background-color: var(--color-primary);">
+                                Buka di Peta
+                            </a>
                         </div>
+                        @endif
                     </div>
                 </div>
+                @endif
 
                 <!-- Ajakan Akhir -->
                 <div data-reveal data-reveal-delay="8" class="rounded-lg p-8 text-center" style="background-color: var(--color-primary);" data-section="call-to-action-final">

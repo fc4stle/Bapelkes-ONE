@@ -188,14 +188,14 @@ class ApplicationBrandingTest extends TestCase
         $readmeContent = file_get_contents($readmePath);
 
         $this->assertStringContainsString(
-            '# Sistem Informasi Portal Pelatihan Terpadu',
+            '# JOGJAKES Health Training Center Portal',
             $readmeContent,
-            'README.md harus memiliki judul: Sistem Informasi Portal Pelatihan Terpadu'
+            'README.md harus memiliki judul: JOGJAKES Health Training Center Portal'
         );
         $this->assertStringContainsString(
-            'dengan studi kasus layanan pelatihan Bapelkes DIY',
+            'JOGJAKES',
             $readmeContent,
-            'README.md harus menyebutkan studi kasus Bapelkes DIY'
+            'README.md harus menyebutkan JOGJAKES'
         );
         $this->assertStringNotContainsString(
             '# BAPELKES ONE',
@@ -213,7 +213,7 @@ class ApplicationBrandingTest extends TestCase
         $response = $this->get('/');
 
         // Assert: title halaman berisi nama aplikasi
-        $response->assertSee('Pelatihan kesehatan Bapelkes DIY, dari daftar sampai sertifikat', false);
+        $response->assertSee('Pelatihan kesehatan terpadu, dari daftar sampai sertifikat', false);
 
         // Assert: tidak ada hardcode "Bapelkes ONE" di h1 lama
         $berandaPath = resource_path('views/beranda.blade.php');

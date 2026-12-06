@@ -8,7 +8,7 @@ use Illuminate\Database\Seeder;
 class PelatihanSeeder extends Seeder
 {
     /**
-     * Seed data pelatihan dummy yang realistis untuk kebutuhan Bapelkes DIY,
+     * Seed data pelatihan dummy yang realistis untuk kebutuhan JOGJAKES,
      * mencakup setiap kombinasi status dan metode agar katalog/dashboard bisa
      * diuji tanpa harus mendaftar manual lewat form.
      */
@@ -23,7 +23,7 @@ class PelatihanSeeder extends Seeder
                 'persyaratan' => 'Peserta minimal adalah tenaga kesehatan (dokter, perawat, bidan, atau tenaga medis lainnya) yang bekerja di fasilitas kesehatan. Surat rekomendasi dari institusi asal diperlukan. Peserta diharapkan membawa alat tulis dan berpakaian profesional.',
                 'tanggal_mulai' => now()->addDays(7),
                 'tanggal_selesai' => now()->addDays(9),
-                'lokasi' => 'Aula Bapelkes DIY, Sleman',
+                'lokasi' => 'Ruang Pelatihan JOGJAKES, Yogyakarta',
                 'kuota' => 40,
                 'metode' => 'luring',
                 'status' => 'dibuka',
@@ -45,7 +45,7 @@ class PelatihanSeeder extends Seeder
                 'persyaratan' => 'Peserta adalah gizi, petugas kesehatan, atau kader posyandu di wilayah DIY. Pengalaman minimal 1 tahun di bidang gizi/kesehatan masyarakat. Pendaftaran dilengkapi dengan surat keterangan dari puskesmas setempat.',
                 'tanggal_mulai' => now()->addDays(21),
                 'tanggal_selesai' => now()->addDays(23),
-                'lokasi' => 'Aula Bapelkes DIY, Sleman',
+                'lokasi' => 'Ruang Pelatihan JOGJAKES, Yogyakarta',
                 'kuota' => 35,
                 'metode' => 'blended',
                 'status' => 'dibuka',
@@ -56,7 +56,7 @@ class PelatihanSeeder extends Seeder
                 'persyaratan' => 'Peserta adalah perawat/bidan bersertifikat dengan pengalaman minimal 2 tahun. Peserta harus membawa notebook/tablet untuk akses materi digital. Lolos pre-test untuk mengukur baseline pengetahuan tentang perawatan luka konvensional.',
                 'tanggal_mulai' => now()->addDays(30),
                 'tanggal_selesai' => now()->addDays(33),
-                'lokasi' => 'Aula Bapelkes DIY, Sleman',
+                'lokasi' => 'Ruang Pelatihan JOGJAKES, Yogyakarta',
                 'kuota' => 25,
                 'metode' => 'luring',
                 'status' => 'draft',
@@ -78,7 +78,7 @@ class PelatihanSeeder extends Seeder
                 'persyaratan' => 'Peserta adalah seluruh tenaga di fasilitas kesehatan (medis, paramedis, administrasi, housekeeping). Surat penugasan dari institusi asal wajib disertakan. Peserta harus menghadiri minimal 80% sesi pelatihan untuk mendapatkan sertifikat.',
                 'tanggal_mulai' => now()->subDays(5),
                 'tanggal_selesai' => now()->subDays(3),
-                'lokasi' => 'Aula Bapelkes DIY, Sleman',
+                'lokasi' => 'Ruang Pelatihan JOGJAKES, Yogyakarta',
                 'kuota' => 30,
                 'metode' => 'luring',
                 'status' => 'ditutup',
