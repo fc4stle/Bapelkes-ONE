@@ -19,8 +19,8 @@ class HeaderNavigasiTest extends TestCase
 
         $response = $this->actingAs($user)->get(route('dashboard'));
 
-        // Dashboard harus menampilkan band dengan logo putih
-        $response->assertSee('logo-bapelkes-putih.png');
+        // Dashboard harus menampilkan band dengan emblem putih JOGJAKES
+        $response->assertSee('jogjakes-emblem-putih.png');
         $response->assertSee('data-brand="band"', false);
         $response->assertSee(config('app.name'));
         $response->assertStatus(200);
@@ -53,9 +53,9 @@ class HeaderNavigasiTest extends TestCase
         // Pastikan ada panel kiri dengan data-brand="panel"
         $this->assertStringContainsString('data-brand="panel"', $html);
 
-        // Panel kiri harus punya foto gedung dan logo putih
-        $this->assertStringContainsString('gedung-saraswati.jpeg', $html);
-        $this->assertStringContainsString('logo-bapelkes-putih.png', $html);
+        // Panel kiri harus punya emblem watermark putih JOGJAKES dan logo putih
+        $this->assertStringContainsString('jogjakes-emblem-putih.png', $html);
+        $this->assertStringContainsString('jogjakes-logo-putih.png', $html);
     }
 
     /**
@@ -67,11 +67,11 @@ class HeaderNavigasiTest extends TestCase
 
         // Mobile hero harus ada (lg:hidden)
         // Extract mobile hero: <div class="lg:hidden ... >
-        preg_match('/<div class="lg:hidden[^>]*h-32[^>]*>\s*<img[^>]*logo-bapelkes-putih[^>]*>/s', $html, $matches);
+        preg_match('/<div class="lg:hidden[^>]*h-32[^>]*>\\s*<img[^>]*jogjakes-emblem-putih[^>]*>/s', $html, $matches);
 
-        // Harus ada mobile hero dengan logo
+        // Harus ada mobile hero dengan emblem
         $this->assertStringContainsString('lg:hidden', $html, 'Mobile hero tidak ditemukan');
-        $this->assertStringContainsString('logo-bapelkes-putih.png', $html, 'Logo putih tidak ada');
+        $this->assertStringContainsString('jogjakes-emblem-putih.png', $html, 'Emblem putih tidak ada');
     }
 
     /**
@@ -87,9 +87,9 @@ class HeaderNavigasiTest extends TestCase
         // Pastikan ada panel kiri dengan data-brand="panel"
         $this->assertStringContainsString('data-brand="panel"', $html);
 
-        // Panel kiri harus punya foto dan logo
-        $this->assertStringContainsString('gedung-saraswati.jpeg', $html);
-        $this->assertStringContainsString('logo-bapelkes-putih.png', $html);
+        // Panel kiri harus punya emblem dan logo putih JOGJAKES
+        $this->assertStringContainsString('jogjakes-emblem-putih.png', $html);
+        $this->assertStringContainsString('jogjakes-logo-putih.png', $html);
     }
 
     /**
@@ -101,7 +101,7 @@ class HeaderNavigasiTest extends TestCase
 
         // Mobile hero harus ada (lg:hidden)
         $this->assertStringContainsString('lg:hidden', $html, 'Mobile hero tidak ditemukan');
-        $this->assertStringContainsString('logo-bapelkes-putih.png', $html, 'Logo putih tidak ada');
+        $this->assertStringContainsString('jogjakes-emblem-putih.png', $html, 'Emblem putih tidak ada');
     }
 
     /**
