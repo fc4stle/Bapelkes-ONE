@@ -407,8 +407,8 @@ main a:hover {
 
 .reveal-ready [data-reveal] {
   opacity: 0;
-  transform: translateY(12px);
-  transition: opacity 400ms var(--ease), transform 400ms var(--ease);
+  transform: translateY(28px);
+  transition: opacity 700ms cubic-bezier(.22, 1, .36, 1), transform 700ms cubic-bezier(.22, 1, .36, 1);
 }
 
 .reveal-ready [data-reveal].is-visible {
@@ -423,6 +423,102 @@ main a:hover {
     transition: none !important;
   }
 }
+
+/* ========== INTERAKSI TAHAP C2 ========== */
+
+/* Gulir halus untuk tautan #anchor */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Bar progres scroll */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 60;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+
+/* Parallax: emblem watermark bergerak lebih lambat dari gulir, isi hero sedikit terangkat */
+[data-brand="band"] {
+  overflow: clip;
+}
+
+[data-brand="band"].brand-bg::before {
+  transform: translate3d(0, var(--parallax, 0px), 0);
+  will-change: transform;
+}
+
+[data-brand="band"] [data-hero-section] {
+  transform: translate3d(0, var(--hero-shift, 0px), 0);
+}
+
+/* Sorotan langkah "Cara mendaftar" (aktif hanya jika JS menandai steps-live) */
+.steps-live [data-step] {
+  opacity: 0.55;
+  transition: opacity 400ms var(--ease);
+}
+
+.steps-live [data-step].is-active {
+  opacity: 1;
+}
+
+.steps-live [data-step] > div > span:first-child {
+  transition: transform 400ms cubic-bezier(.22, 1, .36, 1), box-shadow 400ms var(--ease);
+}
+
+.steps-live [data-step].is-active > div > span:first-child {
+  transform: scale(1.18);
+  box-shadow: 0 0 0 5px rgba(232, 128, 24, 0.25);
+}
+
+/* Ripple klik */
+.has-ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple-effect {
+  position: absolute;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.4);
+  transform: scale(0);
+  animation: ripple-grow 600ms ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes ripple-grow {
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+/* Setelah selesai muncul: transisi cepat supaya hover dan tekan terasa responsif */
+.reveal-ready [data-reveal].reveal-done {
+  transition: transform var(--dur-base) var(--ease), box-shadow var(--dur-base) var(--ease), opacity var(--dur-base) var(--ease);
+}
+
+/* Kartu pelatihan: bayangan saat hover dan umpan balik saat ditekan */
+@media (hover: hover) {
+  [data-training-card]:hover {
+    box-shadow: 0 14px 30px -14px rgba(0, 50, 63, 0.35);
+  }
+}
+
+.reveal-ready [data-training-card].is-visible:active {
+  transform: scale(0.985);
+}
+
+/* ========== END INTERAKSI TAHAP C2 ========== */
 
 /* ========== END INTERAKSI UX ========== */
 
