@@ -85,9 +85,10 @@ class TemaAlignmentHeaderTest extends TestCase
             $this->assertStringNotContainsString('max-w-7xl mx-auto px-4 sm:px-6 lg:px-8', $slotContent,
                 'beranda.blade.php header slot tidak boleh memiliki max-w-7xl mx-auto px-4 sm:px-6 lg:px-8');
 
-            // Wrapper harus ada text-left
-            $this->assertStringContainsString('class="text-left"', $slotContent,
-                'beranda.blade.php hero wrapper harus memiliki class="text-left"');
+            // Wrapper hero harus rata tengah
+            $this->assertStringContainsString('class="text-center" data-hero-section', $slotContent,
+                'beranda.blade.php hero wrapper harus memiliki class="text-center"');
+            $this->assertStringNotContainsString('class="text-left"', $slotContent);
         } else {
             $this->fail('Tidak bisa menemukan x-slot name="header" di beranda.blade.php');
         }

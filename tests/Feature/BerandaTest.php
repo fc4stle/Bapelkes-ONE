@@ -286,7 +286,7 @@ class BerandaTest extends TestCase
 
         // Ekstrak section dari data-strip-stats sampai closing div strip (sebelum </header>)
         // Pola: <div data-strip-stats> ... </div> (menutup strip div)
-        preg_match('/<div data-reveal class="mt-10" data-strip-stats>.*?<\/div>\s*<\/div>\s*<\/div>\s*<\/header>/s', $html, $stripSection);
+        preg_match('/<div data-reveal class="mt-10 max-w-3xl mx-auto" data-strip-stats>.*?Gulir ke daftar pelatihan/s', $html, $stripSection);
         $this->assertNotEmpty($stripSection, 'Strip section harus ada');
 
         $stripContent = $stripSection[0];
@@ -316,7 +316,7 @@ class BerandaTest extends TestCase
     }
 
     /**
-     * Test: Strip dengan 0 pelatihan dibuka punya 'md:grid-cols-3'
+     * Test: Strip dengan 0 pelatihan dibuka punya 'grid-cols-3'
      */
     public function test_guest_beranda_strip_zero_pelatihan_uses_md_grid_cols_3(): void
     {
@@ -326,13 +326,14 @@ class BerandaTest extends TestCase
         $html = $response->getContent();
 
         // Ekstrak section dari data-strip-stats sampai closing div strip (sebelum </header>)
-        preg_match('/<div data-reveal class="mt-10" data-strip-stats>.*?<\/div>\s*<\/div>\s*<\/div>\s*<\/header>/s', $html, $stripSection);
+        preg_match('/<div data-reveal class="mt-10 max-w-3xl mx-auto" data-strip-stats>.*?Gulir ke daftar pelatihan/s', $html, $stripSection);
         $this->assertNotEmpty($stripSection, 'Strip section harus ada');
 
         $stripContent = $stripSection[0];
 
-        // Dengan 0 pelatihan dibuka, harus ada md:grid-cols-3
-        $this->assertStringContainsString('md:grid-cols-3', $stripContent);
+        // Dengan 0 pelatihan dibuka (3 metrik): tiga kolom tetap, juga di mobile
+        $this->assertStringContainsString('grid-cols-3', $stripContent);
+        $this->assertStringNotContainsString('md:grid-cols-4', $stripContent);
 
         // Jangan ada :class binding
         $this->assertStringNotContainsString(':class', $stripContent);
