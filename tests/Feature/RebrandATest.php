@@ -111,4 +111,56 @@ class RebrandATest extends TestCase
 
         $this->assertStringContainsString('APP_NAME="JOGJAKES"', $envContent);
     }
+
+    /**
+     * Test brand-bg class digunakan di app.blade.php dan CSS memiliki styling yang benar
+     */
+    public function test_brand_bg_class_in_app_layout(): void
+    {
+        $appLayout = file_get_contents(resource_path('views/layouts/app.blade.php'));
+        
+        // Cari baris dengan data-brand="band" dan surrounding context (bisa sebelum atau sesudah class)
+        preg_match('/<div[^>]*data-brand="band"[^>]*>/s', $appLayout, $matches);
+        $this->assertNotEmpty($matches, 'data-brand="band" tidak ditemukan');
+        
+        $bandDiv = $matches[0];
+        
+        // Harus ada class="brand-bg" atau dalam class list
+        $this->assertStringContainsString('brand-bg', $bandDiv);
+        
+        // Tidak boleh ada background-image inline
+        $this->assertStringNotContainsString('background-image', $bandDiv);
+        
+        // Tidak boleh ada linear-gradient inline di style
+        $this->assertStringNotContainsString('linear-gradient', $bandDiv);
+    }
+
+    /**
+     * Test brand-bg--compact digunakan di guest.blade.php hero mobile
+     */
+    public function test_brand_bg_compact_in_guest_layout(): void
+    {
+        $guest = file_get_contents(resource_path('views/layouts/guest.blade.php'));
+        
+        // Tidak boleh ada emblem sebagai background-image inline
+        $this->assertStringNotContainsString("url('/images/jogjakes-emblem-putih.png')", $guest);
+        
+        // Harus ada 2 instance class brand-bg (panel + hero mobile, termasuk brand-bg--compact)
+        preg_match_all('/class="[^"]*\bbrand-bg\b/', $guest, $matches);
+        $this->assertSame(2, count($matches[0]), 'Harus ada 2 class brand-bg di guest.blade.php');
+    }
+
+    /**
+     * Test CSS app.css memiliki .brand-bg styling dengan gradien dan ::before opacity
+     */
+    public function test_brand_bg_css_styling(): void
+    {
+        $css = file_get_contents(resource_path('css/app.css'));
+        
+        // Pastikan .brand-bg memiliki linear-gradient
+        $this->assertMatchesRegularExpression('/\.brand-bg\s*\{[^}]*linear-gradient\(160deg,\s*#00323F/s', $css);
+        
+        // Pastikan .brand-bg::before memiliki opacity: 0.07
+        $this->assertMatchesRegularExpression('/\.brand-bg::before\s*\{[^}]*opacity:\s*0\.07/s', $css);
+    }
 }
