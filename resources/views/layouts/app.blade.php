@@ -20,7 +20,7 @@
             @include('layouts.navigation')
 
             <!-- Brand Band (Photo + Header) -->
-            <div data-brand="band" style="background: linear-gradient(160deg, #00323F 0%, #004858 55%, #00606A 100%); background-image: url('/images/jogjakes-emblem-putih.png'); background-attachment: local; background-position: right -4% center; background-size: 520px; background-repeat: no-repeat; color: white; padding-top: 72px; margin-top: -72px;" data-emblem="watermark">
+            <div class="brand-bg" data-brand="band" style="color: white; padding-top: 72px; margin-top: -72px;" data-emblem="watermark">
                 <!-- Page Header (Slot $header) -->
                 @isset($header)
                     <header class="py-5" style="padding-top: 20px; padding-bottom: 36px;">
