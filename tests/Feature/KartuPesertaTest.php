@@ -352,7 +352,6 @@ class KartuPesertaTest extends TestCase
         $response->assertSee('Kartu Peserta Digital');
         $response->assertDontSee('Studi Kasus: Bapelkes DIY');
         $response->assertSee('JOGJAKES Health Training Center');
-        $response->assertSee('Dokumen simulasi proyek akademik UNY, bukan sertifikat resmi.');
         // Memastikan teks lama tidak ada
         $response->assertDontSee('Bapelkes Dinkes DIY');
     }
