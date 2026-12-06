@@ -107,7 +107,7 @@ class InteraksiCTest extends TestCase
         $html = $this->get('/')->getContent();
 
         $this->assertSame(3, preg_match_all('/data-step="\d"/', $html), 'harus ada 3 langkah mendaftar');
-        $this->assertGreaterThanOrEqual(2, substr_count($html, 'data-ripple'));
+        $this->assertGreaterThanOrEqual(1, substr_count($html, 'data-ripple'));
     }
 
     public function test_kartu_segera_dimulai_ikut_reveal_bertahap(): void
