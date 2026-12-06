@@ -1,6 +1,6 @@
-# Sistem Informasi Portal Pelatihan Terpadu
+# JOGJAKES Health Training Center Portal
 
-Portal terpadu pelatihan dan layanan peserta, proyek akademik mata kuliah **Praktik Aplikasi Web (INF60295)**, Program Studi Teknologi Informasi S1, Fakultas Teknik, Universitas Negeri Yogyakarta, dengan studi kasus layanan pelatihan Bapelkes DIY.
+Portal terpadu pelatihan dan layanan peserta untuk JOGJAKES (JOGJAVA Kesehatan). Proyek akademik mata kuliah **Praktik Aplikasi Web (INF60295)**, Program Studi Teknologi Informasi S1, Fakultas Teknik, Universitas Negeri Yogyakarta.
 
 ## Anggota Kelompok
 
@@ -37,6 +37,18 @@ php artisan serve
 ```
 
 Aplikasi dapat diakses di `http://127.0.0.1:8000`.
+
+## Konfigurasi Portal (Kontakt & Informasi)
+
+Bagian kontak dan informasi portal dapat dikonfigurasi melalui environment variables di `.env`:
+
+```bash
+PORTAL_CONTACT_EMAIL=      # Email kontak portal (kosong = tidak ditampilkan)
+PORTAL_CONTACT_PHONE=      # Nomor telepon kontak (kosong = tidak ditampilkan)
+PORTAL_CONTACT_ADDRESS=    # Alamat lokasi (kosong = tidak ditampilkan)
+```
+
+Ketika semua tiga variable kosong, bagian "Kontak" di halaman beranda dan footer login/register tidak akan ditampilkan. Jika ada nilai diisi, bagian kontak akan muncul dengan elemen yang sesuai.
 
 ## Dokumentasi per Pertemuan
 

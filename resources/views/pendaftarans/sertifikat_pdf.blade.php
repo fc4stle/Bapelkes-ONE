@@ -109,9 +109,9 @@
     <div class="sertifikat">
         <div class="watermark">CONTOH</div>
         <div class="header">
-            <h1>BADAN PELATIHAN KESEHATAN</h1>
+            <h1>JOGJAKES</h1>
             <h2>Sertifikat Penyelesaian</h2>
-            <p style="color: #64748b; font-size: 14px;">Dinas Kesehatan Daerah Istimewa Yogyakarta</p>
+            <p style="color: #64748b; font-size: 14px;">Health Training Center - Yogyakarta</p>
         </div>
         <div class="content">
             <p>Diberikan kepada:</p>
@@ -140,7 +140,7 @@
             </div>
         </div>
         <div class="footer-note">
-            Dokumen simulasi proyek akademik UNY, bukan sertifikat resmi Bapelkes.
+            Dokumen simulasi proyek akademik UNY, bukan sertifikat resmi.
         </div>
     </div>
 </body>

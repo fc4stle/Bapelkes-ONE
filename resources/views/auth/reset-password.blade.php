@@ -5,7 +5,7 @@
             Buat kata sandi baru untuk akun Anda.
         </p>
         <p class="text-xs mt-4" style="color: var(--color-muted);">
-            Portal terpadu pelatihan dan layanan peserta, studi kasus Bapelkes DIY
+            Portal terpadu pelatihan dan layanan peserta JOGJAKES.
         </p>
     </div>
 
