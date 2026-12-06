@@ -4,9 +4,14 @@
         <div class="flex justify-between items-center h-full">
             <div class="flex items-center gap-6 flex-wrap xl:flex-nowrap">
                 <!-- Brand Logo + Screen Reader Name -->
-                <a href="/" class="flex items-center shrink-0">
-                    <!-- White Logo Image -->
-                    <img src="/images/logo-bapelkes-putih.png" alt="Balai Pelatihan Kesehatan DIY" class="h-9 sm:h-11 w-auto">
+                <a href="/" class="flex items-center shrink-0 gap-2.5">
+                    <!-- Emblem Putih -->
+                    <img src="/images/jogjakes-emblem-putih.png" alt="" class="h-9 sm:h-11 w-auto">
+                    <!-- Teks Brand -->
+                    <div class="flex flex-col leading-tight">
+                        <span class="font-semibold tracking-wide text-white text-sm sm:text-base">JOGJAKES</span>
+                        <span class="hidden sm:inline text-[10px] uppercase tracking-wider text-[var(--color-gold-soft)]">Health Training Center</span>
+                    </div>
                     <!-- App Name for Screen Readers -->
                     <span class="sr-only">{{ config('app.name') }}</span>
                 </a>

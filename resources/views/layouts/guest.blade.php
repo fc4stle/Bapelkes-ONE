@@ -5,6 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
         <meta name="theme-color" content="#004858">
+        <link rel="icon" type="image/png" href="/images/favicon-jogjakes.png">
 
         <title>{{ isset($title) ? $title.' - '.config('app.name', 'Sistem Informasi Portal Pelatihan Terpadu') : config('app.name', 'Sistem Informasi Portal Pelatihan Terpadu') }}</title>
 
@@ -24,14 +25,14 @@
             <div class="hidden lg:flex flex-col justify-between p-12 xl:p-16 lg:overflow-y-auto relative" style="background: linear-gradient(to bottom, rgba(0, 50, 63, 0.45), rgba(0, 72, 88, 0.92)), url('/images/jogjakes-emblem-putih.png') right -4% center / 520px no-repeat;" data-brand="panel">
                 <!-- Top: Logo Putih -->
                 <div>
-                    <img src="/images/logo-bapelkes-putih.png" alt="Balai Pelatihan Kesehatan DIY" class="h-11 mb-12" />
+                    <img src="/images/jogjakes-logo-putih.png" alt="JOGJAKES Health Training Center" class="h-20 mb-12" />
                 </div>
 
                 <!-- Bottom: Content -->
                 <div>
                     <!-- Brand Pill Label -->
                     <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white border-opacity-50 mb-8">
-                        <span class="text-sm text-white font-medium">Balai Pelatihan Kesehatan DIY</span>
+                        <span class="text-sm text-white font-medium">JOGJAKES Health Training Center</span>
                     </div>
 
                     <!-- Main Heading -->
@@ -55,7 +56,7 @@
             <div class="flex items-center justify-center px-4 py-8 sm:py-12 lg:py-12 lg:px-12 relative" style="background-color: var(--color-bg);">
                 <!-- Mobile Hero (Foto) -->
                 <div class="lg:hidden absolute top-0 left-0 w-full h-32 sm:h-40" style="background: linear-gradient(to bottom, rgba(0, 50, 63, 0.45), rgba(0, 72, 88, 0.92)), url('/images/jogjakes-emblem-putih.png') right -4% center / 520px no-repeat; overflow: hidden;">
-                    <img src="/images/logo-bapelkes-putih.png" alt="Balai Pelatihan Kesehatan DIY" class="h-8 absolute top-4 left-4" />
+                    <img src="/images/jogjakes-emblem-putih.png" alt="JOGJAKES" class="h-8 absolute top-4 left-4" />
                 </div>
 
                 <!-- Form Container -->
