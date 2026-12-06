@@ -250,20 +250,10 @@ class BerandaPublicTest extends TestCase
 
         $response->assertStatus(200);
         $this->assertStringContainsString('mailto:bapelkes@jogjaprov.go.id', $html, 'Should have email link');
-        $this->assertStringContainsString('tel:+6274497253', $html, 'Should have telephone link');
+        $this->assertStringContainsString('tel:0274497253', $html, 'Should have telephone link');
         $this->assertStringContainsString('gedung-saraswati.jpeg', $html, 'Should have building image');
     }
 
-    public function test_lokasi_email_tel_links_have_data_copy_attribute(): void
-    {
-        $response = $this->get('/');
-        $html = $response->getContent();
-
-        $response->assertStatus(200);
-
-        preg_match_all('/href="(mailto:[^"]*|tel:[^"]*)"[^>]*data-copy/', $html, $matches);
-        $this->assertNotEmpty($matches[1], 'Should have at least one mailto/tel link with data-copy attribute');
-    }
 
     public function test_pelatihan_card_memiliki_stretched_link(): void
     {

@@ -458,8 +458,8 @@
                             </div>
                             <div>
                                 <h3 class="font-bold mb-2" style="color: var(--color-text);">Telepon</h3>
-                                <a href="tel:+627****7253" class="text-sm font-medium transition-colors hover:opacity-75" style="color: var(--color-primary);" data-copy="+627****7253">
-                                    +627****7253
+                                <a href="tel:0274497253" class="text-sm font-medium transition-colors hover:opacity-75" style="color: var(--color-primary);">
+                                    0274 497253
                                 </a>
                             </div>
                             <a href="https://www.google.com/maps/search/Jl.+Raya+Solo+km+12,8+Tirtomartani+Kalasan+Sleman" target="_blank" rel="noopener noreferrer" class="inline-block px-6 py-3 rounded-full font-semibold text-sm text-white transition-all duration-120 active:scale-[0.96]" style="background-color: var(--color-primary); width: fit-content;">
@@ -517,12 +517,6 @@
                 </div>
             @endauth
 
-            <!-- Back to Top Button -->
-            <button aria-label="Kembali ke atas" data-back-to-top class="fixed bottom-4 right-4 p-3 rounded-full text-white opacity-0 pointer-events-none transition-all duration-200 focus:ring-2 focus:ring-offset-2" style="background-color: var(--color-primary);" data-reveal>
-                <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M12 19V5m-7 7 7-7 7 7"></path>
-                </svg>
-            </button>
         </div>
     </div>
 </x-app-layout>
