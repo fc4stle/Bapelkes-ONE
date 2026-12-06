@@ -45,6 +45,7 @@ h6.font-sans {
 :root {
   /* warna */
   --color-primary: #0F4C3A;      /* hijau institusi */
+  --color-primary-rgb: 15, 76, 58;  /* RGB tanpa # untuk gradient */
   --color-primary-hover: #0B3A2C;  /* hijau gelap */
   --color-accent: #C8962E;       /* emas institusi */
   --color-bg: #F4F1E8;           /* krem ringan */
