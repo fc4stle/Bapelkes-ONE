@@ -43,7 +43,7 @@
                     </div>
                     <div>
                         <select name="role" class="px-4 py-2 rounded-[var(--radius-btn)] border" style="border-color: var(--color-accent);">
-                            <option value="">Semua Role</option>
+                            <option value="">Semua peran</option>
                             <option value="peserta" @selected($selectedRole === 'peserta')>Peserta</option>
                             <option value="panitia" @selected($selectedRole === 'panitia')>Panitia</option>
                             <option value="admin" @selected($selectedRole === 'admin')>Admin</option>
@@ -57,13 +57,13 @@
 
             <!-- Users Table (Responsive) -->
             @if ($users->count() > 0)
-                <div class="rounded-[var(--radius-btn)] border overflow-x-auto" style="border-color: var(--color-accent);">
+                <div class="rounded-[var(--radius-card)] border overflow-x-auto" style="border-color: var(--color-accent);">
                     <table class="block md:table w-full">
                         <thead class="hidden md:table-header-group" style="background-color: var(--color-bg);">
                             <tr>
                                 <th class="px-4 py-3 text-left text-sm font-semibold" style="color: var(--color-primary);">Nama</th>
                                 <th class="px-4 py-3 text-left text-sm font-semibold" style="color: var(--color-primary);">Email</th>
-                                <th class="px-4 py-3 text-left text-sm font-semibold" style="color: var(--color-primary);">Role</th>
+                                <th class="px-4 py-3 text-left text-sm font-semibold" style="color: var(--color-primary);">Peran</th>
                                 <th class="px-4 py-3 text-left text-sm font-semibold" style="color: var(--color-primary);">Status</th>
                                 <th class="px-4 py-3 text-left text-sm font-semibold" style="color: var(--color-primary);">Tanggal Daftar</th>
                                 <th class="px-4 py-3 text-left text-sm font-semibold" style="color: var(--color-primary);">Aksi</th>
@@ -74,12 +74,8 @@
                                 <tr class="block md:table-row mb-4 md:mb-0 border-b md:border-b rounded-lg md:rounded-none p-4 md:p-0" style="border-color: var(--color-accent);" x-data="{ showResetPasswordModal: {{ (string) old('reset_user_id') === (string) $user->id && $errors->has('password') ? 'true' : 'false' }} }">
                                     <td class="block md:table-cell px-4 py-3 text-sm break-all before:content-[attr(data-label)] before:block before:md:hidden before:font-bold before:text-xs before:mb-1" data-label="Nama">{{ $user->name }}</td>
                                     <td class="block md:table-cell px-4 py-3 text-sm break-all before:content-[attr(data-label)] before:block before:md:hidden before:font-bold before:text-xs before:mb-1" data-label="Email">{{ $user->email }}</td>
-                                    <td class="block md:table-cell px-4 py-3 text-sm before:content-[attr(data-label)] before:block before:md:hidden before:font-bold before:text-xs before:mb-1" data-label="Role">
-                                        @if ($user->isAdmin())
-                                            <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold" style="background-color: var(--color-bg); color: var(--color-primary);">Admin</span>
-                                        @else
-                                            <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold" style="background-color: var(--color-bg); color: var(--color-primary);">Panitia</span>
-                                        @endif
+                                    <td class="block md:table-cell px-4 py-3 text-sm before:content-[attr(data-label)] before:block before:md:hidden before:font-bold before:text-xs before:mb-1" data-label="Peran">
+                                        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold" style="background-color: var(--color-bg); color: var(--color-primary);">{{ $user->isAdmin() ? 'Admin' : ($user->isPanitia() ? 'Panitia' : 'Peserta') }}</span>
                                     </td>
                                     <td class="block md:table-cell px-4 py-3 text-sm before:content-[attr(data-label)] before:block before:md:hidden before:font-bold before:text-xs before:mb-1" data-label="Status">
                                         @if ($user->isAktif())
@@ -137,7 +133,7 @@
                                         <!-- Reset Password Modal -->
                                         @if ($user->id !== auth()->user()->id)
                                             <div x-show="showResetPasswordModal" style="display: none;" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-                                                <div class="bg-white rounded-[var(--radius-btn)] p-6 w-full max-w-sm" style="background-color: var(--color-surface); color: var(--color-text);">
+                                                <div class="bg-white rounded-[var(--radius-card)] p-6 w-full max-w-sm" style="background-color: var(--color-surface); color: var(--color-text);">
                                                     <h3 class="text-lg font-semibold mb-4" style="color: var(--color-primary);">
                                                         Atur Ulang Sandi
                                                     </h3>

@@ -7,7 +7,7 @@
 
     <div class="py-12">
         <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
-            <form method="POST" action="{{ route('admin.users.store') }}" x-data="{ submitting: false }" @submit="$nextTick(() => { if (! $event.defaultPrevented) submitting = true })" class="rounded-[var(--radius-btn)] p-6" style="background-color: white; border: 1px solid var(--color-accent);">
+            <form method="POST" action="{{ route('admin.users.store') }}" x-data="{ submitting: false }" @submit="$nextTick(() => { if (! $event.defaultPrevented) submitting = true })" class="rounded-[var(--radius-card)] p-6" style="background-color: white; border: 1px solid var(--color-accent);">
                 @csrf
 
                 <!-- Nama -->
@@ -35,7 +35,7 @@
                 <!-- Password -->
                 <div class="mb-6">
                     <label for="password" class="block text-sm font-semibold mb-2" style="color: var(--color-primary);">
-                        Password (minimal 8 karakter)
+                        Kata sandi (minimal 8 karakter)
                     </label>
                     <input type="password" id="password" name="password" class="w-full px-4 py-2 rounded-[var(--radius-btn)] border" style="border-color: var(--color-accent);" required>
                     @error('password')
@@ -43,10 +43,10 @@
                     @enderror
                 </div>
 
-                <!-- Konfirmasi Password -->
+                <!-- Konfirmasi kata sandi -->
                 <div class="mb-6">
                     <label for="password_confirmation" class="block text-sm font-semibold mb-2" style="color: var(--color-primary);">
-                        Konfirmasi Password
+                        Konfirmasi kata sandi
                     </label>
                     <input type="password" id="password_confirmation" name="password_confirmation" class="w-full px-4 py-2 rounded-[var(--radius-btn)] border" style="border-color: var(--color-accent);" required>
                     @error('password_confirmation')
@@ -57,10 +57,10 @@
                 <!-- Role -->
                 <div class="mb-8">
                     <label for="role" class="block text-sm font-semibold mb-2" style="color: var(--color-primary);">
-                        Role
+                        Peran
                     </label>
                     <select id="role" name="role" class="w-full px-4 py-2 rounded-[var(--radius-btn)] border" style="border-color: var(--color-accent);" required>
-                        <option value="">-- Pilih Role --</option>
+                        <option value="">-- Pilih peran --</option>
                         <option value="panitia" @selected(old('role') === 'panitia')>Panitia</option>
                         <option value="admin" @selected(old('role') === 'admin')>Admin</option>
                     </select>
@@ -71,7 +71,7 @@
 
                 <!-- Buttons -->
                 <div class="flex gap-3">
-                    <button type="submit" :disabled="submitting" class="px-6 py-2 rounded-[var(--radius-btn)] text-white font-semibold text-sm" style="background-color: var(--color-primary);" :style="submitting && 'opacity: 0.5; cursor: not-allowed;'">
+                    <button type="submit" :disabled="submitting" class="px-6 py-2 rounded-[var(--radius-btn)] text-white font-semibold text-sm" style="background-color: var(--color-primary);" :class="submitting && 'opacity-50 cursor-not-allowed'">
                         <span x-show="!submitting">Buat Akun</span>
                         <span x-show="submitting">Menyimpan...</span>
                     </button>
