@@ -35,6 +35,27 @@ class SertifikatTest extends TestCase
         ]);
     }
 
+    public function test_sertifikat_dicetak_landscape_agar_tidak_terpotong(): void
+    {
+        $pendaftaran = Pendaftaran::factory()->create([
+            'peserta_id' => $this->peserta->id,
+            'pelatihan_id' => $this->pelatihan->id,
+            'status_verifikasi' => 'diverifikasi',
+            'verified_by' => $this->panitia->id,
+            'verified_at' => now(),
+            'hadir_at' => now(),
+            'data_diri' => ['nama' => 'Budi Santoso', 'nik' => '1234567890123456', 'kontak' => '08123456789', 'profesi' => 'Perawat', 'instansi' => 'RS Dr. Sardjito'],
+        ]);
+
+        $isi = $this->actingAs($this->peserta)
+            ->get(route('pendaftarans.sertifikat', $pendaftaran))
+            ->assertOk()
+            ->getContent();
+
+        // A4 landscape: lebar 841.89 pt, tinggi 595.28 pt
+        $this->assertMatchesRegularExpression('/MediaBox\s*\[0\.000 0\.000 841\.8\d+ 595\.2\d+\]/', $isi);
+    }
+
     public function test_peserta_bisa_download_sertifikat_saat_syarat_terpenuhi(): void
     {
         $pendaftaran = Pendaftaran::factory()->create([
