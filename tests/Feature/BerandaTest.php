@@ -41,12 +41,12 @@ class BerandaTest extends TestCase
         $html = $response->getContent();
 
         // Ekstrak section data-strip-stats
-        preg_match('/data-strip-stats.*?<\/div>\s*<\/div>/s', $html, $stripMatch);
+        preg_match('/data-strip-stats.*?@endguest/s', $html, $stripMatch);
         if (isset($stripMatch[0])) {
             // Hitung data-count-to dalam strip saja
             preg_match_all('/data-count-to/', $stripMatch[0], $stripCounts);
             
-            // Jika pelatihan_dibuka == 0, hanya ada 3 metric (tidak ada sisa_kuota_total)
+            // Jika pelatihan_dibuka == 0, hanya ada 3 metric (tidak ada sisa_kuota_total karena @if)
             $this->assertCount(3, $stripCounts[0], 'Strip dengan 0 pelatihan_dibuka harus memiliki 3 data-count-to');
             
             // Tidak boleh ada "Sisa kuota" dalam strip
@@ -56,6 +56,7 @@ class BerandaTest extends TestCase
 
     /**
      * Test: Pelatihan_dibuka > 0: strip memuat tepat 4 atribut data-count-to, "Sisa kuota" muncul
+     * (sisa kuota akan ada karena blok @if (pelatihan_dibuka > 0) memunculkan satu data-count-to, baik 0 maupun > 0)
      */
     public function test_guest_beranda_nonzero_pelatihan_dibuka_shows_4_metrics(): void
     {
@@ -71,7 +72,7 @@ class BerandaTest extends TestCase
         $html = $response->getContent();
 
         // Ekstrak section data-strip-stats
-        preg_match('/data-strip-stats.*?<\/div>\s*<\/div>/s', $html, $stripMatch);
+        preg_match('/data-strip-stats.*?@endif/s', $html, $stripMatch);
         if (isset($stripMatch[0])) {
             // Hitung data-count-to dalam strip saja
             preg_match_all('/data-count-to/', $stripMatch[0], $stripCounts);
