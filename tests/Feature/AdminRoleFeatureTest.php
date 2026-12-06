@@ -291,7 +291,7 @@ class AdminRoleFeatureTest extends TestCase
     }
 
     /** @test */
-    public function test_login_admin_diarahkan_ke_panitia_dashboard()
+    public function test_login_admin_diarahkan_ke_dasbor_admin()
     {
         $admin = User::factory()->create(['role' => 'admin']);
 
@@ -300,10 +300,10 @@ class AdminRoleFeatureTest extends TestCase
             'password' => 'password',  // Factory default
         ]);
 
-        // Should redirect to panitia.dashboard
+        // Admin punya dasbor sendiri (bukan rekap panitia)
         $this->actingAs($admin);
         $response = $this->get(route('dashboard'));
-        $response->assertRedirect(route('panitia.dashboard'));
+        $response->assertRedirect(route('admin.dashboard'));
     }
 
     // Command test untuk app:buat-admin dapat tested secara manual saja
