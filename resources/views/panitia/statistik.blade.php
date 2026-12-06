@@ -87,7 +87,7 @@
 
                                         <!-- Tanggal -->
                                         <td class="px-6 py-4" style="color: var(--color-text);">
-                                            {{ \Carbon\Carbon::parse($pelatihan['tanggal_mulai'])->format('d M Y') }}
+                                            {{ \Carbon\Carbon::parse($pelatihan['tanggal_mulai'])->translatedFormat('d M Y') }}
                                         </td>
 
                                         <!-- Status -->

@@ -120,9 +120,9 @@
             <div class="pelatihan">{{ $pendaftaran->pelatihan->nama }}</div>
             <p>
                 diselenggarakan pada tanggal
-                <strong>{{ $pendaftaran->pelatihan->tanggal_mulai->format('d M Y') }}</strong>
+                <strong>{{ $pendaftaran->pelatihan->tanggal_mulai->translatedFormat('d M Y') }}</strong>
                 sampai
-                <strong>{{ $pendaftaran->pelatihan->tanggal_selesai->format('d M Y') }}</strong>
+                <strong>{{ $pendaftaran->pelatihan->tanggal_selesai->translatedFormat('d M Y') }}</strong>
                 di {{ $pendaftaran->pelatihan->lokasi }}
             </p>
         </div>
@@ -136,7 +136,7 @@
                 <p style="font-size: 11px; margin-top: 5px;">Kepala (simulasi)</p>
             </div>
             <div class="tanggal">
-                <p>Diterbitkan: {{ $pendaftaran->sertifikat_generated_at->format('d M Y') }}</p>
+                <p>Diterbitkan: {{ $pendaftaran->sertifikat_generated_at->translatedFormat('d M Y') }}</p>
             </div>
         </div>
         <div class="footer-note">

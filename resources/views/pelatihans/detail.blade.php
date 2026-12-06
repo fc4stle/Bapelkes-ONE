@@ -2,7 +2,7 @@
     <x-slot name="header">
         <x-page-header
             :title="$pelatihan->nama"
-            :subtitle="$pelatihan->metode->label().' • '.$pelatihan->tanggal_mulai->format('d M Y').' – '.$pelatihan->tanggal_selesai->format('d M Y')"
+            :subtitle="$pelatihan->metode->label().' • '.$pelatihan->tanggal_mulai->translatedFormat('d M Y').' – '.$pelatihan->tanggal_selesai->translatedFormat('d M Y')"
         />
     </x-slot>
 
@@ -71,7 +71,7 @@
                     <dl class="mt-5 space-y-4 text-sm">
                         <div>
                             <dt class="text-[var(--fs-caption)] text-[var(--color-muted)]">Tanggal</dt>
-                            <dd class="font-medium text-[var(--color-text)]">{{ $pelatihan->tanggal_mulai->format('d M Y') }} &ndash; {{ $pelatihan->tanggal_selesai->format('d M Y') }}</dd>
+                            <dd class="font-medium text-[var(--color-text)]">{{ $pelatihan->tanggal_mulai->translatedFormat('d M Y') }} &ndash; {{ $pelatihan->tanggal_selesai->translatedFormat('d M Y') }}</dd>
                         </div>
                         <div>
                             <dt class="text-[var(--fs-caption)] text-[var(--color-muted)]">Lokasi</dt>
@@ -135,7 +135,7 @@
                         @foreach ($lainnya as $item)
                             <a href="{{ route('pelatihan.detail', $item) }}" data-lainnya-card class="block rounded-[var(--radius-card)] border border-[var(--color-line)] bg-[var(--color-surface)] p-5 transition hover:shadow-md hover:-translate-y-0.5">
                                 <h3 class="font-bold text-[var(--color-text)]">{{ $item->nama }}</h3>
-                                <p class="mt-2 text-sm text-[var(--color-muted)]">{{ $item->tanggal_mulai->format('d M Y') }} &ndash; {{ $item->tanggal_selesai->format('d M Y') }}</p>
+                                <p class="mt-2 text-sm text-[var(--color-muted)]">{{ $item->tanggal_mulai->translatedFormat('d M Y') }} &ndash; {{ $item->tanggal_selesai->translatedFormat('d M Y') }}</p>
                                 <p class="mt-1 text-sm text-[var(--color-muted)]">{{ $item->lokasi }}</p>
                                 <span class="mt-4 inline-block text-sm font-semibold" style="color: var(--color-primary);">Lihat detail &rarr;</span>
                             </a>

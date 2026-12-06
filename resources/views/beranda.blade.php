@@ -179,7 +179,7 @@
                                         <!-- Tanggal -->
                                         <p class="text-sm mb-2" style="color: var(--color-muted);">
                                             <span style="font-weight: 500;">Tanggal:</span> 
-                                            {{ $pelatihan->tanggal_mulai?->format('d M Y') ?? '-' }}
+                                            {{ $pelatihan->tanggal_mulai?->translatedFormat('d M Y') ?? '-' }}
                                         </p>
 
                                         <!-- Lokasi -->
@@ -259,7 +259,7 @@
                                     </h3>
                                     <p class="text-sm mb-4" style="color: var(--color-muted);">
                                         <span style="font-weight: 500;">Dimulai:</span> 
-                                        {{ $pelatihan->tanggal_mulai->format('d M Y') }}
+                                        {{ $pelatihan->tanggal_mulai->translatedFormat('d M Y') }}
                                         @php $hariLagi = now()->diffInDays($pelatihan->tanggal_mulai) @endphp
                                         @if ($hariLagi >= 0)
                                             <br><span style="font-size: 0.875rem;">dalam {{ $hariLagi }} hari</span>
@@ -619,7 +619,7 @@
                                         <!-- Tanggal -->
                                         <p class="text-sm mb-2" style="color: var(--color-muted);">
                                             <span style="font-weight: 500;">Tanggal:</span> 
-                                            {{ $pelatihan->tanggal_mulai?->format('d M Y') ?? '-' }}
+                                            {{ $pelatihan->tanggal_mulai?->translatedFormat('d M Y') ?? '-' }}
                                         </p>
 
                                         <!-- Lokasi -->

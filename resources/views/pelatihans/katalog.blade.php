@@ -96,7 +96,7 @@
                                 <p class="text-[var(--fs-caption)] text-[var(--color-muted)] mt-1">{{ Str::limit($pelatihan->deskripsi, 60) }}</p>
                             @endif
                             <div class="text-[var(--fs-caption)] text-[var(--color-muted)] mt-[var(--sp-2)] space-y-1">
-                                <div>{{ $pelatihan->tanggal_mulai->format('d M Y') }} &ndash; {{ $pelatihan->tanggal_selesai->format('d M Y') }}</div>
+                                <div>{{ $pelatihan->tanggal_mulai->translatedFormat('d M Y') }} &ndash; {{ $pelatihan->tanggal_selesai->translatedFormat('d M Y') }}</div>
                                 <div>{{ $pelatihan->lokasi }} &middot; {{ $pelatihan->metode->label() }}</div>
                                 <div>Kuota: {{ $pelatihan->jumlahPendaftar() }} / {{ $pelatihan->kuota }}</div>
                             </div>

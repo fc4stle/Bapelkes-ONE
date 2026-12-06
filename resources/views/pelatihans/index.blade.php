@@ -53,7 +53,7 @@
                                     @endif
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-[var(--color-muted)]">
-                                    {{ $pelatihan->tanggal_mulai->format('d M Y') }} - {{ $pelatihan->tanggal_selesai->format('d M Y') }}
+                                    {{ $pelatihan->tanggal_mulai->translatedFormat('d M Y') }} - {{ $pelatihan->tanggal_selesai->translatedFormat('d M Y') }}
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-[var(--color-muted)]">{{ $pelatihan->lokasi }}</td>
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-[var(--color-muted)]">{{ $pelatihan->kuota }}</td>

@@ -57,7 +57,7 @@
                             <x-status-badge :status="$badgeStatus" />
                         </div>
                         <div class="mt-[var(--sp-1)] text-sm text-[var(--color-muted)]">
-                            {{ $pendaftaran->pelatihan->tanggal_mulai->format('d M Y') }} - {{ $pendaftaran->pelatihan->tanggal_selesai->format('d M Y') }}
+                            {{ $pendaftaran->pelatihan->tanggal_mulai->translatedFormat('d M Y') }} - {{ $pendaftaran->pelatihan->tanggal_selesai->translatedFormat('d M Y') }}
                         </div>
                         @if ($pendaftaran->status_verifikasi === 'ditolak' && $pendaftaran->alasan_penolakan)
                             <div class="mt-[var(--sp-2)] p-[var(--sp-3)] tone-danger rounded-[var(--radius-btn)] border border-[var(--color-line)]">
@@ -110,7 +110,7 @@
                                     <div class="text-sm font-medium text-[var(--color-text)]">{{ $pendaftaran->pelatihan->nama }}</div>
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-[var(--color-muted)]">
-                                    {{ $pendaftaran->pelatihan->tanggal_mulai->format('d M Y') }} - {{ $pendaftaran->pelatihan->tanggal_selesai->format('d M Y') }}
+                                    {{ $pendaftaran->pelatihan->tanggal_mulai->translatedFormat('d M Y') }} - {{ $pendaftaran->pelatihan->tanggal_selesai->translatedFormat('d M Y') }}
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap">
                                     @php
