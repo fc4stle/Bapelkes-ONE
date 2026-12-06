@@ -1,16 +1,16 @@
 <x-app-layout>
     <x-slot name="header">
         <!-- Hero Section dalam Band dengan Padding sejajar Navigation -->
-        <div class="text-left" data-hero-section>
+        <div class="text-center" data-hero-section>
             <!-- Badge Pil Kecil -->
             <div class="inline-block mb-4" data-reveal data-reveal-delay="0">
                 <span class="inline-block px-3 py-1 text-xs font-medium rounded-full border border-white/50 text-white">
-                    Balai Pelatihan Kesehatan DIY
+                    Health Training Center • Yogyakarta
                 </span>
             </div>
 
             <!-- H1 + Paragraf wrapper -->
-            <div class="max-w-2xl">
+            <div class="max-w-2xl mx-auto">
                 <!-- H1 Hero -->
                 <h1 class="text-3xl sm:text-4xl font-semibold leading-tight mb-4 text-white" data-reveal data-reveal-delay="1">
                     Pelatihan kesehatan terpadu, dari daftar sampai sertifikat.
@@ -23,37 +23,37 @@
             </div>
 
             <!-- Tombol CTA -->
-            <div class="flex flex-col sm:flex-row gap-3 flex-wrap" data-reveal data-reveal-delay="3">
+            <div class="flex flex-col sm:flex-row gap-3 flex-wrap items-center justify-center" data-reveal data-reveal-delay="3">
                 @auth
                     @if (auth()->user()->isStaf())
                         <!-- Tombol Utama untuk Staf -->
-                        <a href="{{ route('panitia.dashboard') }}" class="inline-block px-6 py-3 rounded-full font-semibold text-sm transition-all duration-120 hover:opacity-90 active:scale-[0.97] focus:ring-2 focus:ring-offset-2 focus:ring-[var(--color-primary)] bg-[var(--color-gold-soft)] text-[var(--color-text)]">
+                        <a href="{{ route('panitia.dashboard') }}" class="inline-block w-full sm:w-auto text-center px-6 py-3 rounded-full font-semibold text-sm transition-all duration-120 hover:opacity-90 active:scale-[0.97] focus:ring-2 focus:ring-offset-2 focus:ring-[var(--color-primary)] bg-[var(--color-gold-soft)] text-[var(--color-text)]">
                             Rekap Panitia
                         </a>
                         <!-- Tombol Sekunder untuk Staf -->
-                        <a href="{{ route('pelatihans.index') }}" class="inline-block px-6 py-3 rounded-full font-semibold text-sm border border-white/50 text-white transition-all duration-120 hover:bg-white/10 active:scale-[0.97] focus:ring-2 focus:ring-offset-2 focus:ring-white/50">
+                        <a href="{{ route('pelatihans.index') }}" class="inline-block w-full sm:w-auto text-center px-6 py-3 rounded-full font-semibold text-sm border border-white/50 text-white transition-all duration-120 hover:bg-white/10 active:scale-[0.97] focus:ring-2 focus:ring-offset-2 focus:ring-white/50">
                             Kelola Pelatihan
                         </a>
                     @else
                         <!-- Tombol Utama untuk Peserta -->
-                        <a href="{{ route('pelatihan.katalog') }}" data-ripple class="inline-block px-6 py-3 rounded-full font-semibold text-sm transition-all duration-120 hover:opacity-90 active:scale-[0.97] focus:ring-2 focus:ring-offset-2 focus:ring-[var(--color-primary)] bg-[var(--color-gold-soft)] text-[var(--color-text)]">
+                        <a href="{{ route('pelatihan.katalog') }}" data-ripple class="inline-block w-full sm:w-auto text-center px-6 py-3 rounded-full font-semibold text-sm transition-all duration-120 hover:opacity-90 active:scale-[0.97] focus:ring-2 focus:ring-offset-2 focus:ring-[var(--color-primary)] bg-[var(--color-gold-soft)] text-[var(--color-text)]">
                             Lihat Katalog
                         </a>
                         <!-- Tombol Sekunder untuk Peserta -->
-                        <a href="{{ route('pendaftarans.index') }}" class="inline-block px-6 py-3 rounded-full font-semibold text-sm border border-white/50 text-white transition-all duration-120 hover:bg-white/10 active:scale-[0.97] focus:ring-2 focus:ring-offset-2 focus:ring-white/50">
+                        <a href="{{ route('pendaftarans.index') }}" class="inline-block w-full sm:w-auto text-center px-6 py-3 rounded-full font-semibold text-sm border border-white/50 text-white transition-all duration-120 hover:bg-white/10 active:scale-[0.97] focus:ring-2 focus:ring-offset-2 focus:ring-white/50">
                             Pendaftaran Saya
                         </a>
                     @endif
                 @else
                     <!-- Tombol untuk Tamu -->
-                    <a href="{{ route('pelatihan.katalog') }}" data-ripple class="inline-block px-6 py-3 rounded-full font-semibold text-sm transition-all duration-120 hover:opacity-90 active:scale-[0.97] focus:ring-2 focus:ring-offset-2 focus:ring-[var(--color-primary)] bg-[var(--color-gold-soft)] text-[var(--color-text)]">
+                    <a href="{{ route('pelatihan.katalog') }}" data-ripple class="inline-block w-full sm:w-auto text-center px-6 py-3 rounded-full font-semibold text-sm transition-all duration-120 hover:opacity-90 active:scale-[0.97] focus:ring-2 focus:ring-offset-2 focus:ring-[var(--color-primary)] bg-[var(--color-gold-soft)] text-[var(--color-text)]">
                         Lihat Katalog
                     </a>
-                    <a href="{{ route('register') }}" class="inline-block px-6 py-3 rounded-full font-semibold text-sm border border-white/50 text-white transition-all duration-120 hover:bg-white/10 active:scale-[0.97] focus:ring-2 focus:ring-offset-2 focus:ring-white/50">
+                    <a href="{{ route('register') }}" class="inline-block w-full sm:w-auto text-center px-6 py-3 rounded-full font-semibold text-sm border border-white/50 text-white transition-all duration-120 hover:bg-white/10 active:scale-[0.97] focus:ring-2 focus:ring-offset-2 focus:ring-white/50">
                         Daftar Akun
                     </a>
                     <!-- Tautan kecil "Sudah punya akun? Masuk" -->
-                    <div class="pt-2 sm:pt-0">
+                    <div class="pt-2 sm:pt-0 w-full text-center">
                         <a href="{{ route('login') }}" class="text-sm text-white/80 hover:text-white transition-colors">
                             Sudah punya akun? <span class="font-medium">Masuk</span>
                         </a>
@@ -73,20 +73,25 @@
                         $metrik[] = ['label' => 'Sisa kuota dibuka', 'nilai' => $stats['sisa_kuota_total']];
                     }
                 @endphp
-                <div data-reveal class="mt-10" data-strip-stats>
+                <div data-reveal class="mt-10 max-w-3xl mx-auto" data-strip-stats>
                     <div class="overflow-hidden">
-                        <div class="grid grid-cols-2 {{ count($metrik) === 3 ? 'md:grid-cols-3' : 'md:grid-cols-4' }} -ml-px -mt-px">
+                        <div class="grid {{ count($metrik) === 3 ? 'grid-cols-3 divide-x divide-white/20' : 'grid-cols-2 md:grid-cols-4 -ml-px -mt-px' }}">
                             @foreach ($metrik as $m)
-                                <div class="py-4 px-4 border-t border-l border-white/20">
+                                <div class="py-4 px-2 sm:px-4 text-center flex flex-col items-center {{ count($metrik) === 3 ? '' : 'border-t border-l border-white/20' }}">
                                     <div class="text-3xl font-semibold text-white {{ $m['nilai'] == 0 ? 'opacity-70' : '' }}" data-count-to="{{ $m['nilai'] }}">{{ $m['nilai'] }}</div>
-                                    <p class="text-xs mt-1 band-sub">{{ $m['label'] }}</p>
-                                    @if ($m['nilai'] == 0)
-                                        <p class="text-xs text-white/70">belum ada</p>
-                                    @endif
+                                    <p class="text-xs mt-1 band-sub leading-snug min-h-[2rem]">{{ $m['label'] }}</p>
+                                    <p class="text-xs text-white/70 h-4">{{ $m['nilai'] == 0 ? 'belum ada' : '' }}</p>
                                 </div>
                             @endforeach
                         </div>
                     </div>
+                </div>
+
+                <!-- Penanda gulir -->
+                <div class="text-center">
+                    <a href="#training-open" aria-label="Gulir ke daftar pelatihan" class="mt-6 inline-flex items-center justify-center w-10 h-10 rounded-full text-white/80 hover:text-white hover:bg-white/10 transition-colors">
+                        <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                    </a>
                 </div>
             @endguest
         </div>
@@ -99,7 +104,7 @@
             @guest
                 <!-- BAGIAN 2: Search Bar Menyatu dengan Daftar Pelatihan (tamu) -->
                 <!-- Pelatihan yang Sedang Dibuka -->
-                <div data-reveal data-reveal-delay="2" class="mb-12" data-section="training-open">
+                <div id="training-open" data-reveal data-reveal-delay="2" class="mb-12 scroll-mt-20" data-section="training-open">
                     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 md:gap-6 mb-6">
                         <h2 class="text-2xl font-bold" style="color: var(--color-text);">
                             Pelatihan yang sedang dibuka
