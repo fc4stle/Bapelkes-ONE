@@ -385,7 +385,8 @@ class PendaftaranController extends Controller
         }
 
         // Generate PDF
-        $pdf = \PDF::loadView('pendaftarans.sertifikat_pdf', compact('pendaftaran'));
+        $pdf = \PDF::loadView('pendaftarans.sertifikat_pdf', compact('pendaftaran'))
+            ->setPaper('a4', 'landscape');
 
         $filename = 'Sertifikat_'.Str::slug($pendaftaran->data_diri['nama'] ?? 'peserta').'_'.$pendaftaran->kode_sertifikat.'.pdf';
 
